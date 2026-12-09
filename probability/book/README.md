@@ -1,5 +1,8 @@
 # 概率论与数理统计 · 知识册
 
+> **在线版（GitHub Pages，永久链接）**：<https://alicezhang-hub.github.io/handbooks/probability/book/index.html>
+> 主仓库（多学科知识手册）：<https://github.com/alicezhang-hub/handbooks>
+
 以《概率论与数理统计》第五版（高等教育出版社）为骨架、配合北京邮电大学课堂课件整理的**可定位、可标注、可交互**的七章知识册。
 
 - 打开方式一：双击 `知识册/index.html`（建议 Chrome / Edge），无需联网。
