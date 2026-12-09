@@ -9,8 +9,14 @@
 | 学科 | 目录 | 内容 |
 | --- | --- | --- |
 | 概率论与数理统计 | [`probability/`](probability/) | 7 章 · 32 节 · 139 个知识点 · 140 道习题 · 17 个交互实验室；教材第五版 + 课堂课件 |
+| 信号分析与处理 | [`signal/`](signal/) | 8 章 · 66 个知识单元 · 90 组练习 · 5 个交互实验；大字号与原页预览 |
+| 大学物理 B 下 | [`physics/`](physics/) | 电磁学、振动、波动、光的干涉 · 53 个知识点 · 72 道例题 |
 
 进入知识册：[probability/book/index.html](probability/book/index.html)
+
+信号：[signal/book/index.html](signal/book/index.html) · 大物：[physics/book/index.html](physics/book/index.html)
+
+新增两册的图片、样式、脚本及选定文档页面分别封装在各自的 `book/` 内。笔记按课程独立保存在浏览器中，不上传到仓库。
 
 ## 每本知识册包含什么
 
