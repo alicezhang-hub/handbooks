@@ -4,6 +4,10 @@
 
 **在线访问：<https://alicezhang-hub.github.io/handbooks/>**
 
+**[建议反馈 / 使用体验评价](https://alicezhang-hub.github.io/handbooks/feedback/)** · [在仓库直接发布](https://github.com/alicezhang-hub/handbooks/issues/new?template=feedback.md)
+
+反馈发布后会自动归档到 [`feedback/records/`](feedback/records/)；本地执行 `git pull --ff-only` 即可查看，详见[反馈说明](feedback/README.md)。
+
 ## 已收录
 
 | 学科 | 目录 | 内容 |

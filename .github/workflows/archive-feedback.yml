@@ -1,0 +1,61 @@
+name: Archive handbook feedback
+
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check the archive without committing changes
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: handbook-feedback-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.issue.title, '[建议反馈]') ||
+      contains(github.event.issue.body, '<!-- handbooks-feedback:v1 -->')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FEEDBACK_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Check out only feedback and its archive scripts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: |
+            feedback
+            .github/scripts
+      - name: Verify archive behavior
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
+      - name: Synchronize public feedback
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/archive_feedback.py
+      - name: Commit feedback files only
+        if: env.FEEDBACK_DRY_RUN != '1'
+        run: |
+          git add -- feedback/records feedback/index.json
+          if git diff --cached --quiet; then
+            echo "Feedback archive is already current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update public handbook feedback archive'
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$DEFAULT_BRANCH" || exit 1
+            if git push origin "HEAD:$DEFAULT_BRANCH"; then exit 0; fi
+          done
+          exit 1

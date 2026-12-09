@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>建议反馈 · 学科知识手册</title>
+  <meta name="description" content="提交知识册改进建议、内容纠错和使用体验评价，查看公开反馈与处理进展。">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="wrap head"><a class="back" href="../index.html">学科手册首页</a><a class="back" href="https://github.com/alicezhang-hub/handbooks/issues" target="_blank" rel="noopener">仓库反馈与讨论</a></header>
+  <main class="wrap">
+    <div class="intro"><p class="eyebrow">HANDBOOKS / 一起把手册改好</p><h1>建议与使用体验</h1><p>哪一处讲得不清楚、哪里有错误，或者什么功能帮到了你，都可以写下来。</p><p class="hint">填写后将在 GitHub 确认发布，需要登录 GitHub。发布内容公开可见，后续可在原反馈中补充和讨论。</p></div>
+    <div class="columns">
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">写一条反馈</h2>
+        <form id="feedbackForm">
+          <div class="pair"><label>对应课程<select id="course" required><option value="general">整个网站 / 通用功能</option><option value="signal">信号分析与处理</option><option value="physics">大学物理 B 下</option><option value="probability">概率论与数理统计</option><option value="dsa">数据结构与算法</option></select></label><label>反馈类型<select id="kind" required><option>改进建议</option><option>内容纠错</option><option>使用体验评价</option><option>功能或链接故障</option><option>其他</option></select></label></div>
+          <label>用一句话概括<input id="title" required maxlength="80" placeholder="例如：希望卷积例题增加积分上下限的图示"></label>
+          <label>具体建议或使用体验<textarea id="details" required minlength="5" maxlength="4000" rows="7" placeholder="请描述遇到的情况、你的建议或使用感受。纠错时可附正确结论和依据。"></textarea></label>
+          <label>所在章节、知识卡或题号（选填）<input id="location" maxlength="200" placeholder="例如：第2章 · 连续卷积 · 第012页 / 例题009"></label>
+          <fieldset><legend>整体使用体验（选填）</legend><div class="ratings"><label><input type="radio" name="rating" value="未评分" checked>暂不评分</label><label><input type="radio" name="rating" value="1">1 分</label><label><input type="radio" name="rating" value="2">2 分</label><label><input type="radio" name="rating" value="3">3 分</label><label><input type="radio" name="rating" value="4">4 分</label><label><input type="radio" name="rating" value="5">5 分</label></div><p class="hint">1 分＝很难使用，5 分＝很有帮助。</p></fieldset>
+          <label>相关页面链接（选填）<input id="page" type="url" maxlength="600" placeholder="https://alicezhang-hub.github.io/handbooks/…"></label>
+          <p class="hint">草稿仅保存在当前浏览器，提交前可随时修改。</p>
+          <div class="actions"><button class="primary" type="submit">预览并前往发布</button><button type="button" id="clearDraft">清空草稿</button></div>
+          <p id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+        <section id="preview" class="preview" hidden aria-labelledby="previewTitle"><h3 id="previewTitle">确认反馈内容</h3><pre id="previewText"></pre><p id="publishHint" class="hint"></p><div class="actions"><a id="publishLink" class="button primary" target="_blank" rel="noopener">前往 GitHub 确认发布</a><button type="button" id="copyBody">复制反馈正文</button></div><p class="hint">在 GitHub 点击“Create / Submit new issue”后才算发布成功；回来后点“刷新反馈”可查看。</p></section>
+      </section>
+      <aside class="panel guide"><h2>反馈会保存在哪里？</h2><ol><li>你确认发布后，内容出现在仓库的 <a href="https://github.com/alicezhang-hub/handbooks/issues" target="_blank" rel="noopener">Issues</a> 中。</li><li>仓库自动归档到 <code>feedback/records/</code>，保留作者、时间、正文和处理状态。</li><li>本地更新仓库后，可直接打开这些 Markdown 文件查看。</li></ol><p>你也可以直接在仓库使用<a href="https://github.com/alicezhang-hub/handbooks/issues/new?template=feedback.md" target="_blank" rel="noopener">建议反馈模板</a>发布，或给已有反馈补充说明。</p><p class="hint">体验评分用于了解使用感受，不代表课程成绩或知识掌握程度。</p></aside>
+    </div>
+    <section class="panel feed" aria-labelledby="feedTitle"><div class="feed-head"><div><p class="eyebrow">公开反馈</p><h2 id="feedTitle">最近的建议与评价</h2></div><button id="refreshFeed" type="button">刷新反馈</button></div><p id="feedStatus" role="status" aria-live="polite">正在读取仓库反馈…</p><div id="feedbackList"></div><a class="all-feedback" href="https://github.com/alicezhang-hub/handbooks/issues?q=is%3Aissue+%22%5B%E5%BB%BA%E8%AE%AE%E5%8F%8D%E9%A6%88%5D%22" target="_blank" rel="noopener">在仓库查看全部反馈和回复</a></section>
+  </main>
+  <footer class="wrap">学科知识手册 · 反馈保存在 GitHub，个人阅读笔记仍只保存在各自浏览器中。</footer>
+</body>
+</html>
