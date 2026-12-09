@@ -8,11 +8,14 @@
 
 | 学科 | 目录 | 内容 |
 | --- | --- | --- |
+| 数据结构与算法 | [`dsa/`](dsa/) | 7 章 · 59 节 · 95 个知识点 · 146 道习题 · 28 幅图示；教材第 2 版 + 课件 1–7 |
 | 概率论与数理统计 | [`probability/`](probability/) | 7 章 · 32 节 · 139 个知识点 · 140 道习题 · 17 个交互实验室；教材第五版 + 课堂课件 |
 | 信号分析与处理 | [`signal/`](signal/) | 8 章 · 66 个知识单元 · 90 组练习 · 5 个交互实验；大字号与原页预览 |
 | 大学物理 B 下 | [`physics/`](physics/) | 电磁学、振动、波动、光的干涉 · 53 个知识点 · 72 道例题 |
 
 进入知识册：[probability/book/index.html](probability/book/index.html)
+
+数据结构与算法：[dsa/book/index.html](dsa/book/index.html)
 
 信号：[signal/book/index.html](signal/book/index.html) · 大物：[physics/book/index.html](physics/book/index.html)
 
@@ -32,6 +35,10 @@
 ```
 handbooks/
 ├── index.html                 学科导航首页
+├── dsa/                       数据结构与算法
+│   ├── index.html             跳转到 book/
+│   ├── book/                  知识册（单文件）
+│   └── 教材.pdf               教材（页码跳转用）
 ├── probability/               概率论与数理统计
 │   ├── index.html             跳转到 book/
 │   ├── book/                  知识册（index.html + assets/ + content/）
