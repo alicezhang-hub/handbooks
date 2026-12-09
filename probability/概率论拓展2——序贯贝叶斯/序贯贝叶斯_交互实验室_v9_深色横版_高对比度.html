@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>序贯贝叶斯 · 证据流实验室 v6</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#08131f;--card:#12283a;--card2:#163047;--ink:#f2f9ff;--muted:#b2c8d5;
+  --line:#31546a;--blue:#48c7f4;--blue2:#79dcff;
+  --mint:#55d6ae;--lav:#b79cff;--soft:#0b1825;
+}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 75% 20%,#102b40 0,#08131f 45%,#050d16 100%);color:var(--ink);
+font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
+.wrap{
+  width:100%;height:100vh;max-width:1500px;margin:auto;
+  padding:18px 24px;display:flex;flex-direction:column;
+}
+.top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#102f43;color:#67d5ff;font-weight:700;font-size:11px}
+h1{font-size:27px;margin:5px 0 0;color:#f2fbff}
+.sub{font-size:12px;color:#b8cdd9;margin-top:3px}
+.grid{
+  flex:1;min-height:0;
+  display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px
+}
+.card{background:#12283a;border:1px solid var(--line);border-radius:20px;
+box-shadow:0 12px 35px rgba(0,0,0,.28),0 0 0 1px rgba(72,199,244,.025);min-height:0}
+.left{padding:18px;overflow:hidden}
+.right{padding:17px;display:flex;flex-direction:column;overflow:hidden}
+h2{font-size:19px;margin:0 0 12px}
+label{display:block;margin:11px 0 5px;font-size:13px;color:#c2d4de}
+.val{float:right;color:var(--blue2);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--blue);height:20px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:#20394d}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;
+border-radius:50%;background:var(--blue);border:3px solid #eaf7ff;box-shadow:0 2px 8px rgba(72,199,244,.35)}
+.actions{display:grid;grid-template-columns:1.25fr .8fr;gap:8px;margin-top:12px}
+button{border:0;border-radius:11px;padding:10px 7px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer;font:inherit;font-size:13px}
+button.secondary{background:#183247;color:#cfeeff;border:1px solid #31536a}
+.explain{line-height:1.55;background:#102638;border:1px solid #315269;border-radius:13px;padding:10px 12px;margin-top:11px;font-size:11px;color:var(--muted)}
+.explain b{color:var(--ink)}
+.flow-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.flow-head h2{margin:0}
+.flow-head span{font-size:11px;color:#b7cbd7}
+.flow{
+  flex:0 0 76px;display:flex;gap:6px;align-items:center;overflow:hidden;
+  padding:2px 1px 8px
+}
+.step{flex:1;min-width:65px;background:#163247;border:1px solid #356079;border-radius:13px;
+padding:8px 5px;text-align:center;height:58px;display:flex;flex-direction:column;justify-content:center}
+.step b{font-size:13px;color:#f1f9ff}.step span{font-size:10px;color:#b7ccd8;margin-top:2px}
+.step.evidence{background:#153d39;border-color:#317064}
+.step.posterior{background:#2a2447;border-color:#66568f}
+.arrow{color:#4cc9f4;font-size:19px;flex:0 0 14px;text-align:center}
+.chartbox{
+  flex:1;min-height:0;border:1px solid #2b4a5e;border-radius:15px;background:#0b1c2b;
+  padding:4px 8px 3px;display:flex
+}
+svg{width:100%;height:100%;display:block}
+.axis{stroke:#7293a6;stroke-width:1.8}.gridline{stroke:#294354;stroke-width:1}
+.curve{fill:none;stroke:#48c7f4;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dot{stroke:#fff;stroke-width:2.5}
+.charttext{font-size:13px;font-weight:600;fill:#eef9ff;font-family:"Microsoft YaHei",sans-serif}
+.chartvalue{font-size:13px;font-weight:600;fill:#c9dce6;font-family:"Microsoft YaHei",sans-serif}
+.metrics{flex:0 0 61px;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.metric{background:#163247;border:1px solid #365b71;border-radius:13px;padding:8px 12px}
+.metric small{display:block;color:#aec4d0;font-size:10px}.metric b{display:block;font-size:20px;margin-top:2px;color:#f1f9ff}
+.current{background:#18405a;border-color:#9fc4d6}
+.bottom-explain{
+  flex:0 0 64px;display:grid;grid-template-columns:1.2fr 1fr;gap:9px;margin-top:8px
+}
+.bottom-explain>div{background:#132b3d;border:1px solid #2e5065;color:#d6e6ee;border-radius:13px;padding:8px 11px;font-size:11px;line-height:1.45}
+.bottom-explain b{color:#f0f9ff}
+.formula{font-family:Georgia,"Times New Roman",serif;background:#102536!important;border:1px solid #35566a;color:#eaf7ff}
+@media(max-width:850px){
+  html,body{overflow:auto;height:auto}
+  .wrap{height:auto;min-height:100vh;padding:14px}
+  .top{align-items:flex-start;flex-direction:column}
+  .grid{grid-template-columns:1fr}
+  .left{min-height:420px}.right{min-height:650px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <span class="badge">SEQUENTIAL BAYES</span>
+      <h1>序贯贝叶斯 · 证据流实验室</h1>
+      <div class="sub">左侧拖动参数，右侧曲线与后验概率<b>立即实时更新</b>；无需播放动画。</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card left">
+      <h2>① 设置实验</h2>
+
+      <label>患病率 P(A) <span id="prevV" class="val"></span></label>
+      <input id="prev" type="range" min=".001" max=".5" step=".001" value=".01">
+
+      <label>灵敏度 P(B|A) <span id="sensV" class="val"></span></label>
+      <input id="sens" type="range" min=".5" max="1" step=".01" value=".99">
+
+      <label>假阳性率 P(B|¬A) <span id="fpV" class="val"></span></label>
+      <input id="fp" type="range" min=".001" max=".3" step=".001" value=".05">
+
+      <label>连续阳性次数 <span id="nV" class="val"></span></label>
+      <input id="n" type="range" min="1" max="8" step="1" value="5">
+
+      <div class="actions" style="grid-template-columns:1fr">
+        <button class="secondary" id="reset">↺ 恢复默认参数</button>
+      </div>
+
+      <div class="explain">
+        <b>条件独立假设：</b>给定是否患病后，每次检测结果近似独立。
+      </div>
+      <div class="explain" style="background:#0d293b">
+        <b>演示重点：</b>拖动任意参数，右侧曲线会同步变化；连续阳性次数改变时，曲线上的更新节点也会立即改变。
+      </div>
+    </div>
+
+    <div class="card right">
+      <div class="flow-head">
+        <h2>② 看“证据流” <span style="display:inline-block;font-size:10px;padding:4px 7px;margin-left:6px;border-radius:999px;background:#103449;color:#67d5ff;vertical-align:middle">LIVE</span></h2>
+        <span id="stepText">当前：初始先验</span>
+      </div>
+      <div id="flow" class="flow"></div>
+
+      <div class="chartbox">
+        <svg id="chart" viewBox="0 0 900 390" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><small>初始先验</small><b id="m0"></b></div>
+        <div class="metric current"><small>当前后验</small><b id="mn"></b></div>
+      </div>
+
+      <div class="bottom-explain">
+        <div id="explain">拖动左侧参数，观察后验概率曲线如何实时变化。<br><b>先验 → B₁ → 后验₁ → B₂ → 后验₂ → ……</b></div>
+        <div class="formula" id="formula">P(A) = 1.00%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const prev=$("prev"),sens=$("sens"),fp=$("fp"),n=$("n");
+let state={vals:[]};
+const pct=x=>(x*100).toFixed(2)+"%";
+const sub=n=>({"1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈"}[n]||n);
+
+function calc(){
+  let p=+prev.value,s=+sens.value,f=+fp.value,N=+n.value;
+  let vals=[p],cur=p;
+  for(let i=1;i<=N;i++){
+    cur=(s*cur)/(s*cur+f*(1-cur));
+    vals.push(cur);
+  }
+  return vals;
+}
+
+function draw(vals,upto){
+  const svg=$("chart"),W=900,H=390,L=62,R=28,T=24,B=52;
+  const pw=W-L-R,ph=H-T-B;
+  const shown=vals;
+  const max=Math.max(...vals)*100;
+  const top=max<=20?20:max<=50?50:100;
+  let s="";
+  for(let g=0;g<=4;g++){
+    const y=T+ph*g/4, val=top*(1-g/4);
+    s+=`<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/>`;
+    s+=`<text class="chartvalue" x="${L-9}" y="${y+4}" text-anchor="end">${val.toFixed(top<=20?0:0)}%</text>`;
+  }
+  s+=`<line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}"/>`;
+  s+=`<line class="axis" x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}"/>`;
+  const pts=shown.map((v,i)=>{
+    const x=L+pw*i/Math.max(1,vals.length-1);
+    const y=T+ph*(1-v*100/top);
+    return [x,y];
+  });
+  if(pts.length>1)s+=`<polyline class="curve" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
+  pts.forEach((p,i)=>{
+    const active=i===vals.length-1;
+    s+=`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="${active?9:7}" fill="${active?"#68b99a":"#62b4cf"}"/>`;
+    const lab=i===0?"先验":"B"+sub(i);
+    let ty=p[1]-17;if(ty<T+5)ty=p[1]+27;
+    s+=`<text class="charttext" x="${p[0]}" y="${ty}" text-anchor="middle">${lab}</text>`;
+    let vy = (i % 2 === 0) ? p[1]+27 : p[1]-25;
+    if(vy > H-B+14) vy = p[1]-25;
+    if(vy < T+12) vy = p[1]+27;
+    s+=`<text class="chartvalue" x="${p[0]}" y="${vy}" text-anchor="middle">${pct(vals[i])}</text>`;
+  });
+  s+=`<text class="chartvalue" x="${L+pw/2}" y="${H-10}" text-anchor="middle">证据到来顺序</text>`;
+  svg.innerHTML=s;
+}
+
+function render(){
+  const vals=calc();state.vals=vals;
+  $("prevV").textContent=pct(+prev.value);
+  $("sensV").textContent=pct(+sens.value);
+  $("fpV").textContent=pct(+fp.value);
+  $("nV").textContent=n.value;
+  $("m0").textContent=pct(vals[0]);
+  $("mn").textContent=pct(vals[vals.length-1]);
+  $("stepText").textContent=`当前：${vals.length-1} 次阳性后的后验`;
+  const flow=$("flow");flow.innerHTML="";
+  for(let i=0;i<vals.length;i++){
+    if(i>0){
+      let e=document.createElement("div");e.className="step evidence";
+      e.innerHTML=`<b>B${sub(i)}</b><span>阳性</span>`;flow.appendChild(e);
+      let ar=document.createElement("div");ar.className="arrow";ar.textContent="→";flow.appendChild(ar);
+    }
+    let d=document.createElement("div");d.className="step "+(i===0?"":"posterior");
+    d.innerHTML=`<b>${i===0?"先验":"后验 "+sub(i)}</b><span>${pct(vals[i])}</span>`;
+    flow.appendChild(d);
+    if(i<vals.length-1){
+      let ar2=document.createElement("div");ar2.className="arrow";ar2.textContent="→";flow.appendChild(ar2);
+    }
+  }
+  draw(vals,vals.length-1);
+  const k=vals.length-1;
+  if(k===0){
+    $("explain").innerHTML="当前没有加入阳性证据。<br><b>拖动参数即可观察先验变化。</b>";
+    $("formula").textContent=`P(A) = ${pct(vals[0])}`;
+  }else{
+    $("explain").innerHTML=`经过 <b>${k} 次连续阳性</b>：每一次更新都把上一轮后验作为下一轮先验，最终得到 <b>${pct(vals[k])}</b>。`;
+    $("formula").textContent=`P(A | B₁,…,B${sub(k)}) = ${pct(vals[k])}`;
+  }
+}
+
+[prev,sens,fp,n].forEach(e=>e.addEventListener("input",render));
+$("reset").onclick=()=>{prev.value=".01";sens.value=".99";fp.value=".05";n.value="5";render()};
+render();
+</script>
+</body>
+</html>

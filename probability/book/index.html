@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概率论与数理统计 · 知识册</title>
+<meta name="description" content="概率论与数理统计（第五版）七章知识册：思维导图、分点知识、交互实验室、分节小结与习题，支持页码定位与高亮标注。">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23b0392c'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23faf7f0' font-family='serif'>P</text></svg>">
+</head>
+<body>
+<div id="progress"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="seal">概统<br>知识册</div>
+      <h1>概率论与数理统计</h1>
+      <div class="sub">PROBABILITY &amp; STATISTICS · 第五版</div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="tbtn" id="menuBtn" style="display:none">☰</button>
+      <span class="crumb" id="crumb">知识册</span>
+      <span class="spacer"></span>
+      <div class="searchwrap">
+        <span class="ico">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索知识点 / 公式 / 页码   Ctrl K" autocomplete="off">
+      </div>
+      <button class="tbtn" id="annoBtn">标注 <span id="annoCount" style="display:none;background:var(--red);color:#fff;border-radius:9px;padding:0 5px;font-size:10px"></span></button>
+      <button class="tbtn" id="themeBtn">夜间</button>
+      <button class="tbtn" id="printBtn">打印 / PDF</button>
+    </div>
+    <div id="searchpanel" class="searchpanel"></div>
+    <div id="content"></div>
+  </main>
+</div>
+
+<div id="annoBar">
+  <span class="sw" data-color="yellow" style="background:#f2c94c" title="黄色荧光"></span>
+  <span class="sw" data-color="green" style="background:#6fcf97" title="绿色荧光"></span>
+  <span class="sw" data-color="pink" style="background:#f299a9" title="粉色荧光"></span>
+  <span class="sw" data-color="blue" style="background:#7aa7e8" title="蓝色荧光"></span>
+  <span class="sep"></span>
+  <button data-act="note">+ 笔记</button>
+  <button data-act="done">取消</button>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="dh"><h4>标注与笔记</h4><span class="spacer"></span>
+    <button class="tbtn" id="annoExport" style="font-size:11px">导出 MD</button>
+    <button class="tbtn" id="drawerClose" style="font-size:11px">关闭</button>
+  </div>
+  <div class="db" id="drawerBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/app.js"></script>
+<script src="content/ch1.js"></script>
+<script src="content/ch2.js"></script>
+<script src="content/ch3.js"></script>
+<script src="content/ch4.js"></script>
+<script src="content/ch5.js"></script>
+<script src="content/ch6.js"></script>
+<script src="content/ch7.js"></script>
+<script src="content/appendix.js"></script>
+<script src="assets/js/labs-core.js"></script>
+<script src="assets/js/labs-a.js"></script>
+<script src="assets/js/labs-b.js"></script>
+<script src="assets/js/labs-c.js"></script>
+<script src="assets/js/mindmap.js"></script>
+<script>
+  if (window.innerWidth <= 1080) {
+    document.getElementById('menuBtn').style.display = 'inline-block';
+  }
+</script>
+</body>
+</html>

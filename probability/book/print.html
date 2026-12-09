@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概率论与数理统计 · 知识册（打印版）</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  .sidebar,.topbar,#progress,.drawer,#annoBar,.quiz-tools,.toast,.pagenav{display:none!important}
+  .app{display:block}
+  .wrap{max-width:none;padding:0}
+  .print-chapter{margin-bottom:18mm}
+  .print-chapter .page-head{padding-top:4mm}
+  .mindmap-box{border:none;box-shadow:none;padding:0}
+  .mindmap-box .mm-scroll{overflow:visible}
+</style>
+</head>
+<body>
+<div class="app"><main class="main"><div id="content"></div></main></div>
+
+<script src="assets/js/app.js"></script>
+<script src="content/ch1.js"></script>
+<script src="content/ch2.js"></script>
+<script src="content/ch3.js"></script>
+<script src="content/ch4.js"></script>
+<script src="content/ch5.js"></script>
+<script src="content/ch6.js"></script>
+<script src="content/ch7.js"></script>
+<script src="content/appendix.js"></script>
+<script src="assets/js/labs-core.js"></script>
+<script src="assets/js/labs-a.js"></script>
+<script src="assets/js/labs-b.js"></script>
+<script src="assets/js/labs-c.js"></script>
+<script src="assets/js/mindmap.js"></script>
+<script>
+window.addEventListener('load', function () {
+  var c = document.getElementById('content');
+  if (!window.KB || !KB.buildPrint) { c.textContent = '数据加载失败'; return; }
+  c.innerHTML = KB.buildPrint() + (KB.appendices || []).map(function (a) {
+    return '<div class="wrap print-chapter" id="print-app-' + a.id + '">' +
+      '<div class="page-head"><div class="kicker">附录 · APPENDIX</div><h2>' + a.title + '</h2><p class="sub">' + (a.sub || '') + '</p></div>' +
+      a.body + '</div>';
+  }).join('');
+  KB.mountAll();
+  document.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; });
+  document.documentElement.setAttribute('data-print', '1');
+});
+</script>
+</body>
+</html>
