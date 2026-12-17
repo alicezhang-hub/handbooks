@@ -102,7 +102,7 @@
     const nav = $('#nav');
     let h = '<div class="nav-group">开始</div>' +
       `<a href="#/home" data-r="home"><span class="idx">00</span>知识册总览</a>`;
-    h += '<div class="nav-group">七章正文</div>';
+    h += '<div class="nav-group">' + KB.chapters.length + ' 章正文</div>';
     KB.chapters.forEach((c, i) => {
       const n = (i + 1).toString().padStart(2, '0');
       h += `<a href="#/${c.id}" data-r="${c.id}"><span class="idx">${n}</span>${c.num} ${c.title}</a>`;
@@ -179,7 +179,7 @@
         <div class="stamp">概率论<br>与数理统计<br>知识册</div>
         <div class="kicker" style="font-family:var(--font-sans);font-size:12px;letter-spacing:4px;color:var(--red)">教材同步 · 可定位 · 可标注</div>
         <h2>概率论与数理统计</h2>
-        <p class="sub">以《概率论与数理统计》第五版（高教社）为骨架，配合北邮课堂课件，把七章内容整理成「思维导图 → 分点知识 → 分节小结 → 习题」的可交互知识册。每个知识点都标注了主次与重要程度，并可直接跳转到教材、课件的对应页码。</p>
+        <p class="sub">以《概率论与数理统计》第五版（高教社）为骨架，配合北邮课堂课件，把 ${KB.chapters.length} 章内容整理成「思维导图 → 分点知识 → 分节小结 → 习题」的可交互知识册。每个知识点都标注了主次与重要程度，并可直接跳转到教材、课件的对应页码。</p>
         <div class="stats">
           <div><b>${KB.chapters.length}</b>章</div>
           <div><b>${KB.chapters.reduce((n, c) => n + c.sections.length, 0)}</b>节</div>
