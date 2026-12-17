@@ -220,7 +220,7 @@ function problemDiagram(i,scope="q") {
 const lecturePath=window.PHYSICS_LECTURE_PATH||"../sites/physics-review-1107/dist/lecture/";
 
 function lecturePanel(i) {
- const pages=lecture[i-1]||[];
+ const pages=lecture[i-1]||[];if(!pages.length)return '';
  return '<details class="lecture" data-lecture="'+i+'"><summary>原课件讲解 · '+pages.length+' 页</summary><div class="lecture-pages"></div></details>';
 }
 document.addEventListener('toggle',event=>{
@@ -243,9 +243,12 @@ const chapters=[
  ['振动学基础',25,32,'用模型、初相与能量描述一个振子，再把多个振动合成。','先定平衡位置与角频率，再用初始位置和速度选初相象限。'],
  ['波动学基础',32,44,'振动状态在空间传播，叠加后产生干涉、驻波与频移。','波速、质点速度和波形斜率不同；传播相差必须和源相差合并。'],
  ['光的干涉',44,53,'由光程与相干条件，统一理解双缝、薄膜、圆环和干涉测量。','先累计光程与反射相变，再判断明暗、级次与条纹移动。']
+,
+ ['光的衍射',53,61,'比较缝内和缝间的相差，再把角度换成条纹位置。','先认清 a、d、D 的含义。单缝看暗纹，光栅找主峰后排除缺级，圆孔看分辨角。'],
+ ['光的偏振',61,68,'沿两个正交方向分解电场，分清振幅投影与相位延迟。','偏振片逐片投影，波片先分解再加相差，布儒斯特角从入射侧法线量。']
 ];
 const pdfPath=window.PHYSICS_PDF_PATH||'pdf/';
-const ref=s=>s.split(',').map(spec=>{const [i,p]=spec.split(':');return '<a target="_blank" rel="noopener" href="'+pdfPath+'source-'+i+'-page-'+p.split('-')[0]+'.pdf">'+esc(files[+i-1].replace(/\.pdf$/i,''))+' · PDF '+p+' 页</a>'}).join('');
+const ref=s=>s.split(',').map(spec=>{const [i,p]=spec.split(':');return '<a target="_blank" rel="noopener" href="'+pdfPath+'source-'+i+'-page-'+p.split('-')[0]+'.pdf">'+esc(files[+i-1].replace(/\.pdf$/i,''))+' · PDF '+p.split('-')[0]+' 页'+(p.includes('-')?'（本节 '+p+' 页）':'')+'</a>'}).join('');
 const storeKey='physics-book-v2';let study={notes:{},stars:{},done:{}};
 try{study={...study,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(e){$('saveStatus').textContent='保存不可用，请导出笔记备份。'}
 function saveStudy(){try{localStorage.setItem(storeKey,JSON.stringify(study));$('saveStatus').textContent='已保存到本浏览器'}catch(e){$('saveStatus').textContent='保存失败，请导出笔记'}}
@@ -254,41 +257,72 @@ let folio=0;const pageBy={},chapterBy={};
 const number=()=>String(++folio).padStart(3,'0');
 function build(){
  folio=0;
- $('chapterNav').innerHTML='<button data-chapter="all">全部章节</button>'+chapters.map((c,i)=>'<button data-chapter="'+i+'"><small>第 '+(i+1)+' 章</small>'+c[0]+'</button>').join('');
+ folio=0;$('chapterNav').innerHTML=navigation();
  $('reader').innerHTML=chapters.map((c,ci)=>{
   const [title,start,end,lead,summary]=c,ts=topics.slice(start,end),mapPage=number();
   ts.forEach((t,j)=>{pageBy[t[0]]=number();chapterBy[t[0]]=ci});
-  return '<div class="chapter" data-chapter-id="'+ci+'"><article class="bookpage chapter-cover" id="chapter-'+ci+'" data-ch="'+ci+'" data-kind="map"><div class="folio">章节导读 <span>P'+mapPage+'</span></div><p class="eyebrow">第 '+(ci+1)+' 章</p><h1>'+title+'</h1><p class="lead">'+lead+'</p><div class="route"><span>章节导图</span><span>分节知识</span><span>小结</span><span>习题</span></div><h2>知识导图</h2><p class="muted">点击节点定位知识页；页内课件按钮可打开对应原页。</p><div class="map-root">'+title+'</div><div class="chapter-map">'+ts.map((t,j)=>'<a href="#k-'+t[0]+'"><span><small>'+ (ci+1)+'.'+(j+1)+'</small> '+esc(t[2])+'</span><b>P'+pageBy[t[0]]+'</b></a>').join('')+'</div><div class="chapter-conclusion"><b>这一章要掌握</b><p>'+summary+'</p></div></article>'+
+  return '<div class="chapter" data-chapter-id="'+ci+'"><article class="bookpage chapter-cover" id="chapter-'+ci+'" data-ch="'+ci+'" data-kind="map"><div class="folio">章节导读 <span>P'+mapPage+'</span></div><p class="eyebrow">第 '+(ci+1)+' 章</p><h1>'+title+'</h1><p class="lead">'+lead+'</p>'+switches(ci)+tree(ci)+'<div class="chapter-conclusion"><b>这一章要掌握</b><p>'+summary+'</p></div></article>'+
  ts.map((t,j)=>knowledge(t,ci,j)).join('')+
  '<article class="bookpage chapter-review" data-ch="'+ci+'" data-kind="summary" id="review-'+ci+'"><div class="folio">第 '+(ci+1)+' 章 · 知识回顾<span>P'+number()+'</span></div><h2>把这一章串起来</h2><p class="lead">'+summary+'</p><table><thead><tr><th>知识主题</th><th>应用时先问</th></tr></thead><tbody>'+ts.map(t=>'<tr><td><a href="#k-'+t[0]+'">'+esc(t[2])+'</a></td><td>'+formatMath(t[6])+'</td></tr>').join('')+'</tbody></table><a class="practice-link" href="#practice-'+ci+'">进入本章习题</a></article>'+
  '<div id="practice-'+ci+'" class="practice-start" data-ch="'+ci+'"><p class="eyebrow">第 '+(ci+1)+' 章 / 习题</p><h2>用题目检验理解</h2><p>先独立作答，再展开提示与解析。自编题已在题名中注明。</p></div>'+ts.map(t=>exercise(t,ci)).join('')+'</div>';
  }).join('');
- $('pageJump').max=folio;$('pageTotal').textContent='共 '+folio+' 个阅读页';restoreMarks();filter();
+ $('pageJump').max=folio;$('pageTotal').textContent='共 '+folio+' 个阅读页';restoreMarks();go(location.hash.slice(1)||"overview",false);
 }
 function knowledge(t,ci,j){const [k,g,title,refs,f,body,how,err]=t,i=topics.indexOf(t),info=meta[k];
- return '<article class="bookpage knowledge" id="k-'+k+'" data-ch="'+ci+'" data-kind="knowledge" data-level="'+info.level+'" data-key="'+k+'"><div class="folio">第 '+(ci+1)+' 章 · '+(ci+1)+'.'+(j+1)+'<span>P'+pageBy[k]+'</span></div><div class="topic-meta"><span class="priority level-'+info.level+'">'+levelName(info.level)+'</span><span>'+ (info.level===3?'主线知识':info.level===2?'支撑知识':'拓展知识')+'</span></div><h2>'+esc(title)+'</h2><div class="study-text"><div class="learning-focus"><b>重难点</b><p>'+formatMath(info.difficult)+'</p></div><h3>核心关系与适用条件</h3>'+mathRow(mathData.main[i],'核心公式',mathData.notes[i])+'<h3>知识要点</h3><ul class="points">'+body.split(/。/).filter(Boolean).map(x=>'<li>'+formatMath(x)+'。</li>').join('')+'</ul>'+problemDiagram(knowledgeFigures[k],'k')+'<h3>应用流程</h3><div class="method">'+formatMath(how)+'</div><aside class="pitfall"><b>易错点</b><p>'+formatMath(err)+'</p></aside><div class="section-summary"><b>本节小结</b><ul><li>要记住：'+esc(title)+'的核心关系及适用条件。</li><li>做题入口：'+formatMath(how)+'</li><li>检查一步：'+formatMath(err)+'</li></ul></div></div><details class="sources"><summary>课件依据与原页定位</summary>'+ref(refs)+'</details><div class="page-tools"><button data-star="'+k+'" aria-pressed="'+!!study.stars[k]+'">'+(study.stars[k]?'已收藏':'收藏')+'</button><a href="#'+(examples.some(e=>e[0]===k)?'exercise-'+k:'practice-'+ci)+'">对应练习</a><a href="#chapter-'+ci+'">回到章节导图</a></div><details class="note"><summary>我的标注与笔记</summary><label for="note-'+k+'">个人理解 / 易错提醒</label><textarea id="note-'+k+'" data-note="'+k+'">'+esc(study.notes[k]||'')+'</textarea></details></article>';
+ return '<article class="bookpage knowledge" id="k-'+k+'" data-ch="'+ci+'" data-kind="knowledge" data-level="'+info.level+'" data-key="'+k+'"><div class="folio">第 '+(ci+1)+' 章 · '+(ci+1)+'.'+(j+1)+'<span>P'+pageBy[k]+'</span></div><div class="topic-meta"><span class="priority level-'+info.level+'">'+levelName(info.level)+'</span><span>'+ (info.level===3?'主线知识':info.level===2?'支撑知识':'拓展知识')+'</span></div><h2>'+esc(title)+'</h2><div class="study-text"><div class="learning-focus"><b>重难点</b><p>'+formatMath(info.difficult)+'</p></div><h3>核心关系与适用条件</h3>'+mathRow(mathData.main[i],'核心公式',mathData.notes[i])+'<h3>知识要点</h3><ul class="points">'+body.split(/。/).filter(Boolean).map(x=>'<li>'+formatMath(x)+'。</li>').join('')+'</ul>'+problemDiagram(knowledgeFigures[k],'k')+'<h3>应用流程</h3><div class="method">'+formatMath(how)+'</div><aside class="pitfall"><b>易错点</b><p>'+formatMath(err)+'</p></aside><div class="section-summary"><b>本节小结</b><ul><li>要记住：'+esc(title)+'的核心关系及适用条件。</li><li>做题入口：'+formatMath(how)+'</li><li>检查一步：'+formatMath(err)+'</li></ul></div></div><details class="sources"><summary>课件依据与原页定位</summary>'+ref(refs)+'</details><div class="page-tools"><button data-star="'+k+'" aria-pressed="'+!!study.stars[k]+'">'+(study.stars[k]?'已收藏':'收藏')+'</button><a href="#'+(examples.some(e=>e[0]===k)?'exercise-'+k:'practice-'+ci)+'">对应练习</a><a href="#chapter-'+ci+'">回到章节导图</a></div>'+assist(k,ci)+'<details class="note"><summary>我的标注与笔记</summary><label for="note-'+k+'">个人理解 / 易错提醒</label><textarea id="note-'+k+'" data-note="'+k+'">'+esc(study.notes[k]||'')+'</textarea></details></article>';
 }
 function exercise(t,ci){const es=examples.filter(e=>e[0]===t[0]);if(!es.length)return '';
  return '<article class="bookpage practice" id="exercise-'+t[0]+'" data-ch="'+ci+'" data-kind="exercises"><div class="folio">第 '+(ci+1)+' 章 · 分类习题<span>P'+number()+'</span></div><h2>'+esc(t[2])+'</h2><a href="#k-'+t[0]+'">回看知识 · P'+pageBy[t[0]]+'</a>'+es.map(e=>{const i=examples.indexOf(e)+1;return '<section class="problem" id="problem-'+i+'"><div class="exercise-meta"><span>例题 '+String(i).padStart(2,'0')+'</span><label><input type="checkbox" data-done="'+i+'" '+(study.done[i]?'checked':'')+'> 已练</label></div><h3>'+esc(e[1])+'</h3><p>'+formatMath(e[3])+'</p>'+problemDiagram(i)+'<details><summary>提示</summary><p>'+formatMath(e[4])+'</p></details><details class="answer"><summary>解析与结果</summary><p>'+formatMath(e[5])+'</p>'+mathRow(mathData.results[i-1],'关键结果',mathData.resultNotes[i-1])+'</details><details class="sources"><summary>题目依据</summary>'+ref(e[2])+'</details>'+lecturePanel(i)+'</section>'}).join('')+'</article>';
 }
+
 let activeChapter='0';
-function filter(){const q=$('search').value.trim().toLowerCase(),view=$('readView').value,priority=$('importance').value;let count=0;
- document.querySelectorAll('.bookpage').forEach(p=>{const isKnowledge=p.dataset.kind==='knowledge';const visible=(activeChapter==='all'||p.dataset.ch===activeChapter)&&(!q||p.textContent.toLowerCase().includes(q))&&(view==='all'||p.dataset.kind===view||view==='starred'&&study.stars[p.dataset.key])&&(!priority||isKnowledge&&p.dataset.level===priority);p.hidden=!visible;if(visible)count++});
- document.querySelectorAll('.chapter').forEach(c=>c.hidden=![...c.querySelectorAll('.bookpage')].some(p=>!p.hidden));
+function showReader(on){
+ $('reader').hidden=!on;$('tools').hidden=on;$('empty').hidden=true;
+ document.querySelectorAll('.tool-nav a').forEach(a=>a.classList.remove('selected'));
+}
+function filter(){
+ showReader(true);
+ const q=$('search').value.trim().toLowerCase(),view=$('readView').value,priority=$('importance').value;
+ let count=0;
+ document.querySelectorAll('.bookpage').forEach(p=>{
+  const isKnowledge=p.dataset.kind==='knowledge';
+  const visible=(activeChapter==='all'||p.dataset.ch===activeChapter)&&(!q||p.textContent.toLowerCase().includes(q))&&(view==='all'||p.dataset.kind===view||view==='starred'&&study.stars[p.dataset.key])&&(!priority||isKnowledge&&p.dataset.level===priority);
+  p.hidden=!visible;if(visible)count++
+ });
+ document.querySelectorAll('.chapter').forEach(c=>c.hidden=!c.querySelector('.bookpage:not([hidden])'));
  document.querySelectorAll('.practice-start').forEach(p=>p.hidden=!p.parentElement.querySelector('.practice:not([hidden])'));
- document.querySelectorAll('[data-chapter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chapter===activeChapter)));
  $('resultStatus').textContent=count+' 个阅读页';$('empty').hidden=count>0;checkFormulaOverflow();
 }
 function clearFilters(){$('search').value='';$('readView').value='all';$('importance').value=''}
-function go(id){const target=$(id);if(!target)return;const page=target.closest('.bookpage')||target;activeChapter=page.dataset.ch??target.closest('.chapter')?.querySelector('.bookpage').dataset.ch??'all';clearFilters();filter();location.hash=id;target.scrollIntoView({block:'start'});$('locationText').textContent=page.querySelector('.folio')?.textContent||'章节习题';}
-document.addEventListener('click',e=>{const c=e.target.closest('[data-chapter]');if(c){activeChapter=c.dataset.chapter;clearFilters();filter();if(activeChapter!=='all')go('chapter-'+activeChapter);else window.scrollTo(0,0)}
- const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.hash.slice(1))}
- const b=e.target.closest('[data-star]');if(b){const k=b.dataset.star;study.stars[k]=!study.stars[k];b.textContent=study.stars[k]?'已收藏':'收藏';b.setAttribute('aria-pressed',String(!!study.stars[k]));saveStudy();filter()}});
+function closeSidebar(){document.body.classList.remove('menu-open');$('menu').setAttribute('aria-expanded','false')}
+function go(id,push=true){
+ closeSidebar();clearFilters();
+ const isTool=/^(overview|models|shell|compare|integrals|card|formulas|recall)(-|$)/.test(id);
+ if(!isTool && id!=='all' && !$(id))id='all';
+ if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ if(isTool){
+  activeChapter='all';showReader(false);toolPage(id);
+ }else{
+  const target=id==='all'?null:$(id), page=target?.closest('.bookpage')||target;
+  activeChapter=page?.dataset.ch??'all';filter();
+  $('locationText').textContent=page?chapters[+activeChapter][0]+'　/　'+(page.querySelector('.folio span')?.textContent||'章末习题'):'全部章节';
+  if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+ }
+ document.querySelectorAll('.unit-nav').forEach((el,i)=>el.open=String(i)===activeChapter);
+ document.querySelectorAll('.unit-nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+id));
+}
+$('menu').onclick=()=>{$('menu').setAttribute('aria-expanded',document.body.classList.toggle('menu-open'))};
+$('shade').onclick=closeSidebar;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();$('search').focus()}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();go(a.hash.slice(1))}
+ const b=e.target.closest('[data-star]');if(b){const k=b.dataset.star;study.stars[k]=!study.stars[k];b.textContent=study.stars[k]?'已收藏':'收藏';b.setAttribute('aria-pressed',String(!!study.stars[k]));saveStudy();filter()}
+});
 document.addEventListener('input',e=>{if(e.target.dataset.note){study.notes[e.target.dataset.note]=e.target.value;saveStudy()}});
 document.addEventListener('change',e=>{if(e.target.dataset.done){study.done[e.target.dataset.done]=e.target.checked;saveStudy()}});
-['search','readView','importance'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='search'&&$('search').value)activeChapter='all';filter()}));
+['search','readView','importance'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{if(id==='search'||$('readView').value==='starred')activeChapter='all';filter();$('locationText').textContent='筛选结果';window.scrollTo(0,0);closeSidebar()}));
 $('jumpButton').onclick=()=>{const n=Number($('pageJump').value);const page=[...document.querySelectorAll('.bookpage')].find(p=>Number(p.querySelector('.folio span')?.textContent.slice(1))===n);if(page)go(page.id);else $('resultStatus').textContent='请输入有效阅读页码'};
-$('resetRead').onclick=()=>{clearFilters();filter()};
+$('resetRead').onclick=()=>{go('all')};
 $('exportNotes').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:storeKey,state:study},null,2)],{type:'application/json'}));a.download='大物知识册_标注笔记.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('importNotes').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const d=JSON.parse(await f.text());if(d.format!==storeKey||!d.state)throw Error('格式不匹配');const next={};for(const key of ['notes','stars','done']){if(!d.state[key]||Array.isArray(d.state[key])||typeof d.state[key]!=='object')throw Error('格式错误');next[key]={};for(const [k,v] of Object.entries(d.state[key])){if(!/^[a-z0-9-]+$/i.test(k)||typeof v!==(key==='notes'?'string':'boolean'))throw Error('格式错误');next[key][k]=v}}for(const k of Object.keys(next))study[k]={...study[k],...next[k]};saveStudy();build()}catch(err){$('saveStatus').textContent='导入失败：'+err.message}finally{e.target.value=''}};
 $('printBook').onclick=()=>{document.querySelectorAll('.bookpage:not([hidden]) .answer').forEach(d=>d.open=true);window.print()};
@@ -299,5 +333,5 @@ function restoreMarks(){for(const p of document.querySelectorAll('.knowledge')){
 let pending=null;document.addEventListener('mouseup',e=>{if(e.target.closest('button,textarea'))return;const s=getSelection(),button=$('markText');if(!s||s.isCollapsed){button.hidden=true;return}const range=s.getRangeAt(0),root=range.startContainer.parentElement?.closest('.study-text');if(!root||!root.contains(range.endContainer)){button.hidden=true;return}function position(n,o){let total=0;for(const t of textNodes(root)){if(t===n)return total+o;total+=t.length}return 0}pending={root,start:position(range.startContainer,range.startOffset),end:position(range.endContainer,range.endOffset)};button.hidden=false});
 $('markText').onmousedown=e=>e.preventDefault();$('markText').onclick=()=>{if(!pending)return;const k='mark-'+pending.root.closest('.knowledge').dataset.key;let ms=[];try{ms=JSON.parse(study.notes[k]||'[]')}catch(e){}if(!Array.isArray(ms))ms=[];const m={start:pending.start,end:pending.end};ms.push(m);study.notes[k]=JSON.stringify(ms);applyMark(pending.root,m);saveStudy();getSelection().removeAllRanges();$('markText').hidden=true;pending=null};
 document.addEventListener('dblclick',e=>{const mark=e.target.closest('mark');if(!mark)return;const p=mark.closest('.knowledge');delete study.notes['mark-'+p.dataset.key];p.querySelectorAll('mark').forEach(m=>m.replaceWith(...m.childNodes));saveStudy()});
-build();if(location.hash)go(decodeURIComponent(location.hash.slice(1)));
-window.addEventListener('hashchange',()=>{if(location.hash)go(decodeURIComponent(location.hash.slice(1)))});
+build();
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'overview',false));
