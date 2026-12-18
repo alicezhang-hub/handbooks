@@ -15,7 +15,7 @@ const typeset=(()=>{
    part=[];
   };
   for(const node of items){
-   if(stop.test(node.textContent)&&node.localName==='mo'){flush();out.push(node)}
+   if((stop.test(node.textContent)&&node.localName==='mo')||['Σ','∫'].includes(node.textContent)){flush();out.push(node)}
    else part.push(node);
   }
   flush();return out;
@@ -27,6 +27,10 @@ const typeset=(()=>{
    while(i<nodes.length){
     const n=nodes[i++],s=n.localName==='mo'?n.textContent:'';
     if(s===end)break;
+    if(n.hasAttribute('data-exponent')&&list.length){
+     n.removeAttribute('data-exponent');
+     list.push(el('msup',list.pop(),n));continue;
+    }
     const right={'(':')','[':']','{':'}','|':'|'}[s];
     if(right&&nodes.slice(i).some(x=>x.localName==='mo'&&x.textContent===right)){
      const inside=read(right);
@@ -56,7 +60,11 @@ const typeset=(()=>{
    if(prev&&sup.includes(token[0])){
     const p=map(token,sup,'0123456789+−/B').split('/');
     const power=p.length===2?el('mfrac',...p.map(v=>el('mn',v))):el('mn',p[0]);
-    atoms.push(el('msup',atoms.pop(),power));continue
+    if([')',']','}'].includes(prev.textContent)){
+     power.setAttribute('data-exponent','');
+     atoms.push(power);
+    }else atoms.push(el('msup',atoms.pop(),power));
+    continue
    }
    if(prev&&(sub.includes(token[0])||token.startsWith('_')||/^(内|外|线|面|弧心|线圈|管|穿|感|自|位|自由|束|单|复|能|拍|闭|弦|棒|球|柱|收|源|回|最大|最小|光|增|附|大|小|相|明|暗|旁|等效|出|入|轴|临|下|上|总|壳|内壁|外壁|焦)$/.test(token))){
     atoms.push(el('msub',atoms.pop(),el('mtext',map(token.replace('_',''),sub,'0123456789abeinpstrkmxyo+'))));continue
@@ -89,7 +97,7 @@ const typeset=(()=>{
    while(w.nextNode())nodes.push(w.currentNode);
    for(const n of nodes){
     const frag=document.createDocumentFragment();
-    for(const chunk of n.data.split(/([；，、。]|　+|　?→　?)/)){
+    for(const chunk of n.data.split(/([；，、。且或]|　+|　?→　?)/)){
      if(!chunk.trim()||!/[a-zA-Zα-ωΑ-Ω√∂ℓℰ/]/.test(chunk))frag.append(chunk);
      else if(chunk.includes('（'))frag.append(expression(chunk.split('（')[0]),'（'+chunk.split('（').slice(1).join('（'));
      else frag.append(expression(chunk));
