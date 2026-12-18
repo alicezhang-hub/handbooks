@@ -356,7 +356,7 @@ mark.hl[data-tip]:hover::after{content:attr(data-tip);position:absolute;backgrou
 </style>
 </head>
 <body>
-<div id="webbanner"><a href="../../index.html" style="color:#8a5a12;font-weight:700">← 返回学科导航</a> ｜ 页码「教材 Pxxx」可点击打开本仓库的教材 PDF 并跳到对应页；划线、批注与掌握进度只保存在你自己的浏览器里。</div>
+<div id="webbanner"><a href="../../index.html" style="color:#8a5a12;font-weight:700">← 返回学科导航</a> ｜ <a href="exam.html" style="color:#8a5a12;font-weight:700">期末专项 · 4 套样卷 →</a> ｜ 页码「教材 Pxxx」可点击打开本仓库的教材 PDF 并跳到对应页；划线、批注与掌握进度只保存在你自己的浏览器里。</div>
 <header id="topbar">
   <div class="brand">数据结构与算法 · 知识册<small>可定位 / 可标注</small></div>
   <div class="grow"></div>
@@ -5316,6 +5316,12 @@ void HeapSort(int a[], int n) {
     const done = Object.keys(store.mastery).filter(k => store.mastery[k]).length;
     const pct = Math.round(done / tot * 100);
     const bar = $('#bar i');
+    var pill = $('#progLabel');
+    if (tot <= 1 && done === 0) {           // 没有知识点（如试卷页）：隐藏进度
+      var pp = pill && pill.closest('.progress-pill');
+      if (pp) pp.style.display = 'none';
+      return;
+    }
     if (bar) bar.style.width = pct + '%';
     const lab = $('#progLabel');
     if (lab) lab.textContent = done + '/' + tot + ' · ' + pct + '%';
@@ -5408,7 +5414,8 @@ void HeapSort(int a[], int n) {
       a.className = 'lv' + lv;
       const pg = h.dataset.page;
       a.innerHTML = '<span class="tx"></span>' + (pg ? '<span class="pg">P' + pg + '</span>' : '');
-      var raw = h.textContent.replace(/CHAPTER\s*\d+/i, '').replace(/\s+/g, ' ').trim();
+      var raw = h.textContent.replace(/CHAPTER\s*\d+/i, '').replace(/^[A-Z][A-Z0-9 ]{2,}/, '')
+        .replace(/\s+/g, ' ').trim();
       a.querySelector('.tx').textContent = raw.slice(0, 30);
       toc.appendChild(a);
       items.push({ a, h });
@@ -5560,6 +5567,5 @@ void HeapSort(int a[], int n) {
   document.addEventListener('DOMContentLoaded', init);
 })();
 </script>
-<script src="../../feedback/entry.js" data-course="dsa" defer></script>
 </body>
 </html>
