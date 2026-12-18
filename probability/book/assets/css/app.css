@@ -14,6 +14,7 @@
   --shadow:0 1px 2px rgba(60,45,20,.05),0 8px 24px -12px rgba(60,45,20,.18);
   --radius:14px;
   --font:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun","Songti TC",serif;
+  --math:"Times New Roman","Cambria Math","Nimbus Roman","Liberation Serif","Songti SC","SimSun",serif;
   --font-sans:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
   --mono:"Cascadia Mono",Consolas,"SF Mono",monospace;
 }
@@ -225,13 +226,20 @@ html[data-theme="dark"] .sec-goal .t{color:var(--blue)}
 
 /* 公式 */
 .fm{
-  display:block; text-align:center; margin:14px 0; font-family:"Cambria Math","Times New Roman",var(--font);
-  font-size:17px; letter-spacing:.5px; line-height:2.1; overflow-x:auto; padding:2px;
+  display:block; text-align:center; margin:14px 0; font-family:var(--math);
+  font-size:18px; letter-spacing:.3px; line-height:2.05; overflow-x:auto; padding:2px;
+}
+.fm i, .fm sup, .fm sub, .fm span { font-family: var(--math); }
+.kbody i, .qtext i, .q .sol i, .box i, .summary i, table.tbl i, .kcard h4 i, .sec-goal i, .lede i, .appendix-body i {
+  font-family: var(--math); font-style: italic;
 }
 .fm i,.v{font-style:italic; font-family:"Cambria Math","Times New Roman",serif}
-.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .18em; line-height:1.18; font-size:.94em}
-.frac .num{padding:0 .18em; border-bottom:1px solid currentColor}
-.frac .den{padding:0 .18em}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .2em; line-height:1.16; font-size:.95em; font-family:var(--math)}
+.frac .num{padding:0 .22em; border-bottom:1.1px solid currentColor}
+.frac .den{padding:0 .22em}
+.rad{display:inline-flex; align-items:flex-start; white-space:nowrap; vertical-align:-.02em; font-family:var(--math)}
+.rad .radsym{font-size:1.07em; line-height:1.04; margin-right:-.04em}
+.rad .radicand{border-top:1.1px solid currentColor; padding:0 .16em 0 .08em; line-height:1.12; margin-top:.04em}
 .sqrt{border-top:1px solid currentColor; padding:0 .12em}
 .int{font-size:1.25em; vertical-align:-2px; margin:0 .05em}
 .sum{font-size:1.15em; vertical-align:-1px}

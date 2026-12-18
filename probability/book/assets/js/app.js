@@ -83,13 +83,75 @@
       `<span class="spacer"></span><span class="lhint">${c.hint || '拖动滑块 · 观察规律'}</span></div>` +
       `<div class="lab-body" data-lab-body></div></div>`;
   };
+  G.sqrt = expr => `<span class="rad"><span class="radsym">√</span><span class="radicand">${expr}</span></span>`;
   G.badge = (txt, kind) => `<span class="badge ${kind || ''}">${txt}</span>`;
   G.chip = (txt, cls) => `<span class="chip ${cls || ''}">${txt}</span>`;
   G.legend = rows => `<div class="legend-row">${rows.map(r =>
     `<span class="k"><i style="background:${r[1]}"></i>${r[0]}</span>`).join('')}</div>`;
 
+  /* 复习题卡（用于「多轮刷题」附录） */
+  G.rq = o => {
+    const diffCls = (o.diff === '难' || o.diff === '较难') ? 'hard' : (o.diff === '基础' ? 'ext' : 'key');
+    return `<div class="q rq" id="rq-${o.id}" data-rqid="${o.id}">
+      <div class="qtop">
+        <span class="qno">${o.no || o.id}</span>
+        <span class="badge basic">${o.type || '题'}</span>
+        <span class="badge key">${o.ch || ''}${o.kp ? ' · ' + o.kp : ''}</span>
+        <span class="badge ${diffCls}">${o.diff || '中等'}</span>
+        <span class="master" data-rmaster="${o.id}">✓ 已刷</span>
+        <span class="qsrc">${o.src || ''}</span>
+      </div>
+      <div class="qtext">${KB.mathify(o.q || '')}</div>
+      <button class="ansbtn" data-rans="${o.id}">显示答案与解析</button>
+      <div class="sol" data-rsol="${o.id}"><span class="at">答案解析</span>
+        ${o.ans ? `<div class="ansline">答案：${KB.mathify(o.ans)}</div>` : ''}${KB.mathify(o.sol || '')}</div>
+    </div>`;
+  };
+
   Object.assign(window, G);
   KB.G = G;
+
+  /* 把内容里的 √ 记号统一转成「带顶线的标准根号」 */
+  KB.mathify = function (html) {
+    if (!html || html.indexOf('√') < 0) return html;
+    let out = '', i = 0;
+    const len = html.length;
+    while (i < len) {
+      const ch = html[i];
+      if (ch !== '√') { out += ch; i++; continue; }
+      const lt = html.lastIndexOf('<', i), gt = html.lastIndexOf('>', i);
+      if (gt < lt && /radsym/.test(html.slice(lt, i))) { out += ch; i++; continue; }
+      let j = i + 1;
+      if (j >= len) { out += ch; i++; continue; }
+      let radicand = '', end = j;
+      if (html[j] === '(') {
+        let depth = 0, k = j;
+        for (; k < len; k++) {
+          if (html[k] === '(') depth++;
+          else if (html[k] === ')') { depth--; if (depth === 0) break; }
+        }
+        radicand = html.slice(j + 1, k);
+        end = k + 1;
+      } else if (html[j] === '<') {
+        const close = html.indexOf('>', j);
+        const tag = html.slice(j, close + 1);
+        const mt = /^<([a-zA-Z0-9]+)/.exec(tag);
+        if (mt) {
+          const name = mt[1], endTag = '</' + name + '>';
+          const at = html.indexOf(endTag, close + 1);
+          if (at >= 0) { radicand = html.slice(j, at + endTag.length); end = at + endTag.length; }
+        }
+      } else {
+        const mt = /^[A-Za-z0-9\u0370-\u03ff\u0304\u0302]+/.exec(html.slice(j));
+        if (mt) { radicand = mt[0]; end = j + mt[0].length; }
+        else { radicand = html[j]; end = j + 1; }
+      }
+      if (!radicand) { out += ch; i++; continue; }
+      out += '<span class="rad"><span class="radsym">√</span><span class="radicand">' + radicand + '</span></span>';
+      i = end;
+    }
+    return out;
+  };
 
   /* ---------------- 侧边栏 & 路由 ---------------- */
   const state = {
@@ -239,7 +301,7 @@
         ${tags}
         <span class="kloc">${loc}</span>
       </div>
-      <div class="kbody">${p.body || ''}</div>
+      <div class="kbody">${KB.mathify(p.body || '')}</div>
     </article>`;
   }
   function tagCls(t) {
@@ -253,7 +315,7 @@
   function summaryHtml(s) {
     const sm = s.summary || {};
     const col = (title, arr, cls) => arr && arr.length
-      ? `<div><h6>${title}</h6><ul class="${cls}">${arr.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
+      ? `<div><h6>${title}</h6><ul class="${cls}">${arr.map(x => `<li>${KB.mathify(x)}</li>`).join('')}</ul></div>` : '';
     return `<div class="summary">
       <div class="sh"><span class="t">小结</span><h4>§${s.id} ${s.title} · 知识小结</h4></div>
       <div class="sb"><div class="cols">
@@ -302,7 +364,7 @@
     const diff = q.diff || 2;
     const diffName = ['', '基础', '中等', '提高'][diff];
     const opts = (q.opts || []).length
-      ? `<div class="opts">${q.opts.map((o, i) => `<div class="o">${String.fromCharCode(65 + i)}. ${o}</div>`).join('')}</div>` : '';
+      ? `<div class="opts">${q.opts.map((o, i) => `<div class="o">${String.fromCharCode(65 + i)}. ${KB.mathify(o)}</div>`).join('')}</div>` : '';
     const srcLinks = [
       q.src ? `<span>${q.src}</span>` : '',
       q.book ? `<a href="${KB.bookHref(q.book)}" target="_blank" rel="noopener">教材 p.${q.book}</a>` : '',
@@ -314,11 +376,11 @@
         <span class="badge ${diff >= 3 ? 'hard' : diff === 2 ? 'key' : 'ext'}">${diffName}</span>
         <span class="master" data-master="${q.id}">✓ 掌握</span>
         <span class="qsrc">${srcLinks}</span></div>
-      <div class="qtext">${q.q}</div>
+      <div class="qtext">${KB.mathify(q.q)}</div>
       ${opts}
       <button class="ansbtn" data-ans="${q.id}">显示答案与解析</button>
       <div class="sol" data-sol="${q.id}"><span class="at">答案解析</span>
-        ${q.ans ? `<div class="ansline">答案：${q.ans}</div>` : ''}${q.sol || ''}</div>
+        ${q.ans ? `<div class="ansline">答案：${KB.mathify(q.ans)}</div>` : ''}${KB.mathify(q.sol || '')}</div>
     </div>`;
   }
 
@@ -422,7 +484,7 @@
     crumb(`知识册 / 附录 / ${a.title}`);
     $('#content').innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">附录 · APPENDIX</div>
       <h2>${a.title}</h2><p class="sub">${a.sub || ''}</p></div>
-      <div class="appendix-body">${a.body}</div>
+      <div class="appendix-body">${KB.mathify(a.body)}</div>
       <div class="pagenav"><a href="#/home"><small>返回</small>知识册总览</a><span></span></div>
       <div style="height:40px"></div></div>`;
     postRender();
@@ -435,6 +497,7 @@
     renderMaps();
     applyAnnotations();
     bindQuiz();
+    bindReview();
     updateAnnoCount();
   }
 
@@ -533,6 +596,31 @@
       });
     }
   }
+  function bindReview() {
+    $$('.rq').forEach(q => {
+      if (q.dataset.rqBound) return;
+      q.dataset.rqBound = '1';
+      const id = q.dataset.rqid;
+      const sol = q.querySelector('[data-rsol]'), btn = q.querySelector('[data-rans]'), m = q.querySelector('[data-rmaster]');
+      if (btn && sol) btn.onclick = () => {
+        sol.classList.toggle('open');
+        btn.textContent = sol.classList.contains('open') ? '收起答案' : '显示答案与解析';
+        q.classList.toggle('solved', sol.classList.contains('open'));
+      };
+      if (m) {
+        const store = LS.get('kb.rq', {});
+        if (store[id]) m.classList.add('on');
+        m.onclick = () => {
+          const st = LS.get('kb.rq', {});
+          const on = !m.classList.contains('on');
+          m.classList.toggle('on', on);
+          if (on) st[id] = 1; else delete st[id];
+          LS.set('kb.rq', st);
+        };
+      }
+    });
+  }
+
   function updateQuizStat() {
     const c = state.chapter; if (!c) return;
     const total = (c.quiz || []).length;
@@ -858,7 +946,7 @@
             <span class="chip green">${c.quiz.length} 道习题</span>
           </div>
         </div>
-        ${c.lede ? `<div class="lede">${c.lede}</div>` : ''}
+        ${c.lede ? `<div class="lede">${KB.mathify(c.lede)}</div>` : ''}
         <div class="mapsec"><div class="mindmap-box" data-map="${c.id}"><div class="mm-scroll"><div class="mm-canvas"></div></div></div></div>`;
       return head + c.sections.map(s => sectionHtml(c, s)).join('') + galleryHtml(c) + quizSectionHtml(c) + '</div>';
     }).join('');
