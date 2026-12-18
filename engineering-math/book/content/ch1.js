@@ -59,7 +59,14 @@ KB.chapters.push({
           id: 'b', title: '模、辐角与辐角主值', level: 'core', stars: 5, role: '主要',
           tags: ['公式', '易错', '必考'], ppt: 9,
           body: `<p><b>模</b>：|<i>z</i>| = <i>r</i> = √(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)；<b>辐角</b>：以正实轴为始边、向量 <i>OP</i> 为终边的角，记为 Arg <i>z</i>，是多值的，Arg <i>z</i> = arg <i>z</i> + 2<i>k</i>π。主值 arg <i>z</i> ∈ (−π, π]：</p>
-          ${fm('arg <i>z</i> = <span style="font-size:1.05em">⎧</span> arctan(<i>y</i>/<i>x</i>)，&nbsp; <i>x</i> &gt; 0<br>π/2，&nbsp; <i>x</i> = 0，<i>y</i> &gt; 0；&nbsp; −π/2，&nbsp; <i>x</i> = 0，<i>y</i> &lt; 0<br>arctan(<i>y</i>/<i>x</i>) + π，&nbsp; <i>x</i> &lt; 0，<i>y</i> ≥ 0<br>arctan(<i>y</i>/<i>x</i>) − π，&nbsp; <i>x</i> &lt; 0，<i>y</i> &lt; 0<br>π，&nbsp; <i>x</i> &lt; 0，<i>y</i> = 0')}
+          ${fm('<i>arg</i> <i>z</i> = <span class="cases"><span class="brace">{</span><span class="rows">'
+            + '<span class="row">arctan(<i>y</i>/<i>x</i>)，&nbsp; <i>x</i> &gt; 0</span>'
+            + '<span class="row">π/2，&nbsp; <i>x</i> = 0，<i>y</i> &gt; 0</span>'
+            + '<span class="row">−π/2，&nbsp; <i>x</i> = 0，<i>y</i> &lt; 0</span>'
+            + '<span class="row">arctan(<i>y</i>/<i>x</i>) + π，&nbsp; <i>x</i> &lt; 0，<i>y</i> ≥ 0</span>'
+            + '<span class="row">arctan(<i>y</i>/<i>x</i>) − π，&nbsp; <i>x</i> &lt; 0，<i>y</i> &lt; 0</span>'
+            + '<span class="row">π，&nbsp; <i>x</i> &lt; 0，<i>y</i> = 0</span>'
+            + '</span></span>')}
           <p>等价地，用反余弦统一表示（<i>z</i> ≠ 0）：</p>
           ${fm('arg <i>z</i> = arccos(<i>x</i>/|<i>z</i>|)（<i>y</i> ≥ 0）；&nbsp; arg <i>z</i> = −arccos(<i>x</i>/|<i>z</i>|)（<i>y</i> &lt; 0）')}
           ${box('warn', '四个最容易错的地方', '<ul><li><b>负实轴</b>：arg(−1) = π（不是 0，也不是 −π）。</li><li><b>虚轴</b>：arg(i) = π/2，arg(−i) = −π/2。</li><li><b>多值性</b>：arg(<i>z</i><sub>1</sub><i>z</i><sub>2</sub>) = arg <i>z</i><sub>1</sub> + arg <i>z</i><sub>2</sub> 只在模 2π 意义下成立，主值可能差 2π。</li><li>|<i>z</i>| 是实数，Arg 是角，两者不能混用。</li></ul>')}

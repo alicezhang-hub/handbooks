@@ -48,6 +48,7 @@
 
   G.fm = html => `<div class="fm">${html}</div>`;
   G.frac = (a, b) => `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`;
+  G.sqrt = expr => `<span class="rad"><span class="radsym">√</span><span class="radicand">${expr}</span></span>`;
   G.box = (type, title, html) =>
     `<div class="box ${type}">${title ? `<span class="bt">${title}</span>` : ''}${html}</div>`;
   G.tbl = o => {
@@ -93,6 +94,119 @@
   G.legend = rows => `<div class="legend-row">${rows.map(r =>
     `<span class="k"><i style="background:${r[1]}"></i>${r[0]}</span>`).join('')}</div>`;
 
+  /* ---------------- 数学排版内核 ----------------
+     统一处理：√(...) → 带顶线的标准根号；Unicode 上下标 → <sup>/<sub>；
+     文本记法 e^{iax}、u_x、f^{(n)} → HTML 上下标；孤立拉丁/希腊变量 → 斜体。
+     只在文本节点上操作，不触碰标签与属性。 */
+  const SUP_MAP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9',
+    '⁺':'+','⁻':'−','⁼':'=','⁽':'(','⁾':')','ⁿ':'n','ⁱ':'i' };
+  const SUB_MAP = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9',
+    '₊':'+','₋':'−','₌':'=','₍':'(','₎':')','ₐ':'a','ₑ':'e','ₕ':'h','ᵢ':'i','ⱼ':'j','ₖ':'k','ₗ':'l',
+    'ₘ':'m','ₙ':'n','ₒ':'o','ₚ':'p','ᵣ':'r','ₛ':'s','ₜ':'t','ᵤ':'u','ᵥ':'v','ₓ':'x' };
+
+  function mathMapNodes(html, fn, skipTags) {
+    let out = '', i = 0;
+    const stack = [];
+    const skip = skipTags || [];
+    while (i < html.length) {
+      if (html[i] === '<') {
+        const gt = html.indexOf('>', i);
+        if (gt < 0) { out += html.slice(i); break; }
+        const tag = html.slice(i, gt + 1);
+        out += tag;
+        const m = /^<\s*(\/)?\s*([A-Za-z][A-Za-z0-9]*)/.exec(tag);
+        if (m) {
+          const name = m[2].toLowerCase();
+          if (m[1]) {
+            for (let k = stack.length - 1; k >= 0; k--) if (stack[k] === name) { stack.length = k; break; }
+          } else if (!/\/>\s*$/.test(tag) && !/^(br|img|hr|input|meta|link)$/.test(name)) {
+            stack.push(name);
+          }
+        }
+        i = gt + 1;
+        continue;
+      }
+      const lt = html.indexOf('<', i);
+      const end = lt < 0 ? html.length : lt;
+      const text = html.slice(i, end);
+      const blocked = stack.some(t => skip.indexOf(t) >= 0);
+      out += blocked ? text : fn(text, {
+        italic: stack.some(t => t === 'i' || t === 'em' || t === 'var'),
+        bold: stack.some(t => t === 'b' || t === 'strong')
+      });
+      i = end;
+    }
+    return out;
+  }
+
+  function radicalizeHtml(html) {
+    let out = '', i = 0;
+    const len = html.length;
+    while (i < len) {
+      const ch = html[i];
+      if (ch !== '√') { out += ch; i++; continue; }
+      const lt = html.lastIndexOf('<', i), gt = html.lastIndexOf('>', i);
+      if (gt < lt && /radsym/.test(html.slice(lt, i))) { out += ch; i++; continue; }
+      let j = i + 1;
+      if (j >= len) { out += ch; i++; continue; }
+      let radicand = '', end = j;
+      if (html[j] === '(') {
+        let depth = 0, k = j;
+        for (; k < len; k++) {
+          if (html[k] === '(') depth++;
+          else if (html[k] === ')') { depth--; if (depth === 0) break; }
+        }
+        radicand = html.slice(j + 1, k);
+        end = k + 1;
+      } else if (html[j] === '<') {
+        const close = html.indexOf('>', j);
+        const tag = html.slice(j, close + 1);
+        const mt = /^<([a-zA-Z0-9]+)/.exec(tag);
+        if (mt) {
+          const name = mt[1], endTag = '</' + name + '>';
+          const at = html.indexOf(endTag, close + 1);
+          if (at >= 0) { radicand = html.slice(j, at + endTag.length); end = at + endTag.length; }
+        }
+      } else {
+        const mt = /^[A-Za-z0-9\u0370-\u03ff\u0304\u0302]+/.exec(html.slice(j));
+        if (mt) { radicand = mt[0]; end = j + mt[0].length; }
+        else { radicand = html[j]; end = j + 1; }
+      }
+      if (!radicand) { out += ch; i++; continue; }
+      out += '<span class="rad"><span class="radsym">√</span><span class="radicand">' + radicand + '</span></span>';
+      i = end;
+    }
+    return out;
+  }
+
+  function mathScripts(t) {
+    t = t.replace(/[\u00b2\u00b3\u00b9\u2070-\u2079\u207a\u207b\u207f\u2071]+/g, m =>
+      '<sup>' + Array.from(m).map(ch => SUP_MAP[ch] || ch).join('') + '</sup>');
+    t = t.replace(/[\u2080-\u209c\u1d62-\u1d6a]+/g, m =>
+      '<sub>' + Array.from(m).map(ch => SUB_MAP[ch] || ch).join('') + '</sub>');
+    t = t.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>')
+         .replace(/\^√([A-Za-z0-9]+)/g, '<sup>√$1</sup>')
+         .replace(/\^([A-Za-z0-9\u0370-\u03ff+\-−∞])/g, '<sup>$1</sup>')
+         .replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>')
+         .replace(/_([A-Za-z0-9α-ωΑ-Ω]+)/g, '<sub>$1</sub>');
+    return t;
+  }
+
+  function mathItalic(t, ctx) {
+    if (ctx.italic || ctx.bold) return t;
+    return t.replace(/(?<![A-Za-z0-9–\-])([A-Za-zα-ω])(?![A-Za-z0-9.–\-])/g, '<i>$1</i>');
+  }
+
+  KB.mathify = function (html) {
+    if (html == null) return '';
+    html = String(html);
+    /* 先处理 ^ / _ / Unicode 上下标，再把 √ 变成带顶线的根号（否则 1^√2 会被根号拆开） */
+    html = mathMapNodes(html, t => mathScripts(t), ['code', 'pre', 'script', 'style']);
+    if (html.indexOf('√') >= 0) html = radicalizeHtml(html);
+    html = mathMapNodes(html, (t, ctx) => mathItalic(t, ctx), ['code', 'pre', 'script', 'style', 'i', 'em', 'var', 'b', 'strong']);
+    return html;
+  };
+
   Object.assign(window, G);
   KB.G = G;
 
@@ -116,9 +230,9 @@
         h += `<div class="nav-sub">${pt ? pt.name : ''}</div>`;
       }
       const n = (i + 1).toString().padStart(2, '0');
-      h += `<a href="#/${c.id}" data-r="${c.id}"><span class="idx">${n}</span>${c.num} ${c.title}</a>`;
+      h += `<a href="#/${c.id}" data-r="${c.id}"><span class="idx">${n}</span>${c.num} ${KB.mathify(c.title)}</a>`;
       h += `<div class="subnav" data-sub="${c.id}" style="display:none">` +
-        c.sections.map(s => `<a class="sec-link" href="#/${c.id}/s${s.id}">§${s.id} ${s.title}</a>`).join('') +
+        c.sections.map(s => `<a class="sec-link" href="#/${c.id}/s${s.id}">§${s.id} ${KB.mathify(s.title)}</a>`).join('') +
         `<a class="sec-link" href="#/${c.id}/quiz">本章习题</a></div>`;
     });
     h += '<div class="nav-group">附录</div>';
@@ -213,8 +327,8 @@
         const st = chapterStats(c);
         h += `<a class="chcard" href="#/${c.id}">
           <div class="num">${c.num} · ${c.ppt.f.replace('.pdf', '')}</div>
-          <h3>${c.title}</h3>
-          <div class="desc">${c.desc}</div>
+          <h3>${KB.mathify(c.title)}</h3>
+          <div class="desc">${KB.mathify(c.desc)}</div>
           <div class="foot"><span>${c.sections.length} 节</span><span>${st.total} 知识点</span><span>${st.q} 题</span><span>已掌握 ${st.learned}/${st.q}</span></div>
           <div class="glyph">${c.glyph || ''}</div>
         </a>`;
@@ -228,6 +342,7 @@
         <li><b>标注</b>：选中任意段落文字 → 弹出荧光笔工具条 → 选颜色/写笔记；右下角「标注」按钮查看全部笔记（存在浏览器本地）。</li>
         <li><b>自测</b>：习题答案默认隐藏，点击「显示答案」；掌握后点「✓ 掌握」，左侧章节计数会更新。</li>
         <li><b>打印</b>：顶栏「打印 / PDF」会生成适合 A4 的纯知识版（答案自动展开）。</li>
+        <li><b>PDF</b>：<a href="工程数学_知识册_打印版.pdf" target="_blank" rel="noopener">打开打印版 PDF</a>（A4 · 含封面与目录）。</li>
       </ul></div>
       <div style="height:30px"></div>
     </div>`;
@@ -249,14 +364,14 @@
     const anchor = `k-${c.id}-${s.id}-${p.id}`;
     return `<article class="kcard level-${lv}" id="${anchor}" data-pid="${p.id}">
       <div class="khead">
-        <h4><span class="kid">${p.id}</span>${p.title}</h4>
+        <h4><span class="kid">${p.id}</span>${KB.mathify(p.title)}</h4>
         <span class="badge ${lv}">${lvName}</span>
         <span class="stars" title="重要程度 ${stars}/5">${starHtml}</span>
         ${p.role ? `<span class="badge ${p.role === '主要' ? 'primary' : 'secondary'}">${p.role}</span>` : ''}
         ${tags}
         <span class="kloc">${loc}</span>
       </div>
-      <div class="kbody">${p.body || ''}</div>
+      <div class="kbody">${KB.mathify(p.body || '')}</div>
     </article>`;
   }
   function tagCls(t) {
@@ -270,7 +385,7 @@
   function summaryHtml(s) {
     const sm = s.summary || {};
     const col = (title, arr, cls) => arr && arr.length
-      ? `<div><h6>${title}</h6><ul class="${cls}">${arr.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
+      ? `<div><h6>${title}</h6><ul class="${cls}">${arr.map(x => `<li>${KB.mathify(x)}</li>`).join('')}</ul></div>` : '';
     return `<div class="summary">
       <div class="sh"><span class="t">小结</span><h4>§${s.id} ${s.title} · 知识小结</h4></div>
       <div class="sb"><div class="cols">
@@ -286,10 +401,10 @@
     const loc = (s.ppt && s.ppt.length)
       ? `<a class="chip" href="${KB.pptHref(pptFile(c, s), s.ppt[0])}" target="_blank" rel="noopener">课件 p.${s.ppt[0]}${s.ppt[1] && s.ppt[1] !== s.ppt[0] ? '–' + s.ppt[1] : ''}</a>`
       : '';
-    const goals = (s.goals && s.goals.length) ? `<div class="sec-goal"><span class="t">学习目标</span><ul>${s.goals.map(g => `<li>${g}</li>`).join('')}</ul></div>` : '';
+    const goals = (s.goals && s.goals.length) ? `<div class="sec-goal"><span class="t">学习目标</span><ul>${s.goals.map(g => `<li>${KB.mathify(g)}</li>`).join('')}</ul></div>` : '';
     return `<section class="section" id="s-${s.id}">
-      <div class="sec-title"><span class="n">§${s.id}</span><h3>${s.title}</h3><span class="loc">${loc}</span></div>
-      ${s.intro ? `<p style="color:var(--ink2)">${s.intro}</p>` : ''}
+      <div class="sec-title"><span class="n">§${s.id}</span><h3>${KB.mathify(s.title)}</h3><span class="loc">${loc}</span></div>
+      ${s.intro ? `<p style="color:var(--ink2)">${KB.mathify(s.intro)}</p>` : ''}
       ${goals}
       ${(s.points || []).map((p, i) => pointHtml(c, s, p, i)).join('')}
       ${summaryHtml(s)}
@@ -318,7 +433,7 @@
     const diff = q.diff || 2;
     const diffName = ['', '基础', '中等', '提高'][diff];
     const opts = (q.opts || []).length
-      ? `<div class="opts">${q.opts.map((o, i) => `<div class="o">${String.fromCharCode(65 + i)}. ${o}</div>`).join('')}</div>` : '';
+      ? `<div class="opts">${q.opts.map((o, i) => `<div class="o">${String.fromCharCode(65 + i)}. ${KB.mathify(o)}</div>`).join('')}</div>` : '';
     const srcLinks = [
       q.src ? `<span>${q.src}</span>` : '',
       q.ppt ? `<a href="${KB.pptHref(pptFile(c, q), q.ppt)}" target="_blank" rel="noopener">PPT p.${q.ppt}</a>` : ''
@@ -329,11 +444,11 @@
         <span class="badge ${diff >= 3 ? 'hard' : diff === 2 ? 'key' : 'ext'}">${diffName}</span>
         <span class="master" data-master="${q.id}">✓ 掌握</span>
         <span class="qsrc">${srcLinks}</span></div>
-      <div class="qtext">${q.q}</div>
+      <div class="qtext">${KB.mathify(q.q)}</div>
       ${opts}
       <button class="ansbtn" data-ans="${q.id}">显示答案与解析</button>
       <div class="sol" data-sol="${q.id}"><span class="at">答案解析</span>
-        ${q.ans ? `<div class="ansline">答案：${q.ans}</div>` : ''}${q.sol || ''}</div>
+        ${q.ans ? `<div class="ansline">答案：${KB.mathify(q.ans)}</div>` : ''}${KB.mathify(q.sol || '')}</div>
     </div>`;
   }
 
@@ -358,7 +473,7 @@
     groups.forEach(g => {
       if (!g.items.length) return;
       h += `<div class="qgroup" data-qgroup="${g.sid}">
-        <div class="qh"><b>§${g.sid} ${g.title}</b><span class="sub">${g.items.length} 题</span></div>
+        <div class="qh"><b>§${g.sid} ${KB.mathify(g.title)}</b><span class="sub">${g.items.length} 题</span></div>
         ${g.items.map(q => quizHtml(c, q)).join('')}
       </div>`;
     });
@@ -370,12 +485,12 @@
     if (!c) { location.hash = '#/home'; return; }
     state.chapter = c;
     const st = chapterStats(c);
-    crumb(`知识册 / ${c.num} ${c.title}`);
+    crumb(`知识册 / ${c.num} ${KB.mathify(c.title)}`);
     let h = `<div class="wrap">
       <div class="page-head">
         <div class="kicker">${c.num} · CHAPTER</div>
-        <h2>${c.title}</h2>
-        <p class="sub">${c.sub}</p>
+        <h2>${KB.mathify(c.title)}</h2>
+        <p class="sub">${KB.mathify(c.sub)}</p>
         <div class="meta">
           <span class="chip"><b>课件</b> ${c.ppt.f.replace('.pdf', '')} · ${c.ppt.pages} 页</span>
           <span class="chip blue">${c.sections.length} 节</span>
@@ -383,7 +498,7 @@
           <span class="chip green">${st.q} 道习题</span>
         </div>
       </div>
-      ${c.lede ? `<div class="lede">${c.lede}</div>` : ''}
+      ${c.lede ? `<div class="lede">${KB.mathify(c.lede)}</div>` : ''}
       <div class="mapsec">
         <div class="sec-title"><span class="n">导图</span><h3>本章思维导图</h3>
           <span class="loc"><span class="mini">点击节点跳转到对应小节 · 节点右侧数字为课件页码</span></span></div>
@@ -395,9 +510,9 @@
           </div>
           <div class="mm-scroll"><div class="mm-canvas"></div></div>
           <div class="legend">
-            <span><i style="background:#b0392c"></i>章主题</span>
-            <span><i style="background:#dcbf82"></i>节（点击跳转）</span>
-            <span><i style="background:#fffdf8;border:1px solid #ded5c2"></i>知识点</span>
+            <span><i style="background:#7d3a66"></i>章主题</span>
+            <span><i style="background:#dbb3c8"></i>节（点击跳转）</span>
+            <span><i style="background:#fffdfe;border:1px solid #e3d7e6"></i>知识点</span>
             <span>p.xx = 课件页码</span>
           </div>
         </div>
@@ -426,8 +541,8 @@
   function prevNext(c) {
     const i = KB.chapters.indexOf(c);
     const p = KB.chapters[i - 1], n = KB.chapters[i + 1];
-    return `${p ? `<a class="prev" href="#/${p.id}"><small>上一章</small>${p.num} ${p.title}</a>` : '<span></span>'}
-      ${n ? `<a class="next" href="#/${n.id}"><small>下一章</small>${n.num} ${n.title}</a>` : '<span></span>'}`;
+    return `${p ? `<a class="prev" href="#/${p.id}"><small>上一章</small>${p.num} ${KB.mathify(p.title)}</a>` : '<span></span>'}
+      ${n ? `<a class="next" href="#/${n.id}"><small>下一章</small>${n.num} ${KB.mathify(n.title)}</a>` : '<span></span>'}`;
   }
 
   function renderAppendix(id) {
@@ -435,8 +550,8 @@
     if (!a) { location.hash = '#/home'; return; }
     crumb(`知识册 / 附录 / ${a.title}`);
     $('#content').innerHTML = `<div class="wrap"><div class="page-head"><div class="kicker">附录 · APPENDIX</div>
-      <h2>${a.title}</h2><p class="sub">${a.sub || ''}</p></div>
-      <div class="appendix-body">${a.body}</div>
+      <h2>${KB.mathify(a.title)}</h2><p class="sub">${KB.mathify(a.sub || '')}</p></div>
+      <div class="appendix-body">${KB.mathify(a.body)}</div>
       <div class="pagenav"><a href="#/home"><small>返回</small>知识册总览</a><span></span></div>
       <div style="height:40px"></div></div>`;
     postRender();
@@ -863,8 +978,8 @@
       const head = `<div class="wrap print-chapter" id="print-${c.id}">
         <div class="page-head">
           <div class="kicker">${c.num} · CHAPTER</div>
-          <h2>${c.title}</h2>
-          <p class="sub">${c.sub}</p>
+          <h2>${KB.mathify(c.title)}</h2>
+          <p class="sub">${KB.mathify(c.sub)}</p>
           <div class="meta">
             <span class="chip"><b>课件</b> ${c.ppt.f.replace('.pdf', '')}</span>
             <span class="chip blue">${c.sections.length} 节</span>
@@ -872,7 +987,7 @@
             <span class="chip green">${c.quiz.length} 道习题</span>
           </div>
         </div>
-        ${c.lede ? `<div class="lede">${c.lede}</div>` : ''}
+        ${c.lede ? `<div class="lede">${KB.mathify(c.lede)}</div>` : ''}
         <div class="mapsec"><div class="mindmap-box" data-map="${c.id}"><div class="mm-scroll"><div class="mm-canvas"></div></div></div></div>`;
       return head + c.sections.map(s => sectionHtml(c, s)).join('') + galleryHtml(c) + quizSectionHtml(c) + '</div>';
     }).join('');

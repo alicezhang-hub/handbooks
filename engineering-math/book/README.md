@@ -8,6 +8,8 @@
 - 打开方式一：双击 `知识册/index.html`（建议 Chrome / Edge），无需联网，课件页码链接可用。
 - 打开方式二：在 `工程数学` 目录起一个静态服务（`python -m http.server 8123`），访问 `/知识册/`。
 - 打印：顶栏「打印 / PDF」，或直接打开 `知识册/print.html`。
+- PDF 打印版：`知识册/工程数学_知识册_打印版.pdf`（A4，127 页，含封面、带页码目录、全部知识点、例题与习题解析）。
+- 版式：本册采用与其他知识册不重复的「暮紫 + 月白」色调；公式统一使用 Times New Roman / Cambria Math 数学排版（变量斜体、函数直立、分式、根号顶线、上下标与分段函数统一处理）。
 
 ---
 
@@ -47,10 +49,12 @@
 ```
 知识册/
 ├── index.html                  ← 入口
-├── print.html                  ← 打印拼装页
+├── print.html                  ← 打印拼装页（含封面与目录）
+├── 工程数学_知识册_打印版.pdf   ← PDF 知识册
 ├── assets/css/app.css
 ├── assets/js/app.js            ← 路由、渲染、搜索、标注、打印（由概率论知识册改造：板块分组 + 课件页码）
-├── assets/js/mindmap.js        ← 思维导图 SVG 生成器
+├── assets/js/mindmap.js        ← 思维导图 SVG 生成器（支持上下标数学排版）
+├── assets/js/pagemap.js        ← PDF 目录页码映射
 └── content/
     ├── ch1.js … ch5.js         ← 复变函数五章
     ├── ch6.js                  ← 矢量与场
@@ -81,9 +85,18 @@ KB.chapters.push({
 });
 ```
 
-`body` 中可直接用全局助手：`fm()` 公式块、`frac(a,b)` 分式、`box(type,title,html)` 提示框（def/thm/tip/warn/ex）、`tbl({head,rows,caption})` 表格、`flow([...])` 流程图。
+`body` 中可直接用全局助手：`fm()` 公式块、`frac(a,b)` 分式、`sqrt(expr)` 根式、`box(type,title,html)` 提示框（def/thm/tip/warn/ex）、`tbl({head,rows,caption})` 表格、`flow([...])` 流程图。渲染层会自动把 `√(...)`、`^`/`_`、Unicode 上下标和孤立变量整理为标准数学排版；写公式时建议直接用 `<i>变量</i>`、`<sup>`、`<sub>`、`<span class="frac">`。
 
-## 六、说明
+## 六、PDF 重新生成
+
+```powershell
+# 用本机 Chrome 无头模式打印 print.html（A4，带页码页脚）
+# 或直接用 Chrome 打开 print.html → Ctrl+P → 另存为 PDF
+```
+
+先打开 `print.html` 检查封面、目录与公式；目录页码保存在 `assets/js/pagemap.js`，改动内容后若页数变化，记得重新核对该文件。
+
+## 七、说明
 
 - 页码一律指**课件 PDF 的页码**（课程以课件为准；教材页码未标注）。
 - 课件 PDF 版权归授课教师，仅供个人学习使用。

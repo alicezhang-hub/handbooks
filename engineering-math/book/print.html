@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工程数学 · 知识册（打印版）</title>
+<title>工程数学 · 知识册</title>
 <link rel="stylesheet" href="assets/css/app.css">
 <style>
   .sidebar,.topbar,#progress,.drawer,#annoBar,.quiz-tools,.toast,.pagenav{display:none!important}
@@ -13,6 +13,35 @@
   .print-chapter .page-head{padding-top:4mm}
   .mindmap-box{border:none;box-shadow:none;padding:0}
   .mindmap-box .mm-scroll{overflow:visible}
+
+  /* 封面与目录（PDF 打印版） */
+  .pdf-cover{
+    min-height:246mm; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; break-after:page; page-break-after:always; color:var(--ink);
+  }
+  .pdf-cover .seal{
+    width:120px; height:120px; border:3px double var(--red); border-radius:50%;
+    display:grid; place-items:center; color:var(--red); font-size:23px; line-height:1.25;
+    letter-spacing:3px; margin-bottom:28px; font-family:var(--font);
+  }
+  .pdf-cover .eyebrow{font-family:var(--font-sans); font-size:11pt; letter-spacing:7px; color:var(--red); margin-bottom:12px}
+  .pdf-cover h1{font-size:44pt; letter-spacing:9px; margin:0 0 10px; font-weight:700; color:#2a1f2a}
+  .pdf-cover .sub{font-size:15pt; letter-spacing:2px; color:#5a4a58; margin:0 0 20px}
+  .pdf-cover .rule{width:120px; height:2px; background:var(--red); opacity:.65; margin:0 auto 22px}
+  .pdf-cover .note{font-size:10.5pt; color:#6a5d66; line-height:1.9; max-width:125mm; margin:0 auto}
+  .pdf-cover .stats{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:26px; font-family:var(--font-sans); font-size:9pt; color:#5a4a58}
+  .pdf-cover .stats span{border:1px solid #d9c9d7; border-radius:20px; padding:4px 12px; background:#fbf7fb}
+  .pdf-cover .foot{margin-top:34px; font-family:var(--font-sans); font-size:9pt; letter-spacing:4px; color:#8a7b87}
+
+  .pdf-toc{break-after:page; page-break-after:always; padding-top:4mm}
+  .pdf-toc h2{font-size:22pt; letter-spacing:4px; margin:4pt 0 14pt; color:#2a1f2a}
+  .pdf-toc .kicker{font-family:var(--font-sans); font-size:9pt; letter-spacing:4px; color:var(--red)}
+  .pdf-toc .part{font-family:var(--font-sans); font-size:9.5pt; font-weight:700; letter-spacing:2px; color:var(--red); margin:12pt 0 5pt; padding-bottom:3pt; border-bottom:1px solid #e2d5e1}
+  .pdf-toc .ch{font-size:11pt; font-weight:600; margin:5pt 0 2pt; display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+  .pdf-toc .secs{font-size:8.6pt; color:#6a5d66; line-height:1.75; margin:0 0 4pt; padding-left:12pt}
+  .pdf-toc .appendix{font-size:10pt; margin:4pt 0; display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+  .pdf-toc .pg{font-family:var(--font-sans); font-size:8.6pt; font-weight:400; color:#8a7b87; white-space:nowrap}
+  .pdf-toc .meta{font-size:9pt; color:#8a7b87; margin-top:14pt}
 </style>
 </head>
 <body>
@@ -29,14 +58,44 @@
 <script src="content/ch8.js"></script>
 <script src="content/appendix.js"></script>
 <script src="assets/js/mindmap.js"></script>
+<script src="assets/js/pagemap.js"></script>
 <script>
 window.addEventListener('load', function () {
   var c = document.getElementById('content');
   if (!window.KB || !KB.buildPrint) { c.textContent = '数据加载失败'; return; }
-  c.innerHTML = KB.buildPrint() + (KB.appendices || []).map(function (a) {
+  var totalPts = KB.chapters.reduce(function (n, ch) { return n + ch.sections.reduce(function (m, s) { return m + s.points.length; }, 0); }, 0);
+  var totalQ = KB.chapters.reduce(function (n, ch) { return n + (ch.quiz || []).length; }, 0);
+  var cover = '<section class="pdf-cover">' +
+    '<div class="seal">工程<br>数学</div>' +
+    '<div class="eyebrow">ENGINEERING MATHEMATICS</div>' +
+    '<h1>工程数学</h1>' +
+    '<div class="sub">复变函数 · 矢量与场 · 数学物理方法</div>' +
+    '<div class="rule"></div>' +
+    '<div class="note">依据郭玉翠《复变函数与数学物理方法》（清华大学出版社）<br>与北京邮电大学王俊老师课堂课件整理</div>' +
+    '<div class="stats"><span>3 板块</span><span>8 章</span><span>35 节</span><span>' + totalPts + ' 个知识点</span><span>' + totalQ + ' 道习题</span></div>' +
+    '<div class="foot">知识册 · 打印版</div>' +
+    '</section>';
+  var toc = '<section class="pdf-toc"><div class="kicker">CONTENTS</div><h2>目录</h2>';
+  KB.parts.forEach(function (pt) {
+    var list = KB.chapters.filter(function (ch) { return ch.part === pt.id; });
+    if (!list.length) return;
+    toc += '<div class="part">' + pt.name + ' · ' + pt.sub + '</div>';
+    list.forEach(function (ch) {
+      var pg = (window.KB_PAGEMAP || {})[ch.id];
+      toc += '<div class="ch"><span>' + ch.num + '　' + ch.title + '</span>' + (pg ? '<span class="pg">' + pg + '</span>' : '') + '</div>' +
+        '<div class="secs">' + ch.sections.map(function (s) { return '§' + s.id + ' ' + s.title; }).join('　·　') + '</div>';
+    });
+  });
+  toc += '<div class="part">附录</div>';
+  KB.appendices.forEach(function (a) {
+    var pg = (window.KB_PAGEMAP || {})['app-' + a.id];
+    toc += '<div class="appendix"><span>A' + a.no + '　' + a.title + '</span>' + (pg ? '<span class="pg">' + pg + '</span>' : '') + '</div>';
+  });
+  toc += '<div class="meta">页码链接与课件 PDF 对应：每个知识点右上角的「PPT p.xx」指向课件原页。</div></section>';
+  c.innerHTML = cover + toc + KB.buildPrint() + (KB.appendices || []).map(function (a) {
     return '<div class="wrap print-chapter" id="print-app-' + a.id + '">' +
-      '<div class="page-head"><div class="kicker">附录 · APPENDIX</div><h2>' + a.title + '</h2><p class="sub">' + (a.sub || '') + '</p></div>' +
-      a.body + '</div>';
+      '<div class="page-head"><div class="kicker">附录 · APPENDIX</div><h2>' + KB.mathify(a.title) + '</h2><p class="sub">' + KB.mathify(a.sub || '') + '</p></div>' +
+      KB.mathify(a.body) + '</div>';
   }).join('');
   KB.mountAll();
   document.documentElement.setAttribute('data-print', '1');
