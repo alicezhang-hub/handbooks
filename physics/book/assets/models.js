@@ -72,5 +72,5 @@ function setShell(step){
   document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===step)));
   $('reason').innerHTML='<h3>'+['B 的总电荷为零','B 的电势为零','B 的总电荷锁定为 −q','A 的电势为零，B 仍孤立'][step]+'</h3><p>'+
   ['A 保持 q，内壁必须有 −q。孤立壳保持中性，外壁补上 q。','大地可和 B 交换电荷。球与内壁对壳的电势贡献抵消，剩下外壁一项 ky/c，故 y = 0。','刚断开时电荷不跳变。以后 B 不能再与大地交换电荷，守住的是断开时的总电荷，不保证电势为零。','令 A 现带 x，B 内壁为 −x，外壁为 x−q。由 Uᴬ = 0 得 (x−q)/c + x(1/a−1/b) = 0。代入半径，x = q/3，接地球仍可带电。'][step]+
-  '</p><p class="eq">B 合计　'+signed(y-x)+'<br>整组导体　'+signed(y)+'</p>';
+  '</p><p class="eq">B 合计　'+signed(y-x)+'<br>整组导体　'+signed(y)+'</p>';typeset.render($('reason'));
 }

@@ -74,7 +74,8 @@ function refreshDeck(){
   askCard();
  }else listCards();
 }
-function listCards(){
+function listCards(){makeList();typeset.render($("cardArea"))}
+function makeList(){
  const q=$('findEq').value.trim().toLowerCase();
  let last=-1,rows=rangeRows().filter(r=>[r.scene,r.eq,r.tip,topics.find(t=>t[0]===r.key)[2]].join(' ').toLowerCase().includes(q));
  $('cardArea').innerHTML='<p class="counter">'+rows.length+' 个场景　·　待复习 '+weak.size+'</p>'+rows.map(r=>{
@@ -82,7 +83,8 @@ function listCards(){
   return heading+'<div class="formula-row" id="formula-'+r.id+'"><div><b>'+esc(r.scene)+'</b><button data-weak="'+r.id+'" aria-pressed="'+marked(r)+'">'+(marked(r)?'已加入待复习':'加入待复习')+'</button></div><div>'+back(r)+'</div></div>';
  }).join('')+(rows.length?'':'<p>这个范围内没有匹配的场景。可以清空关键词或切换范围。</p>');
 }
-function askCard(){
+function askCard(){makeCard();typeset.render($("cardArea"))}
+function makeCard(){
  const r=deck[pos];
  $('cardArea').innerHTML=!r?'<div class="quiz"><h2>'+(deck.length?'本轮已完成':'暂无待复习卡片')+'</h2><p>本轮共 '+deck.length+' 张，需再练 '+missed.length+' 张。</p>'+(missed.length?'<button id="retry">只练本轮错卡</button>':'<a href="#recall">练习振动、波动与光学</a>')+'</div>':
  '<div class="quiz"><div class="counter">'+short[r.ch]+'　 /　'+(pos+1)+' / '+deck.length+'</div><progress max="'+deck.length+'" value="'+pos+'"></progress><h2>'+esc(r.scene)+'</h2><p>写出关系式。题目少了哪个条件，就不能直接用？</p><button class="primary" id="flip">核对公式和条件</button><div hidden id="solution">'+back(r)+'<div class="links"><button id="again">还要练</button><button class="primary" id="correct">记住了，下一张</button></div></div></div>';
@@ -110,7 +112,7 @@ function toolPage(id){
   refreshDeck();
   if(row) $('formula-'+row.id).scrollIntoView({block:'center'});
  }else $('tools').innerHTML=overview();
- const label=model?'电磁学建模':view==='recall'?'公式自测':view==='overview'?'全册关系图':'场景公式表';
+ typeset.render($("tools"));const label=model?'电磁学建模':view==='recall'?'公式自测':view==='overview'?'全册关系图':'场景公式表';
  document.querySelectorAll('.tool-nav a').forEach(a=>a.classList.toggle('selected',a.textContent===label));
  $('locationText').textContent=label;$('resultStatus').textContent='';
  if(view!=='card'){if(model&&id!=='models')$(id).scrollIntoView();else window.scrollTo(0,0)}

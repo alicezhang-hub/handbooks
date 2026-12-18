@@ -141,3 +141,15 @@ p.eq{padding:12px 16px;background:#f0ebfa;border-radius:7px}
  .quiz{padding:15px}.eq,#solution .eq{font-size:17px}#tools details{padding:11px}
 }
 @media print{.reading-layout{display:block}.bookpage{padding:0}.chooser,.steps,.formula-row button,.links{display:none}.formula-row,.tree section>a{break-inside:avoid}.flow>.flow-node,.tree>strong{print-color-adjust:exact}}
+/* Stretchy operators use the browser's math font for extensible glyphs. */
+math{font-family:"Cambria Math",math;math-style:normal;vertical-align:middle;max-width:100%}
+math :is(mi,mn,mtext),.eq,.math-scroll,.problem-figure svg text{font-family:"Times New Roman","SimSun",serif!important;font-weight:400}
+math mi{ text-transform:none;font-style:italic}
+math mi:not(:only-child){text-transform:none}
+math mi:has(+mspace){font-style:normal}
+math mfrac{padding-inline:.12em}
+math mfrac mfrac{math-style:compact}
+.eq math,.tree math,.study-text math,.problem math{margin:.14em .06em}
+.tree math{font-size:1.14em}
+.eq,.tree a>div,.formula-row>div,.quiz{min-width:0;overflow-x:auto}
+.eq math,.tree math{max-width:none}

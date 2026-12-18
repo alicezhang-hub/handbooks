@@ -33,22 +33,7 @@ window.addEventListener('resize',checkFormulaOverflow);
 document.addEventListener('toggle',event=>{
  if(event.target.matches('details.answer')&&event.target.open)checkFormulaOverflow();
 },true);
-function formatMath(value) {
-  const supers='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᐟ';
-  const subs='₀₁₂₃₄₅₆₇₈₉ₐᵦₑᵢₙₚₛₜᵣ';
-  const translate=(s,from,to)=>[...s].map(c=>to[from.indexOf(c)]).join('');
-  return value.split(/([A-Za-zα-ωΑ-Ω][⃗̂]?(?:_[A-Za-z]+|[₀₁₂₃₄₅₆₇₈₉ₐᵦₑᵢₙₚₛₜᵣ]+)?[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᐟ]*|[0-9][⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᐟ]+)/g)
-    .map((text,i)=>{
-      if(i%2===0||text.length===1)return esc(text);
-      const [,base,accent,sub,power]=text.match(/^(.)([⃗̂]?)(_?[A-Za-z]+|[₀₁₂₃₄₅₆₇₈₉ₐᵦₑᵢₙₚₛₜᵣ]+)?([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᐟ]*)$/);
-      const kind=/[0-9]/.test(base)?'mn':'mi';
-      let math='<'+kind+'>'+esc(base)+'</'+kind+'>';
-      if(accent)math='<mover accent="true">'+math+'<mo>'+(accent==='⃗'?'→':'^')+'</mo></mover>';
-      if(sub)math='<msub>'+math+'<mtext>'+esc(sub.startsWith('_')?sub.slice(1):translate(sub,subs,'0123456789abeinpstr'))+'</mtext></msub>';
-      if(power)math='<msup>'+math+'<mtext>'+esc(translate(power,supers,'0123456789+−/'))+'</mtext></msup>';
-      return '<math xmlns="http://www.w3.org/1998/Math/MathML">'+math+'</math>';
-    }).join('');
-}
+function formatMath(value){return typeset.text(value)}
 const knowledgeFigures={force:58,electric:5,gauss:56,potential:13,conductor:17,edipole:18,dielectric:20,cap:21,current:26,biot:29,bgauss:32,ampere:57,bforce:39,lorentz:40,magmat:43,hfield:44,faraday:46,motional:48,induced:51,inductance:53};
 function problemDiagram(i,scope="q") {
  if(scope==="q"&&[56,57,58].includes(i))return "";
@@ -266,7 +251,7 @@ function build(){
  '<article class="bookpage chapter-review" data-ch="'+ci+'" data-kind="summary" id="review-'+ci+'"><div class="folio">第 '+(ci+1)+' 章 · 知识回顾<span>P'+number()+'</span></div><h2>把这一章串起来</h2><p class="lead">'+summary+'</p><table><thead><tr><th>知识主题</th><th>应用时先问</th></tr></thead><tbody>'+ts.map(t=>'<tr><td><a href="#k-'+t[0]+'">'+esc(t[2])+'</a></td><td>'+formatMath(t[6])+'</td></tr>').join('')+'</tbody></table><a class="practice-link" href="#practice-'+ci+'">进入本章习题</a></article>'+
  '<div id="practice-'+ci+'" class="practice-start" data-ch="'+ci+'"><p class="eyebrow">第 '+(ci+1)+' 章 / 习题</p><h2>用题目检验理解</h2><p>先独立作答，再展开提示与解析。自编题已在题名中注明。</p></div>'+ts.map(t=>exercise(t,ci)).join('')+'</div>';
  }).join('');
- folio+=window.supplementPages.size;$('pageJump').max=folio;$('pageTotal').textContent='共 '+folio+' 个阅读页';restoreMarks();go(location.hash.slice(1)||"overview",false);
+ folio+=window.supplementPages.size;$('pageJump').max=folio;$('pageTotal').textContent='共 '+folio+' 个阅读页';typeset.render($("reader"));restoreMarks();go(location.hash.slice(1)||"overview",false);
 }
 function knowledge(t,ci,j){const [k,g,title,refs,f,body,how,err]=t,i=topics.indexOf(t),info=meta[k];
  return '<article class="bookpage knowledge" id="k-'+k+'" data-ch="'+ci+'" data-kind="knowledge" data-level="'+info.level+'" data-key="'+k+'"><div class="folio">第 '+(ci+1)+' 章 · '+(ci+1)+'.'+(j+1)+'<span>P'+pageBy[k]+'</span></div><div class="topic-meta"><span class="priority level-'+info.level+'">'+levelName(info.level)+'</span><span>'+ (info.level===3?'主线知识':info.level===2?'支撑知识':'拓展知识')+'</span></div><h2>'+esc(title)+'</h2><div class="study-text"><div class="learning-focus"><b>重难点</b><p>'+formatMath(info.difficult)+'</p></div><h3>核心关系与适用条件</h3>'+mathRow(mathData.main[i],'核心公式',mathData.notes[i])+'<h3>知识要点</h3><ul class="points">'+body.split(/。/).filter(Boolean).map(x=>'<li>'+formatMath(x)+'。</li>').join('')+'</ul>'+problemDiagram(knowledgeFigures[k],'k')+'<h3>应用流程</h3><div class="method">'+formatMath(how)+'</div><aside class="pitfall"><b>易错点</b><p>'+formatMath(err)+'</p></aside><div class="section-summary"><b>本节小结</b><ul><li>要记住：'+esc(title)+'的核心关系及适用条件。</li><li>做题入口：'+formatMath(how)+'</li><li>检查一步：'+formatMath(err)+'</li></ul></div></div><details class="sources"><summary>课件依据与原页定位</summary>'+ref(refs)+'</details><div class="page-tools"><button data-star="'+k+'" aria-pressed="'+!!study.stars[k]+'">'+(study.stars[k]?'已收藏':'收藏')+'</button><a href="#'+(examples.some(e=>e[0]===k)?'exercise-'+k:'practice-'+ci)+'">对应练习</a><a href="#chapter-'+ci+'">回到章节导图</a></div>'+assist(k,ci)+'<details class="note"><summary>我的标注与笔记</summary><label for="note-'+k+'">个人理解 / 易错提醒</label><textarea id="note-'+k+'" data-note="'+k+'">'+esc(study.notes[k]||'')+'</textarea></details></article>';
