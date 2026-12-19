@@ -1,0 +1,93 @@
+/* 阅读层级：宋体正文，黑体导航。紫色标重点，蓝灰标条件，琥珀色标易错。 */
+:root{
+ --song:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun","Songti TC",serif;
+ --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+ --ink:#292633;--muted:#676273;--deep:#52397d;--line:#e4e0e7;--bg:#f5f4f7;
+}
+body{font:17px/1.9 var(--song);color:var(--ink)}
+.reader-top,.reading-sidebar,.reading-position,.reader-footer,.folio,.eyebrow,.links,.topic-meta,.page-tools,.exercise-meta,.counter,.chooser,.contents,summary,button,input,select,label,textarea,.steps,.flow,.tree,.practice-start{font-family:var(--sans)}
+.reading-sidebar{background:#fbfafc}
+.unit{color:#6a5a83;font-size:12px;margin-top:18px}
+.unit-nav summary{font-size:15px}
+#chapterNav .tool-nav a:not(.selected):not(:hover){background:transparent;border:1px solid var(--line)}
+.reading-main{padding-top:16px}
+.bookpage{border-radius:9px;border-color:#e7e3ea;box-shadow:0 3px 14px #38264905;padding:32px clamp(24px,3.5vw,56px) 40px}
+.bookpage .folio{font-size:12px;color:#70677d;letter-spacing:1px}
+.bookpage h1,.bookpage h2,.bookpage h3{font-family:var(--song);color:#282135;line-height:1.5}
+.bookpage h1{font-size:34px}
+.bookpage h2{font-size:25px}
+.bookpage .lead{font:17px/1.85 var(--song);color:#504958}
+.topic-meta{margin:22px 0 6px;gap:10px}
+.topic-meta .priority{padding:2px 10px;letter-spacing:.5px;font-size:12px;border-radius:4px}
+.topic-meta .level-3{background:#593c85;color:white}
+.topic-meta .level-2{background:#ede8f7;color:#503679}
+.topic-meta .level-1{background:#f0f0f3;color:#565361}
+.knowledge>h2{margin:8px 0 12px;font-size:29px}
+.study-text{counter-reset:part}
+.study-text h3{counter-increment:part;display:flex;align-items:center;gap:10px;font-size:20px;margin:28px 0 12px}
+.study-text h3:before{content:counter(part,decimal-leading-zero);font:600 14px var(--sans);color:var(--deep);border-bottom:2px solid #aa94c9;padding:0 0 2px}
+.study-text h3:after{content:"";height:1px;flex:1;background:var(--line);margin-left:6px}
+.learning-focus,.bookpage .pitfall,.chapter-conclusion{display:flex;align-items:baseline;gap:16px;font:17px/1.85 var(--song);border:0;border-radius:0;padding:12px 16px}
+.learning-focus{background:transparent;color:#504062;padding:0}
+.learning-focus b,.bookpage .pitfall b,.chapter-conclusion b{font:600 14px var(--sans);white-space:nowrap;letter-spacing:.5px}
+.learning-focus b{color:var(--deep)}
+.bookpage .learning-focus p,.bookpage .pitfall p,.chapter-conclusion p{margin:0;min-width:0}
+.bookpage .math-card{border:1px solid #ded6ec;border-radius:8px;background:white;margin:0 0 16px}
+.bookpage .math-row{background:#f5f1fb;border-radius:8px 8px 0 0;gap:14px 30px;padding:19px 22px;justify-content:flex-start}
+.bookpage .math-row math,.bookpage .math-row .eq{font-size:1.32rem;color:#382356}
+.bookpage .math-notes{margin:0;padding:4px 18px;background:white;font:16px/1.8 var(--song);border-radius:0 0 8px 8px}
+.bookpage .math-notes>div{padding:8px 0;grid-template-columns:5em minmax(0,1fr);align-items:baseline}
+.math-notes>div+div{border-top:1px dashed var(--line)}
+.bookpage .math-notes dt{color:#3e5872;font:600 13px var(--sans)}
+.bookpage .math-notes dd{color:#384452;margin:0}
+.points{padding-left:22px}.points li{margin:6px 0}.points li::marker{color:#8265a8}
+.study-text .method{border:0;border-left:3px solid #8499ae;background:#f3f6f9;color:#273b50;font:17px/1.9 var(--song);padding:12px 17px}
+.bookpage .pitfall{border-left:3px solid #c48439;background:#fff6e8;color:#684417;margin:16px 0!important}
+.bookpage .pitfall b{color:#92500b}
+.study-text .section-summary{margin:16px 0;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px}
+.section-summary summary,.knowledge .sources summary,.knowledge .note summary{color:#51485d;font-weight:500;font-size:14px}
+.bookpage .page-tools{border:0;margin:12px 0;padding:0;gap:10px 18px}
+.knowledge .links{margin:12px 0}
+.links a,.chooser a{background:transparent;color:var(--deep);border:1px solid #ded6ea;padding:5px 11px;font-size:13px}
+.links a:first-child{background:var(--soft);font-weight:600}
+.chapter-conclusion{background:#f5f2fa;color:#43305e}
+.bookpage .problem h3{font-size:20px}
+.bookpage .problem details{border:1px solid var(--line);background:#fff;font:16px/1.85 var(--song);padding:10px 15px}
+.bookpage .problem details summary{font:500 14px/1.7 var(--sans);color:#514961}
+.bookpage .problem details.answer{background:#f5f2fa;border-color:#e3dcef}
+.bookpage .problem details.answer summary{font-weight:650;color:var(--deep)}
+.bookpage .problem details[open]{background:#fff}
+#tools details{background:#fbfafc}
+#tools details[open]{background:white}
+#tools summary{font-size:15px}
+#tools .formula-row{grid-template-columns:28% minmax(0,1fr);padding:21px 0;gap:24px}
+.formula-row>div:first-child>b{font:600 17px/1.7 var(--song)}
+.formula-row>div:nth-child(2){padding-left:22px;border-left:2px solid #e7dff2}
+.formula-row .eq{color:#352053;font-size:21px}
+.formula-row p{font:16px/1.8 var(--song);color:#414858}
+.formula-row a{font:13px var(--sans);text-decoration:none}
+.formula-row a:hover{text-decoration:underline}
+.formula-row button[aria-pressed=false]{border:0;background:#f4f3f6;color:#60596b}
+#cardArea>h2{background:#f4f0f9;padding:9px 16px;border-left:4px solid var(--deep);font-size:21px;margin:25px 0 0}
+.tree section,.tree section>div>a{border:0;background:transparent;box-shadow:none;border-radius:0;margin:0}
+.tree section>b,.tree section:nth-child(n)>b{background:#eee8f7;color:#513a75}
+.tree a>div{border:0;border-bottom:1px solid var(--line);border-radius:0}
+.tree a:hover>div{background:#f8f6fc}
+.tree a span{color:#565060}
+@media(max-width:720px){
+ body{font-size:16px}.bookpage{padding:20px 16px}
+ .bookpage h1{font-size:28px}.bookpage h2,.knowledge>h2{font-size:23px}
+ .study-text h3{font-size:18px;margin-top:22px}
+ .learning-focus,.bookpage .pitfall,.chapter-conclusion{display:block;font-size:16px}
+ .bookpage .math-row{padding:14px 12px}.bookpage .math-row math,.bookpage .math-row .eq{font-size:1.16rem}
+ .bookpage .math-notes{padding:4px 12px;font-size:15px}
+ .bookpage .math-notes>div{grid-template-columns:1fr;gap:3px}
+ .study-text .method{font-size:16px}
+ #tools .formula-row{grid-template-columns:1fr;gap:10px}
+ .formula-row>div:nth-child(2){padding-left:12px}
+ .formula-row .eq{font-size:18px}
+ .tree section{border-left:1px solid var(--twig);margin-left:10px}
+}
+@media print{.bookpage{padding:0;border:none}.bookpage .math-card,.pitfall,.method{break-inside:avoid}.topic-meta .level-3{color:#392656;background:white}}
+.bookpage .math-row .eq math{display:inline math;vertical-align:middle;width:auto}
+@media(max-width:720px){.bookpage .math-row .math-scroll{flex:1 1 100%;min-width:0}}
