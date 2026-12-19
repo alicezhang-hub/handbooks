@@ -1,0 +1,285 @@
+/* Reading typography follows the probability handbook. Color identifies the role of a box. */
+:root {
+  --font: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", "Songti TC", serif;
+  --math: "Times New Roman", "Cambria Math", "Nimbus Roman", "Liberation Serif", "Songti SC", "SimSun", serif;
+  --font-sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --mono: "Cascadia Mono", Consolas, "SF Mono", monospace;
+  --bg: #faf7f0;
+  --paper: #fffdfa;
+  --ink: #27221e;
+  --muted: #675e54;
+  --line: #e3dacf;
+  --mint: #f6ede1;
+  --green: #87451f;
+  --deep: #834322;
+  --jade: #edf3f2;
+  --warm: #fff1e1;
+  --peach: #ffedda;
+  --peach-line: #b06a3b;
+  --formula-ink: #244b52;
+  --formula-bg: #eaf2f3;
+  --formula-line: #64858a;
+  --quiet: #f4f1ec;
+  --header-height: 66px;
+}
+
+html { scroll-padding-top: calc(var(--header-height) + 14px); }
+body { font-family: var(--font); font-size: 16px; line-height: 1.85; }
+button, input, select, .sidebar, .book-tools, .source, .tag, .kicker,
+.priority, .folio, .section-label, .card-tools, .map-examples,
+.chapter-jumps, .worked-kind, figcaption { font-family: var(--font-sans); }
+.formula, .formula-box, .lab output { font-family: var(--math); }
+pre, code { font-family: var(--mono); }
+:focus-visible { outline: 2px solid #8b4a24; outline-offset: 3px; }
+h1, h2, h3, h4, h5 { line-height: 1.4; text-wrap: pretty; }
+p { overflow-wrap: anywhere; }
+
+/* The directory is the primary wayfinding surface. Source and backup tools are quieter. */
+.topbar { color: var(--ink); background: #fffdfa; border-bottom: 1px solid var(--line); }
+.topbar .wrap {
+  width: min(1440px, 100%);
+  min-height: var(--header-height);
+  padding: 8px clamp(14px, 3vw, 34px);
+  gap: 8px 18px;
+}
+.topbar .brand { font-family: var(--font); color: var(--ink); font-size: 1.15rem; }
+.topbar .brand span { color: var(--muted); font-size: .85rem; }
+.topbar .book-tools { align-items: center; gap: 6px; }
+.topbar .book-tools a { color: var(--deep); padding: .24rem .45rem; font-size: .83rem; }
+.topbar .book-tools button {
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--line);
+  padding: .24rem .55rem;
+  border-radius: 5px;
+  font-size: .79rem;
+}
+.topbar .book-tools button:hover { color: var(--deep); background: var(--mint); }
+.book-layout { max-width: 1400px; grid-template-columns: 225px minmax(0, 1fr); gap: 28px; padding: 0 28px; }
+.sidebar {
+  background: transparent;
+  border-right: 1px solid var(--line);
+  top: calc(var(--header-height) + 8px);
+  max-height: calc(100dvh - var(--header-height) - 16px);
+  padding: 26px 16px 16px 0;
+}
+.sidebar-label { font-size: .83rem; letter-spacing: .07em; margin-bottom: .5rem; color: var(--muted); }
+.sidebar nav { margin: 0 0 1rem; gap: 2px; }
+.sidebar nav a { color: var(--muted); font-size: .86rem; padding: 5px 9px; line-height: 1.55; }
+.sidebar nav a:hover, .sidebar nav a:focus-visible { color: var(--deep); }
+.sidebar nav .priority-chapter-link { color: var(--deep); font-weight: 700; }
+.sidebar-search { border-block: 1px solid var(--line); padding: .55rem .35rem; }
+.sidebar-search summary { color: var(--ink); font-size: .87rem; }
+.sidebar-fields { display: grid; gap: 5px; padding: .5rem 0 .15rem; font-size: .85rem; }
+.sidebar-fields label { color: var(--muted); margin-top: .2rem; }
+.sidebar-fields input, .sidebar-fields select { width: 100%; min-width: 0; max-width: 100%; }
+.sidebar-fields button { justify-self: start; margin-top: .25rem; }
+.sidebar .minor, #saveStatus { font-size: .74rem; color: var(--muted); margin: .7rem 0; line-height: 1.6; }
+.book-content { padding: 26px 0 48px; }
+.book-content > .wrap { max-width: 1030px; }
+.hero {
+  background: #fcf3e7;
+  border: 1px solid #e8d7c6;
+  border-radius: 12px;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.hero .wrap { padding: clamp(20px, 4vw, 38px); }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: 0; margin: .2em 0 .35em; }
+.hero .actions { margin-top: .9rem; }
+.hero .pill { background: var(--paper); border-color: var(--line); border-radius: 6px; padding: .32rem .65rem; font-size: .9rem; }
+.hero .primary-link { background: var(--peach); border-color: #dfb694; color: var(--deep); font-weight: 700; }
+.hero .focus-link { background: var(--deep); color: #fff; border-color: var(--deep); font-weight: 700; }
+.reading-guide { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0 .65rem; overflow: hidden; }
+.reading-guide > div { border: 0; background: var(--paper); border-radius: 0; padding: .65rem .9rem; }
+.reading-guide b { color: var(--ink); }
+.reading-guide > div:first-child b { color: var(--deep); }
+.scope-note { margin: .8rem 0; padding: .5rem 0; background: transparent; font-size: .87rem; }
+#filterStatus { color: var(--muted); font: .8rem/1.65 var(--font-sans); }
+
+/* Chapter → part → textbook section → knowledge or example. */
+.chapter {
+  margin: 2.4rem 0;
+  padding: 0 clamp(15px, 3vw, 34px) clamp(16px, 4vw, 42px);
+  border-color: var(--line);
+  border-radius: 12px;
+}
+.chapter-head, .section-head { position: static; z-index: auto; background: transparent; border: 0; }
+.chapter-head {
+  padding: 1.45rem 0 .9rem;
+  border-bottom: 1px solid var(--line);
+}
+.chapter-head .kicker { font-size: .73rem; color: var(--muted); letter-spacing: .08em; }
+.chapter-priority .chapter-head .kicker { color: var(--deep); }
+.chapter-priority { border-top: 4px solid var(--peach-line); }
+.chapter-head h2 { margin: .2rem 0 .25rem; font-size: clamp(1.64rem, 3vw, 2.25rem); }
+.chapter-head .sectionIntro { font-size: .9rem; margin: 0; }
+.chapter-part { margin: 1.65rem 0 0; }
+.chapter-part .part-title {
+  margin: 0 0 1rem;
+  padding: .45rem .7rem;
+  border: 0;
+  border-left: 3px solid #a69a8d;
+  background: var(--quiet);
+  font-size: 1.11rem;
+}
+.chapter-study .part-title { border-left-color: var(--peach-line); background: var(--warm); }
+.chapter-outline .part-title { border-left-color: var(--formula-line); background: var(--formula-bg); }
+.chapter-practice { border-top: 1px solid var(--line); padding-top: 1.45rem; }
+.chapter-map { margin: .75rem 0 0; }
+.chapter-map .maproot { color: var(--muted); background: none; padding: 0; font-size: .85rem; }
+.chapter-map .mapgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding-top: .55rem; }
+.chapter-map .mapgrid::before { content: none; }
+.chapter-map .branch { border-radius: 8px; background: white; padding: .7rem .85rem; min-width: 0; }
+.map-section-link { color: var(--ink); font-size: 1.02rem; text-decoration: none; }
+.map-section-link:hover { text-decoration: underline; color: var(--deep); }
+.map-links { display: block; margin: .32rem 0 0; }
+.map-links li { margin: 0; }
+.map-links a { display: inline-block; padding: .12rem 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+.map-point-link a::before { content: "·"; margin-right: .4em; color: var(--peach-line); }
+.map-card-link a { color: var(--deep); font-weight: 700; }
+.map-examples { margin-top: .4rem; padding-top: .3rem; border-top: 1px dashed var(--line); font-size: .79rem; color: var(--muted); }
+.map-examples a { color: var(--deep); font-size: .8rem; }
+.source { color: var(--muted); font-size: .77rem; line-height: 1.6; }
+.source a { background: none; padding: 0; border-radius: 0; margin: .12rem .65rem .12rem 0; text-decoration-color: #b1a090; }
+.source a:hover { text-decoration-color: currentColor; }
+.textbook-section {
+  min-width: 0;
+  margin: 1.7rem 0 0;
+  padding: 1.35rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.section-head h3 { font-size: clamp(1.22rem, 2.3vw, 1.51rem); margin-bottom: .22rem; }
+.topic-card { background: transparent; border: 0; margin: .55rem 0 1.05rem; padding: .1rem 0; }
+.topic-card > h4 { color: var(--muted); font: 700 .8rem/1.5 var(--font-sans); }
+.topic-card > p { margin: .38rem 0; }
+.topic-card > .map-topic { padding: .27rem 0 .18rem .7rem; border-left: 2px solid var(--line); }
+.map-topic h4 { font-size: .98rem; font-weight: 700; }
+.map-topic p { font-size: .94rem; margin: .16rem 0; }
+.knowledge, .problem, .worked {
+  min-width: 0;
+  padding: clamp(.9rem, 2.45vw, 1.45rem);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: none;
+  background: white;
+}
+.knowledge { margin: .85rem 0 1.35rem; }
+.knowledge[data-level="3"] { border-top: 3px solid var(--peach-line); }
+.folio { padding-bottom: .35rem; font-size: .76rem; border-color: var(--line); }
+.priority { font-size: .76rem; }
+.level-3 { background: var(--peach); color: var(--deep); }
+.level-2, .level-1 { background: var(--quiet); color: var(--muted); }
+.knowledge h3 { margin: .65rem 0 .9rem; font-size: 1.28rem; }
+.knowledge h4 { margin: 1.1rem 0 .35rem; font-size: 1.06rem; }
+.knowledge p, .problem p { line-height: inherit; }
+.focus, .pitfall {
+  background: var(--peach);
+  border-left: 3px solid var(--peach-line);
+  border-radius: 0 6px 6px 0;
+  color: #4e2f1e;
+  padding: .65rem .8rem;
+}
+.focus b, .pitfall b { color: var(--deep); }
+.formula, .formula-box {
+  color: var(--formula-ink);
+  background: var(--formula-bg);
+  border: 0;
+  border-left: 3px solid var(--formula-line);
+  border-radius: 0 6px 6px 0;
+  font-size: 1.06rem;
+  line-height: 1.85;
+  padding: .55rem .8rem;
+}
+.section-summary { background: var(--quiet); border: 0; border-left: 3px solid #a69a8d; border-radius: 0 6px 6px 0; padding: .7rem .85rem; margin: 1.15rem 0 .75rem; }
+.section-summary h4 { margin: 0 0 .3rem; font-size: 1rem; }
+.section-summary p { margin: .24rem 0; }
+.lab { background: #f6f8f6; border-color: #dce5e1; }
+.lab h4 { margin: 0; }
+.card-tools { color: var(--muted); font-size: .79rem; }
+.card-tools button { font-size: .79rem; padding: .24rem .5rem; border-radius: 5px; }
+.note textarea { color: var(--ink); font: inherit; }
+.note summary { font: 700 .84rem/1.6 var(--font-sans); }
+
+/* Separate question, diagram and reasoning without adding a new accent to every box. */
+.section-label { color: var(--muted); font-size: .8rem; margin: .8rem 0 .4rem; }
+.worked { margin: .55rem 0 .95rem; }
+.worked-head { padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+.worked-head h4 { font-size: 1.13rem; margin: 0 0 .25rem; }
+.worked-core { border-top: 4px solid var(--peach-line); }
+.worked-core .worked-head h4 { color: var(--deep); }
+.worked-question, .question {
+  padding: .55rem .75rem;
+  margin: .7rem 0;
+  border-radius: 6px;
+  background: var(--quiet);
+  line-height: 1.8;
+}
+.worked-figure { min-width: 0; }
+.worked-solution { margin-top: .8rem; }
+.worked-solution > ol, .worked-solution details ol { padding-inline-start: 1.5em; }
+.worked-solution li + li { margin-top: .42rem; }
+.worked-solution details, .problem .answer { border: 1px solid #d3e0e0; background: #f3f7f7; }
+.worked-solution details { padding: .5rem .7rem; }
+.worked-solution summary, .problem .answer summary { color: var(--formula-ink); }
+.connection { background: #f5f3ef; white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+.wire-pair:has(.question-figure) { grid-template-columns: minmax(0, 1fr); }
+.wire-pair > *, .wire-study, .lesson-figure { min-width: 0; }
+.wire-study { overflow-x: auto; margin: .7rem 0; }
+.wire-study svg { background: #faf7f1; border-color: var(--line); min-width: 590px; }
+.wire-study svg rect { fill: #fffdf8; stroke: #a49585; }
+.wire-study svg path { stroke: var(--peach-line); }
+.wire-study svg polygon { fill: var(--peach-line); }
+.wire-study svg text, .lesson-figure text { font-family: var(--font-sans); }
+.wire-study figcaption, .lesson-figure figcaption, .question-figure figcaption { color: var(--muted); font-size: .76rem; }
+.lesson-figure { background: #fbf9f5; }
+.signal-table thead, .question-table th { background: var(--formula-bg); color: var(--formula-ink); }
+.signal-table th, .signal-table td { border-color: var(--line); }
+.signal-table tbody tr:nth-child(even) { background: #f7f9f8; }
+.practice-title { font-size: 1.12rem; margin: 1.35rem 0 .45rem; }
+.problem .tag { background: transparent; color: var(--muted); padding-left: 0; }
+.problem .original, .problem details.note { background: var(--quiet); }
+.problem .solution { font-size: 1rem; }
+.solution .method { background: var(--quiet); border-color: #a69a8d; font-size: .94rem; }
+.chapter-head, .chapter-part, .textbook-section, .map-topic, .knowledge,
+.worked, .problem, .practice-group { scroll-margin-top: 5px; }
+.map-topic:target, .worked:target, .textbook-section:target, .sheet:target, .problem:target {
+  outline: 2px solid var(--peach-line);
+  outline-offset: 3px;
+}
+.selected-text-tools { z-index: 10; }
+
+@media (min-width: 1350px) {
+  .wire-pair:has(.question-figure) { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 920px) {
+  .book-layout { gap: 14px; grid-template-columns: 180px minmax(0, 1fr); padding-inline: 16px; }
+  .sidebar { padding-right: 10px; }
+}
+@media (max-width: 720px) {
+  :root { --header-height: 88px; }
+  .book-layout { display: block; padding-inline: 12px; }
+  .topbar .wrap { align-items: flex-start; min-height: 0; padding: 7px 12px; }
+  .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: .75rem 0 .6rem; }
+  .sidebar nav { flex-flow: row wrap; gap: 3px; margin-bottom: .55rem; }
+  .sidebar nav a { padding: 3px 6px; white-space: normal; }
+  #saveStatus { margin-bottom: 0; }
+  .book-content { padding-top: 1rem; }
+  .reading-guide { grid-template-columns: 1fr; }
+  .reading-guide > div { padding: .45rem .7rem; }
+  .chapter { margin: 1.5rem 0; }
+  .chapter-map .mapgrid { grid-template-columns: 1fr; }
+  .section-head h3 { font-size: 1.25rem; }
+}
+@media print {
+  body { background: white; font-size: 11pt; }
+  .book-layout { display: block; padding: 0; }
+  .book-content { padding: 0; }
+  .chapter { padding: 0; border: 0; }
+  .chapter-head, .section-head { display: block !important; }
+  .wire-study { overflow: visible; }
+  .wire-study svg { min-width: 0; }
+  .chapter-part .part-title, .formula, .focus { print-color-adjust: exact; }
+}
