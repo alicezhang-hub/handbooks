@@ -29,7 +29,16 @@ byId('collapseAnswers').onclick=()=>document.querySelectorAll('details.answer,de
 const pop=byId('highlightButton');let pending=null;
 function textNodes(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('script,style,.katex-mathml,textarea')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),a=[];while(w.nextNode())a.push(w.currentNode);return a}
 function locate(root,node,offset){let total=0;for(const n of textNodes(root)){if(n===node)return total+offset;total+=n.textContent.length}return null}
-function applyHighlight(h){const root=byId(h.page)?.querySelector('.study-text');if(!root)return;let total=0;const pieces=[];for(const n of textNodes(root)){const len=n.textContent.length,a=Math.max(0,h.start-total),b=Math.min(len,h.end-total);if(a<b)pieces.push({n,a,b});total+=len}for(const {n,a,b} of pieces){if(n.parentElement.closest('.highlight-line'))continue;const r=document.createRange();r.setStart(n,a);r.setEnd(n,b);const mark=document.createElement('mark');mark.className='highlight-line';mark.dataset.hid=h.id;mark.title='双击取消此条划线';r.surroundContents(mark)}}
+function applyHighlight(h){const root=byId(h.page)?.querySelector('.study-text');if(!root)return;
+const nodes=textNodes(root), text=nodes.map(node=>node.textContent).join('');
+const comparable=value=>value.replace(/\s+/g,'');
+if(comparable(text.slice(h.start,h.end))!==comparable(h.text||'')){
+  // A revised page can move an annotation. Reattach only an unambiguous text match.
+  const start=h.text ? text.indexOf(h.text) : -1;
+  if (start<0 || text.indexOf(h.text,start+1)!==-1) return;
+  h={...h,start,end:start+h.text.length};
+}
+let total=0;const pieces=[];for(const n of nodes){const len=n.textContent.length,a=Math.max(0,h.start-total),b=Math.min(len,h.end-total);if(a<b)pieces.push({n,a,b});total+=len}for(const {n,a,b} of pieces){if(n.parentElement.closest('.highlight-line'))continue;const r=document.createRange();r.setStart(n,a);r.setEnd(n,b);const mark=document.createElement('mark');mark.className='highlight-line';mark.dataset.hid=h.id;mark.title='双击取消此条划线';r.surroundContents(mark)}}
 for(const h of [...state.highlights].sort((a,b)=>b.start-a.start))applyHighlight(h);
 document.addEventListener('mouseup',e=>{if(e.target.closest('button,textarea,.note,.katex'))return;const s=getSelection();if(!s||s.isCollapsed||s.toString().trim().length<2){pop.style.display='none';return}const r=s.getRangeAt(0),el=r.startContainer.parentElement?.closest('.study-text');if(!el||!el.contains(r.endContainer)){pop.style.display='none';return}const start=locate(el,r.startContainer,r.startOffset),end=locate(el,r.endContainer,r.endOffset);if(start===null||end===null)return;pending={id:'h'+Date.now(),page:el.closest('.sheet').id,start,end,text:s.toString()};const b=r.getBoundingClientRect();pop.style.left=Math.max(5,Math.min(innerWidth-100,b.left))+'px';pop.style.top=Math.max(70,b.top-40)+'px';pop.style.display='block'});
 pop.onmousedown=e=>e.preventDefault();pop.onclick=()=>{if(pending){applyHighlight(pending);state.highlights.push(pending);save();getSelection()?.removeAllRanges();pending=null}pop.style.display='none'};
