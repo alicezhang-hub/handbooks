@@ -123,3 +123,11 @@ body{font:17px/1.9 var(--song);color:var(--ink)}
 #slideViewer img{display:block;max-height:76dvh;max-width:95vw;object-fit:contain}
 #slideViewer.actual img{max-height:none;max-width:none;width:auto}
 @media print{.slide-cut{max-width:440px}#slideViewer{display:none}}
+.pol{margin:18px 0 26px;padding:16px 20px;background:#fbfaff;border-top:3px solid #795ba4}
+.bookpage .pol h3{margin:0 0 12px;font-size:21px}
+.pol h4{margin:20px 0 6px;color:#503675}
+.pol table{background:white;margin:12px 0}
+.pol-eq{font:20px/1.9 "Times New Roman",SimSun,serif;color:#432875;text-align:center;background:#f0eaf9;padding:12px;overflow:auto}
+.pol-eq math{vertical-align:middle}
+.problem .answer>p{white-space:pre-line}
+@media(max-width:720px){.pol{padding:12px 9px}.pol td,.pol th{padding:6px}.pol-eq{font-size:17px}}
