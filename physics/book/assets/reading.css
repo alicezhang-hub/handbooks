@@ -131,3 +131,10 @@ body{font:17px/1.9 var(--song);color:var(--ink)}
 .pol-eq math{vertical-align:middle}
 .problem .answer>p{white-space:pre-line}
 @media(max-width:720px){.pol{padding:12px 9px}.pol td,.pol th{padding:6px}.pol-eq{font-size:17px}}
+.law-chain{margin:16px 0 24px;border-block:1px solid #ded7ec;padding:15px 0}
+.law-chain>b{font-size:21px;color:#493371}
+.law-chain p{margin:9px 0;font-size:16px}
+.law-chain strong,.law-rank{font:600 13px var(--sans);color:#51377a;display:block;margin:5px 0}
+.law-chain p:nth-of-type(2) strong{color:#315c71}
+.law-chain p:nth-of-type(3) strong{color:#90561a}
+@media(min-width:800px){.law-chain p{display:grid;grid-template-columns:145px 1fr}}

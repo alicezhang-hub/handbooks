@@ -66,7 +66,7 @@ function rangeRows(){
  return catalog.filter(x=>section==='waves'?x.ch>=3:section==='em'?x.ch<3:section==='all'?true:section==='weak'?marked(x):String(x.ch)===section).filter(r=>!$('tier').value||rankOf(r)===+$('tier').value);
 }
 function back(row){
- return '<div class="eq">'+row.eq.split('；').map(s=>'<div>'+esc(s)+'</div>').join('')+'</div><p>'+typeset.text(row.tip)+'</p><a href="#k-'+row.key+'">P'+pageBy[row.key]+' · '+topics.find(t=>t[0]===row.key)[2]+' ↗</a>';
+ return (polRanks[row.id]?'<div class="law-rank">'+polRanks[row.id]+'</div>':'')+'<div class="eq">'+row.eq.split('；').map(s=>'<div>'+esc(s)+'</div>').join('')+'</div><p>'+typeset.text(row.tip)+'</p><a href="#k-'+row.key+'">P'+pageBy[row.key]+' · '+topics.find(t=>t[0]===row.key)[2]+' ↗</a>';
 }
 function refreshDeck(){
  deck=rangeRows();pos=0;missed=[];
