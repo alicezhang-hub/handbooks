@@ -138,3 +138,30 @@ body{font:17px/1.9 var(--song);color:var(--ink)}
 .law-chain p:nth-of-type(2) strong{color:#315c71}
 .law-chain p:nth-of-type(3) strong{color:#90561a}
 @media(min-width:800px){.law-chain p{display:grid;grid-template-columns:145px 1fr}}
+#depthMode{display:flex;flex:none;gap:2px;background:#f1edf8;border:1px solid #dbd2eb;border-radius:8px;padding:3px;color:#564274;font:13px var(--sans)}
+#depthMode span{padding:5px 10px;border-radius:5px}
+#depthMode[aria-pressed=true] span:last-child,#depthMode[aria-pressed=false] span:first-child{background:#563b80;color:white}
+.brief .extended,.brief .formula-row .law-rank,.brief .matrix .law-rank,.brief #solution .law-rank{display:none!important}
+.rank-guide,.rankitem,.law-chain.extended summary,.law-chain.extended>a{font:14px/1.8 var(--sans);color:#574374}
+.rankitem{padding:12px 0;border-top:1px solid var(--line);color:#414454}
+.rankitem b{color:var(--deep)}
+.rankitem .eq{padding:8px 12px;margin:6px 0;background:#f6f3fb}
+.law-chain.extended span{min-width:0;overflow-wrap:anywhere}
+.law-chain.extended details{margin:12px 0}
+.law-chain.extended summary{font-weight:600}
+.problem.extended{border-top:3px solid #8064ae}
+.problem.extended li{margin:8px 0}
+@media(max-width:720px){
+ .reader-top{gap:6px;padding-inline:8px}
+ .reader-brand i{display:none}
+ #depthMode span{padding:4px 6px}
+ .reader-actions{gap:4px}
+ .reader-actions summary{font-size:12px}
+ #menu{padding:5px 7px}
+}
+@media(max-width:360px){.reader-brand{font-size:13px}#depthMode span{padding:4px 3px}}
+@media print{#depthMode{display:none}}
+.bookpage .law-chain.extended{padding:16px;border:0;border-left:3px solid #a998c8;border-radius:0;background:#faf9fd;margin:16px 0}
+.law-chain.extended>a{display:block;margin-top:9px}
+@media(max-width:720px){.bookpage .law-chain.extended{padding:13px}}
+@media print{.reader-top #depthMode{display:none}}
