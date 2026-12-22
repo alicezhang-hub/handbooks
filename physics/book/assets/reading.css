@@ -165,3 +165,27 @@ body{font:17px/1.9 var(--song);color:var(--ink)}
 .law-chain.extended>a{display:block;margin-top:9px}
 @media(max-width:720px){.bookpage .law-chain.extended{padding:13px}}
 @media print{.reader-top #depthMode{display:none}}
+
+.proof{margin:14px 0;min-width:0;color:#37334a;font:16px/1.7 var(--sans)}
+.proof h4{margin:0 0 12px;font:700 18px/1.5 var(--sans);color:#483568}
+.proof .step{padding:12px 14px 4px;margin:5px 0 5px 14px;background:white;border-left:2px solid #c8bfdc;break-inside:avoid}
+.proof .step b{font:600 13px var(--sans);color:#63547e;margin-right:8px}
+.proof .lvl1{margin-left:0;background:#eee9f8;color:#39265f;border-color:#674c99;font-weight:600}
+.proof .lvl1 b{font-size:16px;color:#50347f}
+.proof .lvl3{margin-left:28px;border-color:#bd8950}
+.proof .lvl3 b{color:#855118}
+.proofmath{overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+.proof .proofmath math{display:block math;width:max-content;max-width:none;margin:0 auto;font:normal 20px "Cambria Math",math;color:#2d293a}
+.proof .lvl1 math{font-size:25px;color:#382163}
+.proof .lvl3 math{font-size:18px}
+.proof math :is(mi,mn,mtext){font-family:"Times New Roman","Cambria Math",serif!important}
+.proof math mi[mathvariant="normal"]{font-style:normal;text-transform:none}
+@media(max-width:720px){
+.proof .step{margin-left:4px;padding:10px 8px 2px;font-size:15px}
+.proof .lvl1{margin-left:0}
+.proof .lvl3{margin-left:8px}
+.proof .proofmath math{font-size:18px}
+.proof .lvl1 math{font-size:22px}
+.proof .lvl3 math{font-size:17px}
+}
+.proof .wide-proof::after{content:"左右滑动查看完整公式 ↔";display:block;text-align:right;color:#655880;font:12px/1.6 var(--sans)}

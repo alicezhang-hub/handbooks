@@ -110,13 +110,23 @@ Object.assign(polRanks,{
 function depthText(s){
  return s.split(/\[([^\]]+)\]/).map((t,i)=>i%2?typeset.text(t):esc(t)).join('');
 }
+function proofFor(key,standalone=false){
+ const [title,steps]=proofData[key];
+ const levels=['','一级 · 起点','二级 · 推导','三级 · 应用'];
+ return '<section class="proof'+(standalone?' extended':'')+'"><h4>'+esc(title)+'</h4>'+
+ steps.map(([level,condition,math],i)=>
+  '<div class="step lvl'+level+'"><div><b>'+levels[level]+'</b> '+(i+1)+'. '+esc(condition)+'</div>'+
+  '<div class="proofmath" tabindex="0">'+math+'</div></div>'
+ ).join('')+'</section>';
+}
 function chainFor(key){
  const g=studyGuide[key];
  if(!g)return '';
  const rows=catalog.filter(x=>x.key===key);
  return '<section class="law-chain extended"><b>从原理到选式</b>'+
- ['一级 · 原理与定义','二级 · 推导过程','三级 · 条件特例','看到什么时用'].map((t,i)=>'<p><strong>'+t+'</strong><span>'+depthText([g.base,g.derive,g.special,g.use][i])+'</span></p>').join('')+
- '<details><summary>逐式看层级与条件</summary>'+rows.map(r=>'<div class="rankitem"><b>'+polRanks[r.id]+'</b>　'+esc(r.scene)+'<div class="eq">'+r.eq.split('；').map(s=>'<div>'+esc(s)+'</div>').join('')+'</div>'+typeset.text(r.tip)+'</div>').join('')+'</details>'+
+ proofFor(key)+'<details><summary>文字复盘</summary>'+
+ ['一级 · 原理与定义','二级 · 推导过程','三级 · 条件特例'].map((t,i)=>'<p><strong>'+t+'</strong><span>'+depthText([g.base,g.derive,g.special,g.use][i])+'</span></p>').join('')+
+ '</details><p><strong>看到什么时用</strong><span>'+depthText(g.use)+'</span></p><details><summary>逐式看层级与条件</summary>'+rows.map(r=>'<div class="rankitem"><b>'+polRanks[r.id]+'</b>　'+esc(r.scene)+'<div class="eq">'+r.eq.split('；').map(s=>'<div>'+esc(s)+'</div>').join('')+'</div>'+typeset.text(r.tip)+'</div>').join('')+'</details>'+
  (bridges[key]?'<a href="#k-'+bridges[key][0]+'">'+bridges[key][1]+' →</a> ':'')+
  (drills.some(r=>r[0]===key)?'<a href="#drill-'+key+'">做一道多步题 →</a>':'')+'</section>';
 }
