@@ -28,7 +28,7 @@
   --shadow:0 1px 2px rgba(20,30,45,.06),0 8px 24px rgba(20,30,45,.06);
   --radius:10px;
   --sidebar-w:294px;
-  --fs:16px;
+  --fs:18px;
   --serif:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,"STSong",serif;
   --sans:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
   --mono:"JetBrains Mono","Cascadia Mono",Consolas,"Courier New",monospace;
@@ -48,24 +48,24 @@ body{
   background:rgba(251,250,247,.92);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
 }
-#topbar .brand{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
-#topbar .brand small{font-weight:400;color:var(--ink-3);margin-left:6px;font-size:12px}
+#topbar .brand{font-family:var(--sans);font-weight:700;font-size:16.8px;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
+#topbar .brand small{font-weight:400;color:var(--ink-3);margin-left:6px;font-size:13.4px}
 #topbar .grow{flex:1}
 #search{
   width:240px;height:32px;border:1px solid var(--line);border-radius:16px;
-  padding:0 12px;font-family:var(--sans);font-size:13px;background:#fff;color:var(--ink);
+  padding:0 12px;font-family:var(--sans);font-size:14.6px;background:#fff;color:var(--ink);
   outline:none;transition:.15s;
 }
 #search:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px var(--accent-soft);width:300px}
 .tbtn{
   height:32px;padding:0 11px;border:1px solid var(--line);background:#fff;border-radius:8px;
-  font-family:var(--sans);font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  font-family:var(--sans);font-size:14.0px;color:var(--ink-2);cursor:pointer;white-space:nowrap;
   display:inline-flex;align-items:center;gap:5px;transition:.15s;
 }
 .tbtn:hover{border-color:var(--accent-2);color:var(--accent);background:var(--accent-soft)}
 .tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .tbtn .dot{width:7px;height:7px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 1px #d8b93f inset}
-.progress-pill{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:12px;color:var(--ink-3)}
+.progress-pill{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:13.4px;color:var(--ink-3)}
 .progress-pill .bar{width:110px;height:7px;border-radius:4px;background:var(--line-2);overflow:hidden}
 .progress-pill .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3f8f6b,#69b98f);transition:.4s}
 
@@ -73,21 +73,21 @@ body{
 #sidebar{
   position:fixed;top:52px;bottom:0;left:0;width:294px;z-index:50;
   overflow-y:auto;background:#f6f5f1;border-right:1px solid var(--line);
-  padding:14px 10px 60px;font-family:var(--sans);font-size:13px;
+  padding:14px 10px 60px;font-family:var(--sans);font-size:14.6px;
 }
-#sidebar h4{margin:14px 8px 6px;font-size:11px;letter-spacing:.16em;color:var(--ink-3);font-weight:600}
+#sidebar h4{margin:14px 8px 6px;font-size:12.3px;letter-spacing:.16em;color:var(--ink-3);font-weight:600}
 #sidebar .toc a{
   display:block;padding:4px 8px 4px 10px;border-radius:6px;color:var(--ink-2);
   text-decoration:none;border-left:2px solid transparent;line-height:1.5;
 }
 #sidebar .toc a:hover{background:#eceae3;color:var(--accent)}
 #sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
-#sidebar .toc a.lv1{font-weight:700;color:var(--ink);margin-top:6px;font-size:13.5px}
-#sidebar .toc a.lv2{padding-left:22px;font-size:12.4px}
-#sidebar .toc a.lv3{padding-left:34px;font-size:11.8px;color:var(--ink-3)}
-#sidebar .toc a .pg{float:right;color:var(--ink-3);font-size:10.5px;font-family:var(--mono);opacity:.75}
-#sidebar .toc a.done::after{content:"✓";color:var(--ok);margin-left:5px;font-size:11px}
-#sidebar .mini-legend{font-size:11px;color:var(--ink-3);line-height:1.7;padding:8px;border-top:1px dashed var(--line);margin-top:14px}
+#sidebar .toc a.lv1{font-weight:700;color:var(--ink);margin-top:6px;font-size:15.1px}
+#sidebar .toc a.lv2{padding-left:22px;font-size:13.9px}
+#sidebar .toc a.lv3{padding-left:34px;font-size:13.2px;color:var(--ink-3)}
+#sidebar .toc a .pg{float:right;color:var(--ink-3);font-size:11.8px;font-family:var(--mono);opacity:.75}
+#sidebar .toc a.done::after{content:"✓";color:var(--ok);margin-left:5px;font-size:12.3px}
+#sidebar .mini-legend{font-size:12.3px;color:var(--ink-3);line-height:1.7;padding:8px;border-top:1px dashed var(--line);margin-top:14px}
 #sidebar .mini-legend b{color:var(--star)}
 
 /* ---------- 正文 ---------- */
@@ -96,19 +96,19 @@ body{
   box-shadow:var(--shadow);border-radius:2px;margin-bottom:26px}
 h1,h2,h3,h4,h5{font-family:var(--sans);line-height:1.35;color:var(--ink)}
 h2.chapter-title{
-  font-size:30px;margin:0 0 6px;letter-spacing:.01em;color:var(--accent);
+  font-size:33.6px;margin:0 0 6px;letter-spacing:.01em;color:var(--accent);
   border-bottom:3px double var(--line);padding-bottom:12px;
 }
-h2.chapter-title .no{font-size:15px;font-weight:600;color:var(--ink-3);display:block;letter-spacing:.2em;margin-bottom:2px}
-h3{font-size:20px;margin:34px 0 8px;padding-left:10px;border-left:5px solid var(--accent);}
-h4{font-size:16.5px;margin:24px 0 6px;color:var(--ink-2)}
-h5{font-size:14.5px;margin:16px 0 4px;color:var(--accent-2)}
+h2.chapter-title .no{font-size:16.8px;font-weight:600;color:var(--ink-3);display:block;letter-spacing:.2em;margin-bottom:2px}
+h3{font-size:22.4px;margin:34px 0 8px;padding-left:10px;border-left:5px solid var(--accent);}
+h4{font-size:18.5px;margin:24px 0 6px;color:var(--ink-2)}
+h5{font-size:16.2px;margin:16px 0 4px;color:var(--accent-2)}
 p{margin:.55em 0;text-align:justify}
 ul,ol{margin:.5em 0 .8em;padding-left:1.5em}
 li{margin:.22em 0}
 a{color:var(--accent-2)}
 code{font-family:var(--mono);font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:4px;color:#8a3b2e}
-pre{font-family:var(--mono);font-size:13px;line-height:1.65;background:#f7f8fa;border:1px solid var(--line-2);
+pre{font-family:var(--mono);font-size:14.6px;line-height:1.65;background:#f7f8fa;border:1px solid var(--line-2);
   border-left:3px solid var(--accent-2);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:.7em 0;color:#24303c}
 pre code{background:none;padding:0;color:inherit;font-size:1em}
 em.term{font-style:normal;font-weight:700;color:var(--accent);border-bottom:1px dotted var(--accent-2)}
@@ -118,28 +118,28 @@ strong{color:var(--ink)}
 .cover{text-align:left;padding:52px 56px 40px;position:relative;overflow:hidden}
 .cover::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;
   background:radial-gradient(circle at 30% 30%,#eaf1f8,#f6f5f1 70%);opacity:.9}
-.cover .kicker{font-family:var(--sans);font-size:12px;letter-spacing:.34em;color:var(--ink-3)}
-.cover h1{font-family:var(--serif);font-size:44px;margin:10px 0 4px;letter-spacing:.06em;line-height:1.2}
+.cover .kicker{font-family:var(--sans);font-size:13.4px;letter-spacing:.34em;color:var(--ink-3)}
+.cover h1{font-family:var(--serif);font-size:49.3px;margin:10px 0 4px;letter-spacing:.06em;line-height:1.2}
 .cover h1 span{color:var(--accent)}
-.cover .sub{font-family:var(--sans);font-size:15px;color:var(--ink-2);margin-top:6px}
-.cover .meta{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);margin-top:22px;line-height:1.9}
+.cover .sub{font-family:var(--sans);font-size:16.8px;color:var(--ink-2);margin-top:6px}
+.cover .meta{font-family:var(--sans);font-size:14.0px;color:var(--ink-3);margin-top:22px;line-height:1.9}
 .cover .meta b{color:var(--ink-2);font-weight:600}
 .cover .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-.cover .grid3 div{background:#f8f7f3;border:1px solid var(--line-2);border-radius:8px;padding:12px 14px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2);line-height:1.7}
-.cover .grid3 b{display:block;color:var(--accent);font-size:13px;margin-bottom:3px}
+.cover .grid3 div{background:#f8f7f3;border:1px solid var(--line-2);border-radius:8px;padding:12px 14px;font-family:var(--sans);font-size:14.0px;color:var(--ink-2);line-height:1.7}
+.cover .grid3 b{display:block;color:var(--accent);font-size:14.6px;margin-bottom:3px}
 
 /* ---------- 使用说明 ---------- */
 .guide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 4px}
-.guide .card{background:#f8f7f3;border:1px solid var(--line-2);border-radius:8px;padding:14px 16px;font-size:14px}
-.guide .card h5{margin:0 0 6px;color:var(--accent);font-size:14.5px}
+.guide .card{background:#f8f7f3;border:1px solid var(--line-2);border-radius:8px;padding:14px 16px;font-size:15.7px}
+.guide .card h5{margin:0 0 6px;color:var(--accent);font-size:16.2px}
 .guide .card ul{margin:0;padding-left:1.2em}
 .guide .card li{margin:.2em 0}
-.keycap{display:inline-block;font-family:var(--mono);font-size:11px;border:1px solid #c9ced6;border-bottom-width:2px;
+.keycap{display:inline-block;font-family:var(--mono);font-size:12.3px;border:1px solid #c9ced6;border-bottom-width:2px;
   border-radius:4px;padding:0 5px;background:#fff;color:var(--ink-2);margin:0 1px}
 
 /* ---------- 图例 / 徽标 ---------- */
-.legend-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;font-family:var(--sans);font-size:12px}
-.badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);font-size:11.5px;
+.legend-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;font-family:var(--sans);font-size:13.4px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);font-size:12.9px;
   padding:1px 8px;border-radius:20px;border:1px solid transparent;white-space:nowrap;line-height:1.7}
 .star3{background:#fbeceb;color:#8f2b21;border-color:#f2cfcb}
 .star2{background:#fdf3e3;color:#8a5a12;border-color:#f0dcb8}
@@ -149,13 +149,13 @@ strong{color:var(--ink)}
 .beta.red{background:#fbeceb;color:#8f2b21;border-color:#f2cfcb}
 .beta.green{background:var(--ok-soft);color:var(--ok);border-color:#cbe7d9}
 .page-ref{
-  display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11.5px;
+  display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:12.9px;
   background:#fff;border:1px solid #cfd6df;border-radius:5px;padding:0 6px;color:var(--accent);
   text-decoration:none;white-space:nowrap;line-height:1.75;
 }
 .page-ref:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.page-ref::before{content:"📖";font-size:10px;filter:grayscale(1)}
-.ppt-ref{font-family:var(--sans);font-size:11px;color:var(--ink-3);border-left:1px solid var(--line);padding-left:7px;margin-left:2px}
+.page-ref::before{content:"📖";font-size:11.2px;filter:grayscale(1)}
+.ppt-ref{font-family:var(--sans);font-size:12.3px;color:var(--ink-3);border-left:1px solid var(--line);padding-left:7px;margin-left:2px}
 
 /* ---------- 知识点卡 ---------- */
 .kp{
@@ -164,66 +164,66 @@ strong{color:var(--ink)}
 }
 .kp:hover{border-color:#cfd8e2;box-shadow:0 2px 10px rgba(31,78,121,.06)}
 .kp.mastered{background:#fcfdfc;border-color:#cbe7d9}
-.kp.mastered::after{content:"已掌握";position:absolute;top:10px;right:12px;font-family:var(--sans);font-size:10.5px;
+.kp.mastered::after{content:"已掌握";position:absolute;top:10px;right:12px;font-family:var(--sans);font-size:11.8px;
   color:var(--ok);background:var(--ok-soft);border:1px solid #cbe7d9;border-radius:20px;padding:0 7px}
 .kp-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:6px}
-.kp-head .idx{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--accent);
+.kp-head .idx{font-family:var(--mono);font-size:13.4px;font-weight:700;color:#fff;background:var(--accent);
   border-radius:5px;padding:1px 6px;letter-spacing:.02em}
-.kp-head .t{font-family:var(--sans);font-weight:700;font-size:16.5px;color:var(--ink);margin-right:2px}
+.kp-head .t{font-family:var(--sans);font-weight:700;font-size:18.5px;color:var(--ink);margin-right:2px}
 .kp-head .spacer{flex:1}
 .kp-tools{display:flex;gap:4px;opacity:0;transition:.15s}
 .kp:hover .kp-tools{opacity:1}
 .kp-tool{border:1px solid var(--line);background:#fff;border-radius:6px;width:24px;height:24px;
-  font-size:12px;color:var(--ink-3);cursor:pointer;line-height:1;padding:0}
+  font-size:13.4px;color:var(--ink-3);cursor:pointer;line-height:1;padding:0}
 .kp-tool:hover{border-color:var(--accent-2);color:var(--accent)}
 .kp-tool.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .kp-body{color:var(--ink)}
 .kp-body>p:first-child{margin-top:0}
 .note-box{margin-top:10px;background:#fffdf3;border:1px dashed #e3cf8a;border-radius:8px;padding:8px 12px;
-  font-family:var(--sans);font-size:13px;color:#6b5a20;white-space:pre-wrap}
+  font-family:var(--sans);font-size:14.6px;color:#6b5a20;white-space:pre-wrap}
 .note-box b{color:#8a6a12}
 
 /* ---------- 提示框 ---------- */
-.tip,.warn,.exam,.trick{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14.2px;border:1px solid;position:relative}
+.tip,.warn,.exam,.trick{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15.9px;border:1px solid;position:relative}
 .tip{background:#f2f7fc;border-color:#cfe0f0;color:#234a6b}
-.tip::before{content:"要点";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:10.5px;
+.tip::before{content:"要点";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:11.8px;
   background:var(--accent);color:#fff;border-radius:3px;padding:0 6px;letter-spacing:.1em}
 .warn{background:#fdf6ec;border-color:#efd9b6;color:#7a5312}
-.warn::before{content:"易错";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:10.5px;
+.warn::before{content:"易错";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:11.8px;
   background:var(--warn);color:#fff;border-radius:3px;padding:0 6px;letter-spacing:.1em}
 .exam{background:#fbf0ef;border-color:#eed3cf;color:#7c2a20}
-.exam::before{content:"考法";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:10.5px;
+.exam::before{content:"考法";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:11.8px;
   background:var(--star);color:#fff;border-radius:3px;padding:0 6px;letter-spacing:.1em}
 .trick{background:#f1f8f4;border-color:#cbe7d9;color:#22543d}
-.trick::before{content:"技巧";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:10.5px;
+.trick::before{content:"技巧";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:11.8px;
   background:var(--ok);color:#fff;border-radius:3px;padding:0 6px;letter-spacing:.1em}
 .tip>*:first-child,.warn>*:first-child,.exam>*:first-child,.trick>*:first-child{margin-top:0}
 .tip>*:last-child,.warn>*:last-child,.exam>*:last-child,.trick>*:last-child{margin-bottom:0}
 
 /* ---------- 表格 ---------- */
 .tbl-wrap{overflow-x:auto;margin:12px 0}
-table.grid{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:13.4px;background:#fff}
-table.grid caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:12.5px;color:var(--ink-3);padding-bottom:5px}
+table.grid{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:15.0px;background:#fff}
+table.grid caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:14.0px;color:var(--ink-3);padding-bottom:5px}
 table.grid th,table.grid td{border:1px solid #dde2e8;padding:6px 9px;line-height:1.6;vertical-align:top}
 table.grid thead th{background:#eef3f8;color:var(--accent);font-weight:700;text-align:center;white-space:nowrap}
 table.grid tbody tr:nth-child(even){background:#fafbfc}
 table.grid td.c,table.grid th.c{text-align:center}
-table.grid td.mono{font-family:var(--mono);font-size:12.5px}
-table.grid.compact th,table.grid.compact td{padding:4px 7px;font-size:12.6px}
+table.grid td.mono{font-family:var(--mono);font-size:14.0px}
+table.grid.compact th,table.grid.compact td{padding:4px 7px;font-size:14.1px}
 table.grid .hl-cell{background:#fdf3e3}
 
 /* ---------- 图形 ---------- */
 .svgfig{margin:16px 0;text-align:center}
 .svgfig svg{max-width:100%;height:auto}
-.svgfig .cap{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.svgfig .cap{font-family:var(--sans);font-size:14.0px;color:var(--ink-3);margin-top:4px}
 .svgfig .cap b{color:var(--ink-2);font-weight:600}
 
 /* ---------- 流程图 ---------- */
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font-family:var(--sans);font-size:13px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font-family:var(--sans);font-size:14.6px}
 .flow .step{background:#eef3f8;border:1px solid #cfdeee;border-radius:7px;padding:5px 11px;color:var(--accent);white-space:nowrap}
 .flow .step.alt{background:#fdf3e3;border-color:#f0dcb8;color:#8a5a12}
 .flow .step.dark{background:var(--accent);color:#fff;border-color:var(--accent)}
-.flow .arr{color:#9aa7b4;font-size:15px;line-height:1}
+.flow .arr{color:#9aa7b4;font-size:16.8px;line-height:1}
 .flow.vert{flex-direction:column;align-items:flex-start}
 .flow.vert .arr{transform:rotate(90deg);margin-left:18px}
 
@@ -234,73 +234,73 @@ table.grid .hl-cell{background:#fdf3e3}
 .mm-node rect{transition:.15s}
 .mm-node:hover rect{fill:#fdf3e3;stroke:#c98b2c}
 .mm-node text{font-family:var(--sans);fill:#24303c;pointer-events:none}
-.mm-node .p{fill:#8a95a1;font-family:var(--mono);font-size:9.5px}
-.mm-legend{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);text-align:center;margin-bottom:6px}
+.mm-node .p{fill:#8a95a1;font-family:var(--mono);font-size:10.6px}
+.mm-legend{font-family:var(--sans);font-size:12.9px;color:var(--ink-3);text-align:center;margin-bottom:6px}
 
 /* ---------- 阶段小结 ---------- */
 .stage{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:16px 0}
 .stage .hd{background:linear-gradient(90deg,#eef3f8,#f8fafc);padding:8px 14px;font-family:var(--sans);
-  font-weight:700;font-size:14px;color:var(--accent);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
-.stage .hd .n{background:var(--accent);color:#fff;border-radius:4px;font-size:11px;padding:1px 7px;letter-spacing:.08em}
+  font-weight:700;font-size:15.7px;color:var(--accent);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.stage .hd .n{background:var(--accent);color:#fff;border-radius:4px;font-size:12.3px;padding:1px 7px;letter-spacing:.08em}
 .stage .bd{padding:10px 16px}
 .stage .bd ul{margin:.2em 0;padding-left:1.2em}
-.stage .one{background:#fffdf3;border-left:3px solid #d8b93f;padding:7px 12px;font-size:14px;margin:6px 0 10px;color:#5f4c10}
-.selfcheck{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-family:var(--sans);font-size:13px;margin:8px 0}
+.stage .one{background:#fffdf3;border-left:3px solid #d8b93f;padding:7px 12px;font-size:15.7px;margin:6px 0 10px;color:#5f4c10}
+.selfcheck{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-family:var(--sans);font-size:14.6px;margin:8px 0}
 .selfcheck label{display:flex;gap:7px;align-items:flex-start;cursor:pointer;color:var(--ink-2);line-height:1.55}
 .selfcheck input{margin-top:4px;accent-color:var(--ok);flex:none}
 .selfcheck input:checked+span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#9fc7b3}
 
 /* ---------- 习题 ---------- */
 .ex-head{display:flex;align-items:center;gap:10px;margin:26px 0 10px;padding:8px 14px;background:#f4f1ea;border-radius:8px;font-family:var(--sans)}
-.ex-head h3{margin:0;padding:0;border:0;font-size:19px;color:#6b4a12}
-.ex-head .count{font-size:12px;color:var(--ink-3)}
+.ex-head h3{margin:0;padding:0;border:0;font-size:21.3px;color:#6b4a12}
+.ex-head .count{font-size:13.4px;color:var(--ink-3)}
 .ex{margin:14px 0;padding:12px 16px;border:1px solid var(--line-2);border-radius:8px;background:#fff;position:relative}
 .ex .qno{font-family:var(--mono);font-weight:700;color:#8a5a12;margin-right:6px}
-.ex .qtype{font-family:var(--sans);font-size:10.5px;color:#fff;background:#b7791f;border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.ex .qtype{font-family:var(--sans);font-size:11.8px;color:#fff;background:#b7791f;border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px}
 .ex .stem{display:inline}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin:6px 0 0 20px;font-size:14.5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin:6px 0 0 20px;font-size:16.2px}
 .opts.one{grid-template-columns:1fr}
 .opts div{color:var(--ink-2)}
 details.sol{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
-details.sol summary{cursor:pointer;font-family:var(--sans);font-size:12.5px;color:var(--accent-2);list-style:none;display:inline-flex;align-items:center;gap:5px}
+details.sol summary{cursor:pointer;font-family:var(--sans);font-size:14.0px;color:var(--accent-2);list-style:none;display:inline-flex;align-items:center;gap:5px}
 details.sol summary::-webkit-details-marker{display:none}
 details.sol summary::before{content:"▸";display:inline-block;transition:.15s}
 details.sol[open] summary::before{transform:rotate(90deg)}
-details.sol .ans{margin-top:6px;font-size:14px;color:var(--ink-2);background:#fbfcfd;border-radius:6px;padding:8px 12px}
+details.sol .ans{margin-top:6px;font-size:15.7px;color:var(--ink-2);background:#fbfcfd;border-radius:6px;padding:8px 12px}
 details.sol .ans .k{color:var(--star);font-weight:700}
 .blank{display:inline-block;min-width:64px;border-bottom:1px solid #9aa7b4;text-align:center;color:var(--ink-3)}
-.codefill{font-family:var(--mono);font-size:13px;background:#f7f8fa;border:1px solid var(--line-2);border-radius:6px;
+.codefill{font-family:var(--mono);font-size:14.6px;background:#f7f8fa;border:1px solid var(--line-2);border-radius:6px;
   padding:10px 14px;white-space:pre;overflow-x:auto;line-height:1.7;margin:6px 0}
 .codefill .b{color:#b03a2e;font-weight:700}
 
 /* ---------- 目录速查表 ---------- */
 .quickmap table.grid td:first-child{white-space:nowrap;font-weight:600;color:var(--accent)}
-.quickmap table.grid td:nth-child(3){font-family:var(--mono);font-size:12px;white-space:nowrap}
+.quickmap table.grid td:nth-child(3){font-family:var(--mono);font-size:13.4px;white-space:nowrap}
 
 /* ---------- 高亮/批注 ---------- */
 mark.hl{background:linear-gradient(transparent 8%,var(--hl) 8%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 1px;cursor:pointer;border-radius:2px}
 mark.hl:hover{background:#ffd54a}
-mark.hl[data-tip]:hover::after{content:attr(data-tip);position:absolute;background:#3d4650;color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;transform:translate(-6px,-1.9em);font-family:var(--sans);white-space:nowrap;z-index:5}
+mark.hl[data-tip]:hover::after{content:attr(data-tip);position:absolute;background:#3d4650;color:#fff;font-size:12.3px;padding:2px 6px;border-radius:4px;transform:translate(-6px,-1.9em);font-family:var(--sans);white-space:nowrap;z-index:5}
 #floatbar{position:absolute;z-index:70;display:none;background:#24303c;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);padding:4px;gap:2px}
-#floatbar button{background:none;border:0;color:#fff;font-family:var(--sans);font-size:12px;padding:5px 9px;border-radius:5px;cursor:pointer}
+#floatbar button{background:none;border:0;color:#fff;font-family:var(--sans);font-size:13.4px;padding:5px 9px;border-radius:5px;cursor:pointer}
 #floatbar button:hover{background:rgba(255,255,255,.16)}
 #noteModal{position:fixed;inset:0;background:rgba(20,30,45,.45);z-index:90;display:none;align-items:center;justify-content:center}
 #noteModal .box{background:#fff;border-radius:12px;width:min(560px,92vw);padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:var(--sans)}
-#noteModal h5{margin:0 0 10px;font-size:15px;color:var(--accent)}
-#noteModal textarea{width:100%;height:150px;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--sans);font-size:13.5px;line-height:1.7;resize:vertical;outline:none}
+#noteModal h5{margin:0 0 10px;font-size:16.8px;color:var(--accent)}
+#noteModal textarea{width:100%;height:150px;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--sans);font-size:15.1px;line-height:1.7;resize:vertical;outline:none}
 #noteModal textarea:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px var(--accent-soft)}
 #noteModal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-#noteModal .row button{height:32px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:var(--sans);font-size:13px}
+#noteModal .row button{height:32px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:var(--sans);font-size:14.6px}
 #noteModal .row button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#24303c;color:#fff;
-  font-family:var(--sans);font-size:13px;padding:8px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;z-index:95}
+  font-family:var(--sans);font-size:14.6px;padding:8px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;z-index:95}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .search-hit{background:#ffe58a;border-radius:2px}
 .kp.dimmed{display:none}
 
 /* ---------- 返回顶部 ---------- */
 #toTop{position:fixed;right:26px;bottom:26px;width:40px;height:40px;border-radius:50%;background:var(--accent);
-  color:#fff;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(31,78,121,.3);font-size:16px;opacity:0;pointer-events:none;transition:.25s;z-index:55}
+  color:#fff;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(31,78,121,.3);font-size:17.9px;opacity:0;pointer-events:none;transition:.25s;z-index:55}
 #toTop.show{opacity:1;pointer-events:auto}
 
 /* ---------- 打印 / PDF ---------- */
@@ -347,16 +347,18 @@ mark.hl[data-tip]:hover::after{content:attr(data-tip);position:absolute;backgrou
 #webbanner{
   margin:52px 0 0 294px;padding:7px 18px;
   background:#fdf6ec;border-bottom:1px solid #efd9b6;color:#7a5312;
-  font-family:var(--sans);font-size:12.5px;line-height:1.6;
+  font-family:var(--sans);font-size:14.0px;line-height:1.6;
 }
 @media screen and (max-width:920px){
   #webbanner{margin-left:0}
-  #webbanner{padding:6px 12px;font-size:12px}
+  #webbanner{padding:6px 12px;font-size:13.4px}
 }
+
+/*FS-SCALED*/
 </style>
 </head>
 <body>
-<div id="webbanner"><a href="../../index.html" style="color:#8a5a12;font-weight:700">← 返回学科导航</a> ｜ <a href="exam.html" style="color:#8a5a12;font-weight:700">期末专项 · 4 套样卷 →</a> ｜ <a href="code.html" style="color:#8a5a12;font-weight:700">代码实现手册</a> ｜ 页码「教材 Pxxx」可点击打开本仓库的教材 PDF 并跳到对应页；划线、批注与掌握进度只保存在你自己的浏览器里。</div>
+<div id="webbanner"><a href="../../index.html" style="color:#8a5a12;font-weight:700">← 返回学科导航</a> ｜ <a href="exam.html" style="color:#8a5a12;font-weight:700">期末专项 · 4 套样卷 →</a> ｜ <a href="code.html" style="color:#8a5a12;font-weight:700">代码实现手册</a> ｜ <a href="quick.html" style="color:#8a5a12;font-weight:700">考前速通</a> ｜ <a href="mock.html" style="color:#8a5a12;font-weight:700">复习同源样卷</a> ｜ 页码「教材 Pxxx」可点击打开本仓库的教材 PDF 并跳到对应页；划线、批注与掌握进度只保存在你自己的浏览器里。</div>
 <header id="topbar">
   <div class="brand">数据结构与算法 · 知识册<small>可定位 / 可标注</small></div>
   <div class="grow"></div>
@@ -2923,6 +2925,41 @@ while (len &gt; 0) cout &lt;&lt; code[--len];</code></pre>
     </div>
   </div>
 
+  <div class="kp" data-bid="kp-4-5-4">
+    <div class="kp-head"><span class="idx">4.5.4</span><span class="t">期末复习 PPT 原题：哈夫曼编码与遍历还原</span>
+      <span class="badge star3">★★★ 核心</span><span class="badge beta">综合题原题</span><span class="spacer"></span>
+      <a class="page-ref" href="../教材.pdf#page=175" target="_blank" rel="noopener" title="教材 P164（PDF 第 175 页，点击打开对应页）">教材 P164</a> <span class="ppt-ref">复习PPT · P27–P34</span>
+    </div>
+    <div class="kp-body">
+      <h5>① WPL 计算例：W = {2, 7, 5, 4, 9}</h5>
+      <p>合并过程：2+4 = <b>6</b>；5+6 = <b>11</b>；7+9 = <b>16</b>；11+16 = <b>27</b>（根）。</p>
+      <p>WPL = 6 + 11 + 16 + 27 = <b>60</b>（复习 PPT：7×2 + 5×2 + 2×3 + 4×3 + 9×2 = 60）。</p>
+      <p>按“左小右大、左 0 右 1”可得一种编码：9→11，7→10，5→00，2→010，4→011（答案不唯一，但 WPL 唯一）。</p>
+
+      <h5>② 8 字符哈夫曼编码（复习 PPT P32–34）</h5>
+      <p>字符概率：A 0.07、B 0.19、C 0.02、D 0.06、E 0.32、F 0.03、G 0.21、H 0.10。按权值（可放大 100 倍为 7,19,2,6,32,3,21,10）合并：2+3=5，5+6=11，7+10=17，11+17=28，19+21=40，28+32=60，40+60=100。</p>
+      <p>课件给出的一组编码：<b>A 1010、B 00、C 10000、D 1001、E 11、F 10001、G 01、H 1011</b>。</p>
+      <p>平均码长 = 0.07×4 + 0.19×2 + 0.02×5 + 0.06×4 + 0.32×2 + 0.03×5 + 0.21×2 + 0.10×4 = <b>2.61</b>。</p>
+      <div class="tip">检查方法：把编码串成前缀码——没有任何一个编码是另一个的前缀；B/G/E 码长最短（2），C/F 码长最长（5），与“权大码短”一致。编码方案可以不同，但平均码长（WPL/总权值）最小是确定的。</div>
+
+      <h5>③ 由前序 + 中序还原二叉树（复习 PPT P27–28）</h5>
+      <p>前序 <b>ABHFDECKG</b>，中序 <b>HBDFAEKCG</b>。A 为根；中序左段 HBDF、右段 EKCG。</p>
+      <ul>
+        <li>左子树：前序 BHFD、中序 HBDF → 根 B，B 的左 H，右为 DF → 根 F，F 的左 D。</li>
+        <li>右子树：前序 ECKG、中序 EKCG → 根 E，E 无左孩子，右为 C(K, G)。</li>
+      </ul>
+      <pre>        A
+      /   \
+     B     E
+    / \     \
+   H   F     C
+      /     / \
+     D     K   G</pre>
+      <p>后序：<b>HDFBKGCEA</b>；层序：<b>ABEHFCDKG</b>。</p>
+      <div class="exam">复习 PPT 的答题顺序：前序第一个是根 → 中序中根的位置分左右 → 按左子树结点数切前序 → 递归。写后序时按“左—右—根”，层序用队列逐层写出。</div>
+    </div>
+  </div>
+
   <h3 id="ch4-sum" data-page="145">4.7　分阶段知识小结</h3>
 
   <div class="stage">
@@ -4207,7 +4244,7 @@ void InsertBST(Node&lt;T&gt; *&amp;r, Node&lt;T&gt; *s) {
         </tbody>
       </table>
       </div>
-      <div class="exam">典型题：构造散列表并求“成功/不成功 ASL”。不成功 ASL 的求法：对每个地址，数出“从该地址开始到遇到空位所需的探测次数”，再对地址取平均（拉链法则数链长，遇空链记 0）。</div>
+      <div class="exam">典型题：构造散列表并求“成功/不成功 ASL”。不成功 ASL：对每个地址求查找失败时的比较次数再对表长取平均。<b>复习 PPT 口径</b>：只数已存关键字的比较，最后与空位的比较不计（线性探测 78/13=6，拉链法 12/13≈0.92）。</div>
       <div class="tip">散列表的缺点：不支持范围查询与有序遍历；扩容（rehash）代价高。因此数据库常用 B+ 树而非纯散列做索引。</div>
     </div>
   </div>
@@ -4269,7 +4306,7 @@ void InsertBST(Node&lt;T&gt; *&amp;r, Node&lt;T&gt; *s) {
       <div class="one">一句话：散列把“比较”换成“计算”，代价是要处理冲突，且 ASL 由装填因子 α 决定。</div>
       <ul>
         <li>H(key) = key % p（p 取素数）；冲突处理：开放定址（线性/平方/随机）、拉链、公共溢出。</li>
-        <li>成功 ASL = Σ比较次数/n；不成功 ASL 按“到空位的探测次数”对地址平均。</li>
+        <li>成功 ASL = Σ比较次数/n；不成功 ASL 对每个地址的失败比较次数按表长平均（复习 PPT 不计空位那一次比较）。</li>
         <li>散列不支持范围查询，这是它与 B+ 树的分工。</li>
       </ul>
       <div class="selfcheck">
@@ -4382,8 +4419,8 @@ void InsertBST(Node&lt;T&gt; *&amp;r, Node&lt;T&gt; *s) {
     <details class="sol"><summary>答案</summary><div class="ans">
       依次插入并线性探测：<br>
       19→6；14→1；23→10；1→2（1 冲突后移到 2）；68→3；20→7；84→6 冲突→7 冲突→8；27→1 冲突→2 冲突→3 冲突→4；55→3 冲突→4 冲突→5；11→11；10→10 冲突→11 冲突→12；79→1 冲突→2 冲突→3 冲突→4 冲突→5 冲突→6 冲突→7 冲突→8 冲突→9。<br>
-      比较次数：19(1)、14(1)、23(1)、1(2)、68(1)、20(1)、84(3)、27(4)、55(5)、11(1)、10(3)、79(9)。<br>
-      ASL<sub>成功</sub> = (1+1+1+2+1+1+3+4+5+1+3+9)/12 = 32/12 ≈ <b>2.67</b>。
+      比较次数：19(1)、14(1)、23(1)、1(2)、68(1)、20(1)、84(3)、27(4)、<b>55(3)</b>、11(1)、10(3)、79(9)。<br>
+      ASL<sub>成功</sub> = (1+1+1+2+1+1+3+4+3+1+3+9)/12 = <b>30/12 = 2.5</b>。（55 % 13 = 3，从 3 号起探测：3、4 被占，第 3 次落到 5 号空位。）<br>ASL<sub>不成功</sub>（复习 PPT 口径：只数已存关键字的比较，最后与空位的比较不计）= <b>78/13 = 6</b>。
     </div></details>
   </div>
 
@@ -4458,7 +4495,7 @@ bool Find(int key) {
   </p>
 
   <div class="tip" style="margin-top:14px">
-    本章课件尚未收录，以下内容依据教材 P277 起的章节结构、课程大纲“插入/交换/选择/归并排序原理”以及期末考试题型整理，重点与考法以老师最新通知为准。
+    已对照课件 8（排序·update）：课件约定待排序数组为 <code>r[1..n]</code>，<code>r[0]</code> 用作哨兵或交换的临时单元；顺序为 简单排序（起泡/插入/选择）→ 希尔 → 快速 → 归并 → 堆 → 非比较排序 → 应用。下面除各知识点外，另有「7.4x 课件 8 精讲」卡片集中给出课件里的每趟流程与代码写法。
   </div>
 
   <div class="tbl-wrap">
@@ -4507,7 +4544,7 @@ bool Find(int key) {
   <div class="kp" data-bid="kp-7-2-1">
     <div class="kp-head"><span class="idx">7.2.1</span><span class="t">起泡排序（交换类）</span>
       <span class="badge star3">★★★ 核心</span><span class="badge beta">写每趟结果/程序填空</span><span class="spacer"></span>
-      <a class="page-ref" href="../教材.pdf#page=290" target="_blank" rel="noopener" title="教材 P279（PDF 第 290 页，点击打开对应页）">教材 P279</a> <span class="ppt-ref">课件暂无 · 教材 7.2.1</span>
+      <a class="page-ref" href="../教材.pdf#page=290" target="_blank" rel="noopener" title="教材 P279（PDF 第 290 页，点击打开对应页）">教材 P279</a> <span class="ppt-ref">课件8 · 教材 7.2.1</span>
     </div>
     <div class="kp-body">
       <p>相邻两元素比较，逆序则交换；每一趟把当前最大元素“沉”到末尾。</p>
@@ -4541,7 +4578,7 @@ bool Find(int key) {
   <div class="kp" data-bid="kp-7-2-2">
     <div class="kp-head"><span class="idx">7.2.2</span><span class="t">直接插入排序（插入类）</span>
       <span class="badge star3">★★★ 核心</span><span class="badge beta">写每趟结果/程序填空</span><span class="spacer"></span>
-      <a class="page-ref" href="../教材.pdf#page=292" target="_blank" rel="noopener" title="教材 P281（PDF 第 292 页，点击打开对应页）">教材 P281</a> <span class="ppt-ref">课件暂无 · 教材 7.2.2</span>
+      <a class="page-ref" href="../教材.pdf#page=292" target="_blank" rel="noopener" title="教材 P281（PDF 第 292 页，点击打开对应页）">教材 P281</a> <span class="ppt-ref">课件8 · 教材 7.2.2</span>
     </div>
     <div class="kp-body">
       <p>把 a[i] 插入到前面已排好序的 a[0..i−1] 中，边比较边后移。</p>
@@ -4575,7 +4612,7 @@ bool Find(int key) {
   <div class="kp" data-bid="kp-7-2-3">
     <div class="kp-head"><span class="idx">7.2.3</span><span class="t">简单选择排序（选择类）</span>
       <span class="badge star3">★★★ 核心</span><span class="badge beta">写每趟结果</span><span class="spacer"></span>
-      <a class="page-ref" href="../教材.pdf#page=294" target="_blank" rel="noopener" title="教材 P283（PDF 第 294 页，点击打开对应页）">教材 P283</a> <span class="ppt-ref">课件暂无 · 教材 7.2.3</span>
+      <a class="page-ref" href="../教材.pdf#page=294" target="_blank" rel="noopener" title="教材 P283（PDF 第 294 页，点击打开对应页）">教材 P283</a> <span class="ppt-ref">课件8 · 教材 7.2.3</span>
     </div>
     <div class="kp-body">
       <p>每一趟在无序区中选出最小的元素，与无序区第一个元素交换。</p>
@@ -4611,7 +4648,7 @@ bool Find(int key) {
   <div class="kp" data-bid="kp-7-3-1">
     <div class="kp-head"><span class="idx">7.3.1</span><span class="t">希尔排序（缩小增量插入）</span>
       <span class="badge star2">★★ 常考</span><span class="badge beta">简答/写结果</span><span class="spacer"></span>
-      <a class="page-ref" href="../教材.pdf#page=296" target="_blank" rel="noopener" title="教材 P285（PDF 第 296 页，点击打开对应页）">教材 P285</a> <span class="ppt-ref">课件暂无 · 教材 7.3.1</span>
+      <a class="page-ref" href="../教材.pdf#page=296" target="_blank" rel="noopener" title="教材 P285（PDF 第 296 页，点击打开对应页）">教材 P285</a> <span class="ppt-ref">课件8 · 教材 7.3.1</span>
     </div>
     <div class="kp-body">
       <p>取一个增量 d，把相隔 d 的记录分为一组做直接插入排序；逐步缩小 d（如 n/2, n/4, …, 1），最后一趟 d=1 时表已“基本有序”，插入排序很快。</p>
@@ -4634,7 +4671,7 @@ bool Find(int key) {
   <div class="kp" data-bid="kp-7-3-2">
     <div class="kp-head"><span class="idx">7.3.2</span><span class="t">快速排序（划分 + 递归）</span>
       <span class="badge star3">★★★ 核心 · 重难点</span><span class="badge beta">过程模拟/程序填空</span><span class="spacer"></span>
-      <a class="page-ref" href="../教材.pdf#page=298" target="_blank" rel="noopener" title="教材 P287（PDF 第 298 页，点击打开对应页）">教材 P287</a> <span class="ppt-ref">课件暂无 · 教材 7.3.2</span>
+      <a class="page-ref" href="../教材.pdf#page=298" target="_blank" rel="noopener" title="教材 P287（PDF 第 298 页，点击打开对应页）">教材 P287</a> <span class="ppt-ref">课件8 · 教材 7.3.2</span>
     </div>
     <div class="kp-body">
       <p>选取一个基准（pivot，常取首元素），一趟划分把表分成“≤ 基准”和“≥ 基准”两部分，基准归位；再对两部分递归。</p>
@@ -4687,7 +4724,7 @@ void QuickSort(int a[], int low, int high) {
   <div class="kp" data-bid="kp-7-3-3">
     <div class="kp-head"><span class="idx">7.3.3</span><span class="t">堆排序（选择类的升级）</span>
       <span class="badge star3">★★★ 核心 · 重难点</span><span class="badge beta">过程模拟/简答</span><span class="spacer"></span>
-      <a class="page-ref" href="../教材.pdf#page=300" target="_blank" rel="noopener" title="教材 P289（PDF 第 300 页，点击打开对应页）">教材 P289</a> <span class="ppt-ref">课件暂无 · 教材 7.3.3</span>
+      <a class="page-ref" href="../教材.pdf#page=300" target="_blank" rel="noopener" title="教材 P289（PDF 第 300 页，点击打开对应页）">教材 P289</a> <span class="ppt-ref">课件8 · 教材 7.3.3</span>
     </div>
     <div class="kp-body">
       <p><b>大顶堆</b>：完全二叉树中每个结点都 ≥ 其孩子，即 a[i] ≥ a[2i+1] 且 a[i] ≥ a[2i+2]（下标 0 起）。堆顶即最大值。</p>
@@ -4729,7 +4766,7 @@ void HeapSort(int a[], int n) {
   <div class="kp" data-bid="kp-7-3-4">
     <div class="kp-head"><span class="idx">7.3.4</span><span class="t">归并排序（分治，稳定）</span>
       <span class="badge star3">★★★ 核心</span><span class="badge beta">过程模拟/程序填空</span><span class="spacer"></span>
-      <a class="page-ref" href="../教材.pdf#page=304" target="_blank" rel="noopener" title="教材 P293（PDF 第 304 页，点击打开对应页）">教材 P293</a> <span class="ppt-ref">课件暂无 · 教材 7.3.4</span>
+      <a class="page-ref" href="../教材.pdf#page=304" target="_blank" rel="noopener" title="教材 P293（PDF 第 304 页，点击打开对应页）">教材 P293</a> <span class="ppt-ref">课件8 · 教材 7.3.4</span>
     </div>
     <div class="kp-body">
       <p>把序列分成两半分别排序，再把两个有序子序列<b>合并</b>成一个有序序列。</p>
@@ -4769,7 +4806,7 @@ void HeapSort(int a[], int n) {
         <thead><tr><th>排序方法</th><th>平均时间</th><th>最好</th><th>最坏</th><th>空间</th><th>稳定性</th><th>类别</th></tr></thead>
         <tbody>
           <tr><td>直接插入</td><td>O(n²)</td><td>O(n)</td><td>O(n²)</td><td>O(1)</td><td class="hl-cell"><b>稳定</b></td><td>插入</td></tr>
-          <tr><td>希尔</td><td>O(n<sup>1.3</sup>)</td><td>—</td><td>—</td><td>O(1)</td><td><b>不稳定</b></td><td>插入</td></tr>
+          <tr><td>希尔</td><td>O(nlog₂n) ~ O(n²)</td><td>O(n<sup>1.3</sup>)</td><td>O(n²)</td><td>O(1)</td><td><b>不稳定</b></td><td>插入</td></tr>
           <tr><td>起泡</td><td>O(n²)</td><td>O(n)</td><td>O(n²)</td><td>O(1)</td><td class="hl-cell"><b>稳定</b></td><td>交换</td></tr>
           <tr><td>快速</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td><b>不稳定</b></td><td>交换</td></tr>
           <tr><td>简单选择</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td><b>不稳定</b></td><td>选择</td></tr>
@@ -4826,7 +4863,141 @@ void HeapSort(int a[], int n) {
     </div>
   </div>
 
-  <h3 id="ch7-sum" data-page="297">7.6　分阶段知识小结</h3>
+    <div class="kp" data-bid="kp-7-ppt8">
+    <div class="kp-head"><span class="idx">7.4x</span><span class="t">课件 8 精讲：每趟流程与代码（1 起下标，r[0] 作哨兵/暂存）</span>
+      <span class="badge star3">★★★ 核心</span><span class="badge beta">每趟结果 / 程序填空</span><span class="spacer"></span>
+      <span class="badge beta">课件8</span>
+    </div>
+    <div class="kp-body">
+      <p>课件 8 的排序数组约定为 <code>r[1..n]</code>（下标 0 不用或作暂存）。下面按课件的顺序把“每一趟做什么、边界怎么写”补全；本册其他小节用 0 起下标，做题时按题目约定即可。</p>
+
+      <h5>① 起泡排序：基础版与 pos 改进版</h5>
+      <p>每趟从前向后比较相邻两个记录，反序则交换；一趟结束后最大的“沉”到无序区末尾。改进：记下<b>本趟最后一次交换的位置 pos</b>，下一趟只需扫到 r[pos]。</p>
+<pre><code>// 基础版（1 起下标）：n-1 趟
+for (int i = 1; i &lt; n; i++)
+    for (int j = 1; j &lt;= n - i; j++)
+        if (r[j] &gt; r[j+1]) { r[0]=r[j]; r[j]=r[j+1]; r[j+1]=r[0]; }
+
+// 改进版（课件 P18-19）：pos 记录最后交换的位置
+void BubbleSort(int r[], int n) {
+    int pos = n;
+    while (pos != 0) {
+        int bound = pos;  pos = 0;
+        for (int i = 1; i &lt; bound; i++)
+            if (r[i] &gt; r[i+1]) {
+                r[0]=r[i]; r[i]=r[i+1]; r[i+1]=r[0];
+                pos = i;                     // 本趟最后交换位置
+            }
+    }
+}</code></pre>
+      <p>正序时只比较 n−1 次、交换 0 次；逆序时比较 n(n−1)/2 次。时间 O(n²)，空间 O(1)，<b>稳定</b>。</p>
+
+      <h5>② 直接插入：用 r[0] 作哨兵</h5>
+<pre><code>void InsertSort(int r[], int n) {
+    for (int i = 2; i &lt;= n; i++) {
+        r[0] = r[i];                       // 哨兵
+        int j;
+        for (j = i-1; r[0] &lt; r[j]; j--)     // 从后向前比，边比边后移
+            r[j+1] = r[j];
+        r[j+1] = r[0];                     // 插入
+    }
+}</code></pre>
+      <p>第 i 趟把 r[i] 插入 r[1..i−1]；正序只需比较 n−1 次，<b>稳定</b>，尤其适合基本有序的序列。</p>
+
+      <h5>③ 希尔排序：d = n/2, n/4, …, 1</h5>
+<pre><code>void ShellInsert(int r[], int n) {
+    for (int d = n/2; d &gt;= 1; d = d/2)        // 增量序列
+        for (int i = d+1; i &lt;= n; i++) {       // 一趟（间隔 d 的插入排序）
+            if (r[i] &lt; r[i-d]) {
+                r[0] = r[i];
+                for (int j = i-d; j &gt; 0 &amp;&amp; r[0] &lt; r[j]; j -= d)
+                    r[j+d] = r[j];
+                r[j+d] = r[0];
+            }
+        }
+}</code></pre>
+      <p>先分成 d 组各自插入排序，再缩小 d，最后 d=1 时整体基本有序。例 {49,38,65,97,76,13,27,49,55,04}：d=5 → {13,27,49,55,04,49,38,65,97,76}；d=3 → {13,04,49,38,27,49,55,65,97,76}；d=1 → 04 13 27 38 49 49 55 65 76 97。<b>不稳定</b>。</p>
+
+      <h5>④ 快速排序：一次划分（Partition）</h5>
+<pre><code>int Partition(int r[], int first, int end) {
+    int i = first, j = end;
+    int pivot = r[i];                   // 取第一个记录为基准
+    while (i &lt; j) {
+        while (i &lt; j &amp;&amp; r[j] &gt;= pivot) j--;   // 右侧找比基准小的
+        r[i] = r[j];
+        while (i &lt; j &amp;&amp; r[i] &lt;= pivot) i++;   // 左侧找比基准大的
+        r[j] = r[i];
+    }
+    r[i] = pivot;  return i;
+}
+void Qsort(int r[], int i, int j) {
+    if (i &lt; j) { int p = Partition(r, i, j); Qsort(r, i, p-1); Qsort(r, p+1, j); }
+}</code></pre>
+      <p><b>重复元素退化</b>（课件 P56-57）：当序列有大量相同元素时，<code>&gt;=</code>/<code>&lt;=</code> 的写法会让每次划分停在端点，退化为 O(n²)；把条件改成 <code>r[j] &gt; pivot</code> / <code>r[i] &lt; pivot</code>，并在交换后 <code>i++</code>、<code>j--</code>，使重复元素均分到两边，恢复 O(n log n)。</p>
+      <p>最坏情况：正序或逆序时每次只少一个元素 → O(n²)；平均 O(n log n)；平均栈深 O(log₂n)；<b>不稳定</b>。</p>
+
+      <h5>⑤ 归并排序（递归）</h5>
+<pre><code>void Merge(int r[], int r1[], int s, int m, int t) {   // r[s..m] 与 r[m+1..t] 各有序
+    int i = s, j = m+1, k = s;
+    while (i &lt;= m &amp;&amp; j &lt;= t)
+        if (r[i] &lt;= r[j]) r1[k++] = r[i++];   // 相等取左段，保证稳定
+        else              r1[k++] = r[j++];
+    while (i &lt;= m) r1[k++] = r[i++];           // 左段剩余
+    while (j &lt;= t) r1[k++] = r[j++];           // 右段剩余
+}
+void MergeSort(int r[], int r1[], int s, int t) {
+    int r2[MAXSIZE];
+    if (s == t) r1[s] = r[s];
+    else {
+        int m = (s + t) / 2;
+        MergeSort(r, r2, s, m);
+        MergeSort(r, r2, m+1, t);
+        Merge(r2, r1, s, m, t);
+    }
+}</code></pre>
+      <p>例 {49,38,65,97,76,13,27}：一趟 → (38,49)(65,97)(13,76)(27)；二趟 → (38,49,65,97)(13,27,76)；三趟 → 13 27 38 49 65 76 97。时间 O(n log₂n)，空间 O(n)，<b>稳定</b>。课件的非递归版按“片段长度 h = 1,2,4,…”两两归并（MergePass）。</p>
+
+      <h5>⑥ 堆排序（1 起下标）</h5>
+<pre><code>void Sift(int r[], int k, int m) {   // 小根堆：对 k 号结点向下筛选，范围 1..m
+    int i = k, j = 2*i;
+    while (j &lt;= m) {
+        if (j &lt; m &amp;&amp; r[j] &gt; r[j+1]) j++;     // j 指向较小的孩子
+        if (r[i] &lt;= r[j]) break;             // 满足小根堆，结束
+        swap(r[i], r[j]);  i = j;  j = 2*i;  // 与较小孩子交换，继续向下
+    }
+}
+void HeapSort(int r[], int n) {
+    for (int i = n/2; i &gt;= 1; i--) Sift(r, i, n);        // 建初堆（从最后一个分支结点往前）
+    for (int i = 1; i &lt; n; i++) {
+        swap(r[1], r[n-i+1]);                            // 堆顶与末尾交换
+        Sift(r, 1, n-i);                                 // 剩余 n-i 个再筛选
+    }
+}</code></pre>
+      <p>课件的示例用<b>小根堆</b>（每次取最小值放到末尾）；本册 7.3.3 用的是大顶堆（每次取最大值放到末尾）。两者写法对称，答题时说明自己用的是哪种即可。建初堆 O(n)，排序 O(n log₂n)，空间 O(1)，<b>不稳定</b>。</p>
+
+      <h5>⑦ 非比较排序的工作流程</h5>
+      <ul>
+        <li><b>计数排序</b>（课件 P102-106）：数组 A = {2,5,3,0,2,3,0,3}。① 统计每个值出现次数 c[x]；② 对 c 做前缀和（c[j] += c[j−1]），得到“≤ j 的个数”；③ 从后往前遍历 A：<code>b[c[a[j]]−1] = a[j]; c[a[j]]−−;</code>。时间 O(n+k)，空间 O(k)。</li>
+        <li><b>桶排序</b>：设 m 个桶（每个桶是链表），按关键字值把记录<b>分配</b>到对应桶，再按桶序号<b>收集</b>连成有序序列；时间 O(m+n)。</li>
+        <li><b>基数排序</b>：对关键字的每一位做“分配—收集”（相当于多次桶排序），从低位到高位（LSD）；每趟必须<b>稳定</b>。时间 O(d(n+r))。</li>
+      </ul>
+
+      <h5>⑧ 排序的应用（课件 P115-122）</h5>
+<pre><code>// 利用划分求第 k 小的元素（平均 O(n)）：只递归包含 k 的那一侧
+int QuickSelect(int r[], int i, int j, int k) {
+    int pos = Partition(r, i, j);
+    if (pos == k) return r[k];
+    if (pos &gt; k)  return QuickSelect(r, i, pos-1, k);
+    return QuickSelect(r, pos+1, j, k);
+}
+// 单链表排序：① 直接插入思想——把每个结点摘下来，插到前面已排序链表的合适位置；
+//               ② 简单选择思想——每次从无序部分选出最小结点，与当前位置交换值。
+// （课件 LinkSort1 / Link_SelectSort）</code></pre>
+      <div class="tip">课件强调：<b>不要求设计新算法</b>，重点是把已学排序的流程、每趟结果、复杂度与稳定性说清，并能补全关键语句。</div>
+    </div>
+  </div>
+
+<h3 id="ch7-sum" data-page="297">7.6　分阶段知识小结</h3>
 
   <div class="stage">
     <div class="hd"><span class="n">阶段一</span>O(n²) 三兄弟：过程 + 稳定性</div>
@@ -5059,7 +5230,7 @@ void HeapSort(int a[], int n) {
     notes: {},       // {bid: text}
     mastery: {},     // {bid: true}
     checks: {},      // {selfcheckId: true}
-    fs: 16
+    fs: 18
   };
   const hasLS = (() => { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return true; } catch (e) { return false; } })();
 
@@ -5464,7 +5635,7 @@ void HeapSort(int a[], int n) {
   /* ---------------- 初始化 ---------------- */
   function init() {
     load();
-    document.documentElement.style.setProperty('--fs', (store.fs || 16) + 'px');
+    document.documentElement.style.setProperty('--fs', (store.fs || 18) + 'px');
     buildTOC();
     restoreHighlights();
     renderNotes();
@@ -5547,8 +5718,8 @@ void HeapSort(int a[], int n) {
       window.addEventListener('afterprint', restore);
       setTimeout(function () { window.print(); }, 80);
     });
-    $('#fsUp').addEventListener('click', () => { store.fs = Math.min(21, (store.fs || 16) + 1); document.documentElement.style.setProperty('--fs', store.fs + 'px'); save(); });
-    $('#fsDn').addEventListener('click', () => { store.fs = Math.max(13, (store.fs || 16) - 1); document.documentElement.style.setProperty('--fs', store.fs + 'px'); save(); });
+    $('#fsUp').addEventListener('click', () => { store.fs = Math.min(24, (store.fs || 18) + 1); document.documentElement.style.setProperty('--fs', store.fs + 'px'); save(); });
+    $('#fsDn').addEventListener('click', () => { store.fs = Math.max(15, (store.fs || 18) - 1); document.documentElement.style.setProperty('--fs', store.fs + 'px'); save(); });
     $('#search').addEventListener('input', e => doSearch(e.target.value));
 
     // 返回顶部
