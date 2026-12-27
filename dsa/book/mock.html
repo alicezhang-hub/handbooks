@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据结构与算法 · 复习PPT同源样卷</title>
+<style>/* ===========================================================
+   数据结构与算法 · 知识册  —  样式表
+   设计：教材式排版 + 课件式图例 + 可标注交互
+   =========================================================== */
+:root{
+  --ink:#1b1f23;
+  --ink-2:#3d4650;
+  --ink-3:#6b7683;
+  --line:#d9dee4;
+  --line-2:#e8ecf1;
+  --paper:#fbfaf7;
+  --paper-2:#ffffff;
+  --accent:#1f4e79;       /* 主色：深蓝 */
+  --accent-2:#2f6fa8;
+  --accent-soft:#eaf1f8;
+  --star:#b03a2e;         /* 重点红 */
+  --warn:#b7791f;
+  --ok:#2f7d5d;
+  --ok-soft:#e8f4ee;
+  --hl:#ffe58a;
+  --hl-2:#c8f0d8;
+  --shadow:0 1px 2px rgba(20,30,45,.06),0 8px 24px rgba(20,30,45,.06);
+  --radius:10px;
+  --sidebar-w:294px;
+  --fs:18px;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,"STSong",serif;
+  --sans:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:var(--fs);line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- 顶栏 ---------- */
+#topbar{
+  position:fixed;top:0;left:0;right:0;height:52px;z-index:60;
+  display:flex;align-items:center;gap:10px;padding:0 14px;
+  background:rgba(251,250,247,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+#topbar .brand{font-family:var(--sans);font-weight:700;font-size:16.8px;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
+#topbar .brand small{font-weight:400;color:var(--ink-3);margin-left:6px;font-size:13.4px}
+#topbar .grow{flex:1}
+#search{
+  width:240px;height:32px;border:1px solid var(--line);border-radius:16px;
+  padding:0 12px;font-family:var(--sans);font-size:14.6px;background:#fff;color:var(--ink);
+  outline:none;transition:.15s;
+}
+#search:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px var(--accent-soft);width:300px}
+.tbtn{
+  height:32px;padding:0 11px;border:1px solid var(--line);background:#fff;border-radius:8px;
+  font-family:var(--sans);font-size:14.0px;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;transition:.15s;
+}
+.tbtn:hover{border-color:var(--accent-2);color:var(--accent);background:var(--accent-soft)}
+.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn .dot{width:7px;height:7px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 1px #d8b93f inset}
+.progress-pill{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:13.4px;color:var(--ink-3)}
+.progress-pill .bar{width:110px;height:7px;border-radius:4px;background:var(--line-2);overflow:hidden}
+.progress-pill .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3f8f6b,#69b98f);transition:.4s}
+
+/* ---------- 侧栏 ---------- */
+#sidebar{
+  position:fixed;top:52px;bottom:0;left:0;width:294px;z-index:50;
+  overflow-y:auto;background:#f6f5f1;border-right:1px solid var(--line);
+  padding:14px 10px 60px;font-family:var(--sans);font-size:14.6px;
+}
+#sidebar h4{margin:14px 8px 6px;font-size:12.3px;letter-spacing:.16em;color:var(--ink-3);font-weight:600}
+#sidebar .toc a{
+  display:block;padding:4px 8px 4px 10px;border-radius:6px;color:var(--ink-2);
+  text-decoration:none;border-left:2px solid transparent;line-height:1.5;
+}
+#sidebar .toc a:hover{background:#eceae3;color:var(--accent)}
+#sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+#sidebar .toc a.lv1{font-weight:700;color:var(--ink);margin-top:6px;font-size:15.1px}
+#sidebar .toc a.lv2{padding-left:22px;font-size:13.9px}
+#sidebar .toc a.lv3{padding-left:34px;font-size:13.2px;color:var(--ink-3)}
+#sidebar .toc a .pg{float:right;color:var(--ink-3);font-size:11.8px;font-family:var(--mono);opacity:.75}
+#sidebar .toc a.done::after{content:"✓";color:var(--ok);margin-left:5px;font-size:12.3px}
+#sidebar .mini-legend{font-size:12.3px;color:var(--ink-3);line-height:1.7;padding:8px;border-top:1px dashed var(--line);margin-top:14px}
+#sidebar .mini-legend b{color:var(--star)}
+
+/* ---------- 正文 ---------- */
+#content{margin-left:294px;padding:52px 0 120px}
+.page{max-width:920px;margin:0 auto;padding:34px 46px 60px;background:var(--paper-2);
+  box-shadow:var(--shadow);border-radius:2px;margin-bottom:26px}
+h1,h2,h3,h4,h5{font-family:var(--sans);line-height:1.35;color:var(--ink)}
+h2.chapter-title{
+  font-size:33.6px;margin:0 0 6px;letter-spacing:.01em;color:var(--accent);
+  border-bottom:3px double var(--line);padding-bottom:12px;
+}
+h2.chapter-title .no{font-size:16.8px;font-weight:600;color:var(--ink-3);display:block;letter-spacing:.2em;margin-bottom:2px}
+h3{font-size:22.4px;margin:34px 0 8px;padding-left:10px;border-left:5px solid var(--accent);}
+h4{font-size:18.5px;margin:24px 0 6px;color:var(--ink-2)}
+h5{font-size:16.2px;margin:16px 0 4px;color:var(--accent-2)}
+p{margin:.55em 0;text-align:justify}
+ul,ol{margin:.5em 0 .8em;padding-left:1.5em}
+li{margin:.22em 0}
+a{color:var(--accent-2)}
+code{font-family:var(--mono);font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:4px;color:#8a3b2e}
+pre{font-family:var(--mono);font-size:14.6px;line-height:1.65;background:#f7f8fa;border:1px solid var(--line-2);
+  border-left:3px solid var(--accent-2);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:.7em 0;color:#24303c}
+pre code{background:none;padding:0;color:inherit;font-size:1em}
+em.term{font-style:normal;font-weight:700;color:var(--accent);border-bottom:1px dotted var(--accent-2)}
+strong{color:var(--ink)}
+
+/* ---------- 封面 ---------- */
+.cover{text-align:left;padding:52px 56px 40px;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#eaf1f8,#f6f5f1 70%);opacity:.9}
+.cover .kicker{font-family:var(--sans);font-size:13.4px;letter-spacing:.34em;color:var(--ink-3)}
+.cover h1{font-family:var(--serif);font-size:49.3px;margin:10px 0 4px;letter-spacing:.06em;line-height:1.2}
+.cover h1 span{color:var(--accent)}
+.cover .sub{font-family:var(--sans);font-size:16.8px;color:var(--ink-2);margin-top:6px}
+.cover .meta{font-family:var(--sans);font-size:14.0px;color:var(--ink-3);margin-top:22px;line-height:1.9}
+.cover .meta b{color:var(--ink-2);font-weight:600}
+.cover .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.cover .grid3 div{background:#f8f7f3;border:1px solid var(--line-2);border-radius:8px;padding:12px 14px;font-family:var(--sans);font-size:14.0px;color:var(--ink-2);line-height:1.7}
+.cover .grid3 b{display:block;color:var(--accent);font-size:14.6px;margin-bottom:3px}
+
+/* ---------- 使用说明 ---------- */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 4px}
+.guide .card{background:#f8f7f3;border:1px solid var(--line-2);border-radius:8px;padding:14px 16px;font-size:15.7px}
+.guide .card h5{margin:0 0 6px;color:var(--accent);font-size:16.2px}
+.guide .card ul{margin:0;padding-left:1.2em}
+.guide .card li{margin:.2em 0}
+.keycap{display:inline-block;font-family:var(--mono);font-size:12.3px;border:1px solid #c9ced6;border-bottom-width:2px;
+  border-radius:4px;padding:0 5px;background:#fff;color:var(--ink-2);margin:0 1px}
+
+/* ---------- 图例 / 徽标 ---------- */
+.legend-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;font-family:var(--sans);font-size:13.4px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);font-size:12.9px;
+  padding:1px 8px;border-radius:20px;border:1px solid transparent;white-space:nowrap;line-height:1.7}
+.star3{background:#fbeceb;color:#8f2b21;border-color:#f2cfcb}
+.star2{background:#fdf3e3;color:#8a5a12;border-color:#f0dcb8}
+.star1{background:#f1f2f4;color:#59616b;border-color:#e0e3e8}
+.beta{background:var(--accent-soft);color:var(--accent);border-color:#cfdeee}
+.beta.gray{background:#f1f2f4;color:#59616b;border-color:#e0e3e8}
+.beta.red{background:#fbeceb;color:#8f2b21;border-color:#f2cfcb}
+.beta.green{background:var(--ok-soft);color:var(--ok);border-color:#cbe7d9}
+.page-ref{
+  display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:12.9px;
+  background:#fff;border:1px solid #cfd6df;border-radius:5px;padding:0 6px;color:var(--accent);
+  text-decoration:none;white-space:nowrap;line-height:1.75;
+}
+.page-ref:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.page-ref::before{content:"📖";font-size:11.2px;filter:grayscale(1)}
+.ppt-ref{font-family:var(--sans);font-size:12.3px;color:var(--ink-3);border-left:1px solid var(--line);padding-left:7px;margin-left:2px}
+
+/* ---------- 知识点卡 ---------- */
+.kp{
+  position:relative;margin:16px 0 20px;padding:14px 18px 12px;border:1px solid var(--line-2);
+  border-radius:var(--radius);background:#fff;transition:.2s;
+}
+.kp:hover{border-color:#cfd8e2;box-shadow:0 2px 10px rgba(31,78,121,.06)}
+.kp.mastered{background:#fcfdfc;border-color:#cbe7d9}
+.kp.mastered::after{content:"已掌握";position:absolute;top:10px;right:12px;font-family:var(--sans);font-size:11.8px;
+  color:var(--ok);background:var(--ok-soft);border:1px solid #cbe7d9;border-radius:20px;padding:0 7px}
+.kp-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:6px}
+.kp-head .idx{font-family:var(--mono);font-size:13.4px;font-weight:700;color:#fff;background:var(--accent);
+  border-radius:5px;padding:1px 6px;letter-spacing:.02em}
+.kp-head .t{font-family:var(--sans);font-weight:700;font-size:18.5px;color:var(--ink);margin-right:2px}
+.kp-head .spacer{flex:1}
+.kp-tools{display:flex;gap:4px;opacity:0;transition:.15s}
+.kp:hover .kp-tools{opacity:1}
+.kp-tool{border:1px solid var(--line);background:#fff;border-radius:6px;width:24px;height:24px;
+  font-size:13.4px;color:var(--ink-3);cursor:pointer;line-height:1;padding:0}
+.kp-tool:hover{border-color:var(--accent-2);color:var(--accent)}
+.kp-tool.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.kp-body{color:var(--ink)}
+.kp-body>p:first-child{margin-top:0}
+.note-box{margin-top:10px;background:#fffdf3;border:1px dashed #e3cf8a;border-radius:8px;padding:8px 12px;
+  font-family:var(--sans);font-size:14.6px;color:#6b5a20;white-space:pre-wrap}
+.note-box b{color:#8a6a12}
+
+/* ---------- 提示框 ---------- */
+.tip,.warn,.exam,.trick{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15.9px;border:1px solid;position:relative}
+.tip{background:#f2f7fc;border-color:#cfe0f0;color:#234a6b}
+.tip::before{content:"要点";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:11.8px;
+  background:var(--accent);color:#fff;border-radius:3px;padding:0 6px;letter-spacing:.1em}
+.warn{background:#fdf6ec;border-color:#efd9b6;color:#7a5312}
+.warn::before{content:"易错";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:11.8px;
+  background:var(--warn);color:#fff;border-radius:3px;padding:0 6px;letter-spacing:.1em}
+.exam{background:#fbf0ef;border-color:#eed3cf;color:#7c2a20}
+.exam::before{content:"考法";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:11.8px;
+  background:var(--star);color:#fff;border-radius:3px;padding:0 6px;letter-spacing:.1em}
+.trick{background:#f1f8f4;border-color:#cbe7d9;color:#22543d}
+.trick::before{content:"技巧";position:absolute;top:-9px;left:12px;font-family:var(--sans);font-size:11.8px;
+  background:var(--ok);color:#fff;border-radius:3px;padding:0 6px;letter-spacing:.1em}
+.tip>*:first-child,.warn>*:first-child,.exam>*:first-child,.trick>*:first-child{margin-top:0}
+.tip>*:last-child,.warn>*:last-child,.exam>*:last-child,.trick>*:last-child{margin-bottom:0}
+
+/* ---------- 表格 ---------- */
+.tbl-wrap{overflow-x:auto;margin:12px 0}
+table.grid{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:15.0px;background:#fff}
+table.grid caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:14.0px;color:var(--ink-3);padding-bottom:5px}
+table.grid th,table.grid td{border:1px solid #dde2e8;padding:6px 9px;line-height:1.6;vertical-align:top}
+table.grid thead th{background:#eef3f8;color:var(--accent);font-weight:700;text-align:center;white-space:nowrap}
+table.grid tbody tr:nth-child(even){background:#fafbfc}
+table.grid td.c,table.grid th.c{text-align:center}
+table.grid td.mono{font-family:var(--mono);font-size:14.0px}
+table.grid.compact th,table.grid.compact td{padding:4px 7px;font-size:14.1px}
+table.grid .hl-cell{background:#fdf3e3}
+
+/* ---------- 图形 ---------- */
+.svgfig{margin:16px 0;text-align:center}
+.svgfig svg{max-width:100%;height:auto}
+.svgfig .cap{font-family:var(--sans);font-size:14.0px;color:var(--ink-3);margin-top:4px}
+.svgfig .cap b{color:var(--ink-2);font-weight:600}
+
+/* ---------- 流程图 ---------- */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font-family:var(--sans);font-size:14.6px}
+.flow .step{background:#eef3f8;border:1px solid #cfdeee;border-radius:7px;padding:5px 11px;color:var(--accent);white-space:nowrap}
+.flow .step.alt{background:#fdf3e3;border-color:#f0dcb8;color:#8a5a12}
+.flow .step.dark{background:var(--accent);color:#fff;border-color:var(--accent)}
+.flow .arr{color:#9aa7b4;font-size:16.8px;line-height:1}
+.flow.vert{flex-direction:column;align-items:flex-start}
+.flow.vert .arr{transform:rotate(90deg);margin-left:18px}
+
+/* ---------- 思维导图 ---------- */
+.mm-wrap{background:#fbfcfd;border:1px solid var(--line-2);border-radius:var(--radius);padding:10px 6px 4px;margin:14px 0 6px;overflow-x:auto}
+.mm-wrap svg{display:block;min-width:760px;margin:0 auto;height:auto}
+.mm-node{transition:.15s}
+.mm-node rect{transition:.15s}
+.mm-node:hover rect{fill:#fdf3e3;stroke:#c98b2c}
+.mm-node text{font-family:var(--sans);fill:#24303c;pointer-events:none}
+.mm-node .p{fill:#8a95a1;font-family:var(--mono);font-size:10.6px}
+.mm-legend{font-family:var(--sans);font-size:12.9px;color:var(--ink-3);text-align:center;margin-bottom:6px}
+
+/* ---------- 阶段小结 ---------- */
+.stage{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:16px 0}
+.stage .hd{background:linear-gradient(90deg,#eef3f8,#f8fafc);padding:8px 14px;font-family:var(--sans);
+  font-weight:700;font-size:15.7px;color:var(--accent);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.stage .hd .n{background:var(--accent);color:#fff;border-radius:4px;font-size:12.3px;padding:1px 7px;letter-spacing:.08em}
+.stage .bd{padding:10px 16px}
+.stage .bd ul{margin:.2em 0;padding-left:1.2em}
+.stage .one{background:#fffdf3;border-left:3px solid #d8b93f;padding:7px 12px;font-size:15.7px;margin:6px 0 10px;color:#5f4c10}
+.selfcheck{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-family:var(--sans);font-size:14.6px;margin:8px 0}
+.selfcheck label{display:flex;gap:7px;align-items:flex-start;cursor:pointer;color:var(--ink-2);line-height:1.55}
+.selfcheck input{margin-top:4px;accent-color:var(--ok);flex:none}
+.selfcheck input:checked+span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#9fc7b3}
+
+/* ---------- 习题 ---------- */
+.ex-head{display:flex;align-items:center;gap:10px;margin:26px 0 10px;padding:8px 14px;background:#f4f1ea;border-radius:8px;font-family:var(--sans)}
+.ex-head h3{margin:0;padding:0;border:0;font-size:21.3px;color:#6b4a12}
+.ex-head .count{font-size:13.4px;color:var(--ink-3)}
+.ex{margin:14px 0;padding:12px 16px;border:1px solid var(--line-2);border-radius:8px;background:#fff;position:relative}
+.ex .qno{font-family:var(--mono);font-weight:700;color:#8a5a12;margin-right:6px}
+.ex .qtype{font-family:var(--sans);font-size:11.8px;color:#fff;background:#b7791f;border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.ex .stem{display:inline}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin:6px 0 0 20px;font-size:16.2px}
+.opts.one{grid-template-columns:1fr}
+.opts div{color:var(--ink-2)}
+details.sol{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+details.sol summary{cursor:pointer;font-family:var(--sans);font-size:14.0px;color:var(--accent-2);list-style:none;display:inline-flex;align-items:center;gap:5px}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::before{content:"▸";display:inline-block;transition:.15s}
+details.sol[open] summary::before{transform:rotate(90deg)}
+details.sol .ans{margin-top:6px;font-size:15.7px;color:var(--ink-2);background:#fbfcfd;border-radius:6px;padding:8px 12px}
+details.sol .ans .k{color:var(--star);font-weight:700}
+.blank{display:inline-block;min-width:64px;border-bottom:1px solid #9aa7b4;text-align:center;color:var(--ink-3)}
+.codefill{font-family:var(--mono);font-size:14.6px;background:#f7f8fa;border:1px solid var(--line-2);border-radius:6px;
+  padding:10px 14px;white-space:pre;overflow-x:auto;line-height:1.7;margin:6px 0}
+.codefill .b{color:#b03a2e;font-weight:700}
+
+/* ---------- 目录速查表 ---------- */
+.quickmap table.grid td:first-child{white-space:nowrap;font-weight:600;color:var(--accent)}
+.quickmap table.grid td:nth-child(3){font-family:var(--mono);font-size:13.4px;white-space:nowrap}
+
+/* ---------- 高亮/批注 ---------- */
+mark.hl{background:linear-gradient(transparent 8%,var(--hl) 8%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 1px;cursor:pointer;border-radius:2px}
+mark.hl:hover{background:#ffd54a}
+mark.hl[data-tip]:hover::after{content:attr(data-tip);position:absolute;background:#3d4650;color:#fff;font-size:12.3px;padding:2px 6px;border-radius:4px;transform:translate(-6px,-1.9em);font-family:var(--sans);white-space:nowrap;z-index:5}
+#floatbar{position:absolute;z-index:70;display:none;background:#24303c;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);padding:4px;gap:2px}
+#floatbar button{background:none;border:0;color:#fff;font-family:var(--sans);font-size:13.4px;padding:5px 9px;border-radius:5px;cursor:pointer}
+#floatbar button:hover{background:rgba(255,255,255,.16)}
+#noteModal{position:fixed;inset:0;background:rgba(20,30,45,.45);z-index:90;display:none;align-items:center;justify-content:center}
+#noteModal .box{background:#fff;border-radius:12px;width:min(560px,92vw);padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:var(--sans)}
+#noteModal h5{margin:0 0 10px;font-size:16.8px;color:var(--accent)}
+#noteModal textarea{width:100%;height:150px;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--sans);font-size:15.1px;line-height:1.7;resize:vertical;outline:none}
+#noteModal textarea:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px var(--accent-soft)}
+#noteModal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+#noteModal .row button{height:32px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:var(--sans);font-size:14.6px}
+#noteModal .row button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#24303c;color:#fff;
+  font-family:var(--sans);font-size:14.6px;padding:8px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;z-index:95}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.search-hit{background:#ffe58a;border-radius:2px}
+.kp.dimmed{display:none}
+
+/* ---------- 返回顶部 ---------- */
+#toTop{position:fixed;right:26px;bottom:26px;width:40px;height:40px;border-radius:50%;background:var(--accent);
+  color:#fff;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(31,78,121,.3);font-size:17.9px;opacity:0;pointer-events:none;transition:.25s;z-index:55}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* ---------- 打印 / PDF ---------- */
+@media print{
+  @page{size:A4;margin:14mm 13mm 16mm}
+  :root{--fs:10.6pt}
+  body{background:#fff}
+  #topbar,#sidebar,#toTop,#floatbar,#noteModal,#toast,#webbanner{display:none!important}
+  #content{margin:0;padding:0}
+  .page{box-shadow:none;border-radius:0;max-width:none;padding:0;margin:0 0 0}
+  .chapter{break-before:page}
+  .chapter:first-of-type{break-before:auto}
+  h2.chapter-title{break-after:avoid}
+  h3,h4,h5{break-after:avoid;break-after:avoid-page}
+  .kp-head{break-after:avoid}
+  .ex-head{break-after:avoid}
+  .ex,.stage,table.grid,.svgfig,pre,.tbl-wrap{break-inside:avoid}
+  .kp{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+  .page-ref{border-color:#bbb}
+  details.sol>summary{display:none}
+  details.sol .ans{display:none}
+  body.print-ans details.sol .ans{display:block!important}
+  details.sol{border-top:1px solid #eee}
+  .kp-tools,.selfcheck input{display:none}
+  .kp.mastered::after{display:none}
+  mark.hl{background:#fff3b0!important;-webkit-print-color-adjust:exact}
+}
+@media screen and (max-width:1180px){
+  #sidebar{width:250px}
+  #content{margin-left:250px}
+  .page{padding:26px 26px 40px}
+}
+@media screen and (max-width:920px){
+  #sidebar{display:none}
+  #content{margin-left:0}
+  .opts,.selfcheck,.guide{grid-template-columns:1fr}
+  .cover .grid3{grid-template-columns:1fr}
+}
+
+
+
+/* ---------- 在线版提示条 ---------- */
+#webbanner{
+  margin:52px 0 0 294px;padding:7px 18px;
+  background:#fdf6ec;border-bottom:1px solid #efd9b6;color:#7a5312;
+  font-family:var(--sans);font-size:14.0px;line-height:1.6;
+}
+@media screen and (max-width:920px){
+  #webbanner{margin-left:0}
+  #webbanner{padding:6px 12px;font-size:13.4px}
+}
+
+/*FS-SCALED*/
+
+.ex .opts{margin-left:16px}
+</style>
+</head>
+<body>
+<div id="webbanner"><a href="index.html" style="color:#8a5a12;font-weight:700">← 返回知识册</a> ｜ <a href="exam.html" style="color:#8a5a12;font-weight:700">期末专项 · 样卷</a> ｜ <a href="quick.html" style="color:#8a5a12;font-weight:700">考前速通</a> ｜ <a href="code.html" style="color:#8a5a12;font-weight:700">代码实现手册</a> ｜ <a href="../../index.html" style="color:#8a5a12">学科导航</a></div>
+<header id="topbar">
+  <div class="brand">数据结构与算法 · 复习PPT同源样卷<small>样卷 E / F</small></div>
+  <div class="grow"></div>
+  <input id="search" type="search" placeholder="检索题目…（按 / 聚焦）">
+  <span id="searchCount" class="progress-pill" style="min-width:70px"></span>
+  <button class="tbtn" id="fsDn" title="缩小字号">A−</button>
+  <button class="tbtn" id="fsUp" title="放大字号">A+</button>
+  <button class="tbtn" id="btnExportMD">导出摘录</button>
+  <button class="tbtn" id="btnExport">备份</button>
+  <button class="tbtn" id="btnImport">导入</button>
+  <button class="tbtn" id="btnPrint">打印</button>
+  <button class="tbtn" id="btnPrintAns">打印含答案</button>
+  <span class="progress-pill"><span class="bar" id="bar"><i></i></span><span id="progLabel">0%</span></span>
+  <input type="file" id="fileInput" accept=".json" hidden>
+</header>
+<aside id="sidebar">
+  <h4>章节目录</h4>
+  <nav class="toc" id="toc"></nav>
+  <div class="mini-legend">复习 PPT 同源题：做错的题回到知识册对应页码重看。</div>
+</aside>
+<main id="content">
+<section class="chapter" id="mock-cover">
+<div class="page cover">
+  <div class="kicker">数据结构与算法 · 期末复习同源</div>
+  <h1>复习PPT<br><span>同源样卷</span></h1>
+  <div class="sub">样卷 E · 期末复习 PPT 划重点卷　|　样卷 F · 课件例题与教材例题改编卷</div>
+  <div class="meta">
+    <b>依据</b>　《9-期末考试复习》PPT 的点名范围（三要素/复杂度、顺序表与链表、栈与队列、二叉树性质与遍历还原、树↔二叉树、哈夫曼编码、Prim/Kruskal/Dijkstra、ASL、散列、排序各趟与稳定性）；<br>
+    <b>题型</b>　填空、单选、判断、简答、综合、程序填空（与复习 PPT 第 3 页一致）；<b>填空/选择题量大</b>，以基础概念为主，不要求设计新算法。
+  </div>
+  <div class="grid3">
+    <div><b>怎么用</b>先限时做完 E → 对答案 → 错题回知识册对应页；F 用来检验“课件例题会不会做”</div>
+    <div><b>答案</b>每题下方折叠；顶栏「打印」默认不含答案</div>
+    <div><b>提示</b>本页很多题就是复习 PPT / 课件原例（标注了出处），务必会做</div>
+  </div>
+</div>
+</section>
+
+<section class="chapter" id="mock-E">
+<div class="page">
+<h2 class="chapter-title" id="mockE-title" data-page=""><span class="no">MOCK E</span>样卷 E · 期末复习 PPT 划重点卷</h2>
+<p style="font-family:var(--sans);font-size:13px;color:var(--ink-3)">建议用时 100 分钟 · 满分 104 分（填空 36 分 + 单选 12 分 + 判断 5 分 + 简答 21 分 + 综合 20 分 + 程序填空 10 分）。</p>
+
+<h3 id="mockE-1">一、填空题（每空 2 分，共 36 分）</h3>
+<div class="ex" data-bid="mkE-1"><span class="qno">E-1</span><span class="qtype">填空</span>
+数据结构包括 <span class="blank">①</span>、<span class="blank">②</span> 和数据的运算三个方面。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 逻辑结构　② 存储结构（物理结构）</div></details></div>
+<div class="ex" data-bid="mkE-2"><span class="qno">E-2</span><span class="qtype">填空</span>
+算法的五个要素是：输入、输出、<span class="blank">①</span>、<span class="blank">②</span>、<span class="blank">③</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 有穷性　② 确定性　③ 可行性</div></details></div>
+<div class="ex" data-bid="mkE-3"><span class="qno">E-3</span><span class="qtype">填空</span>
+<code>for (int i = 1; i &lt; n; i = i * 2) ++x;</code> 的时间复杂度是 <span class="blank">①</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① O(log₂n)（i 每次翻倍，执行约 log₂n 次）</div></details></div>
+<div class="ex" data-bid="mkE-4"><span class="qno">E-4</span><span class="qtype">填空</span>
+顺序栈（top 为栈顶下标，空栈 top = −1）的入栈语句是 <span class="blank">①</span>；返回栈顶元素并出栈的语句是 <span class="blank">②</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① <code>data[++top] = x;</code>　② <code>return data[top--];</code></div></details></div>
+<div class="ex" data-bid="mkE-5"><span class="qno">E-5</span><span class="qtype">填空</span>
+循环队列（f 指向队头前一位置、r 指向队尾、容量 M）队空条件是 <span class="blank">①</span>，队满条件是 <span class="blank">②</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① <code>f == r</code>　② <code>(r + 1) % M == f</code>（队长 <code>(r − f + M) % M</code>）</div></details></div>
+<div class="ex" data-bid="mkE-6"><span class="qno">E-6</span><span class="qtype">填空</span>
+n 个顶点的无向完全图最多有 <span class="blank">①</span> 条边；n 个顶点的连通图的生成树有 <span class="blank">②</span> 条边。
+<details class="sol"><summary>查看答案</summary><div class="ans">① n(n−1)/2　② n−1（有向完全图为 n(n−1) 条弧；强连通图至少 n 条弧）</div></details></div>
+<div class="ex" data-bid="mkE-7"><span class="qno">E-7</span><span class="qtype">填空</span>
+任何一棵二叉树，叶子数 n₀ 与度为 2 的结点数 n₂ 满足 <span class="blank">①</span>；第 i 层至多有 <span class="blank">②</span> 个结点。
+<details class="sol"><summary>查看答案</summary><div class="ans">① n₀ = n₂ + 1　② 2<sup>i−1</sup>（i ≥ 1）</div></details></div>
+<div class="ex" data-bid="mkE-8"><span class="qno">E-8</span><span class="qtype">填空</span>
+对含 n 个元素的表进行折半查找，其判定树的高度为 <span class="blank">①</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① ⌊log₂n⌋ + 1</div></details></div>
+<div class="ex" data-bid="mkE-9"><span class="qno">E-9</span><span class="qtype">填空</span>
+快速排序在最坏情况下的时间复杂度是 <span class="blank">①</span>，发生在 <span class="blank">②</span> 时。
+<details class="sol"><summary>查看答案</summary><div class="ans">① O(n²)　② 待排序序列已经正序或逆序（每次划分只减少一个记录）</div></details></div>
+<div class="ex" data-bid="mkE-10"><span class="qno">E-10</span><span class="qtype">填空</span>
+稳定的排序方法有直接插入、起泡、<span class="blank">①</span> 和基数排序。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 归并排序（口诀“插起归基”）</div></details></div>
+
+<h3 id="mockE-2">二、单选题（每题 2 分，共 12 分）</h3>
+<div class="ex" data-bid="mkE-11"><span class="qno">E-11</span><span class="qtype">单选</span>
+下列关于算法与程序的叙述中，正确的是（　）。
+<div class="opts"><div>A. 程序必须满足有穷性</div><div>B. 算法与具体的程序设计语言有关</div><div>C. 程序可以不满足有穷性，算法必须满足</div><div>D. 算法不需要输出</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>C</b>。算法五要素里有输出、有穷性等；程序（如操作系统）可以无限运行。</div></details></div>
+<div class="ex" data-bid="mkE-12"><span class="qno">E-12</span><span class="qtype">单选</span>
+在长度为 n 的顺序表中删除第 i 个元素，需要向前移动（　）个元素。
+<div class="opts"><div>A. n−i</div><div>B. n−i+1</div><div>C. n−i−1</div><div>D. i</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>A</b>。第 i 个元素后面的 n−i 个元素整体前移。</div></details></div>
+<div class="ex" data-bid="mkE-13"><span class="qno">E-13</span><span class="qtype">单选</span>
+若入栈次序为 1、2、3、4，则下列不可能是出栈序列的是（　）。
+<div class="opts"><div>A. 1 2 3 4</div><div>B. 4 3 2 1</div><div>C. 3 1 2 4</div><div>D. 2 3 4 1</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>C</b>。3 先出栈时栈中还有 2、1（2 在栈顶），下一个只能出 2，不能出 1。</div></details></div>
+<div class="ex" data-bid="mkE-14"><span class="qno">E-14</span><span class="qtype">单选</span>
+一棵二叉树有 20 个叶子结点，则度为 2 的结点数为（　）。
+<div class="opts"><div>A. 19</div><div>B. 20</div><div>C. 21</div><div>D. 不确定</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>A</b>。n₀ = n₂ + 1 ⇒ n₂ = 19。</div></details></div>
+<div class="ex" data-bid="mkE-15"><span class="qno">E-15</span><span class="qtype">单选</span>
+下列排序方法中，不稳定的是（　）。
+<div class="opts"><div>A. 直接插入排序</div><div>B. 起泡排序</div><div>C. 归并排序</div><div>D. 快速排序</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>D</b>。稳定的：直接插入、起泡、归并、基数。</div></details></div>
+<div class="ex" data-bid="mkE-16"><span class="qno">E-16</span><span class="qtype">单选</span>
+对同一组关键字，分别按下列序列依次插入构造二叉排序树，与其它三个形态不同的是（　）。
+<div class="opts one"><div>A. 45, 24, 53, 12, 37, 93</div><div>B. 45, 53, 24, 93, 37, 12</div><div>C. 45, 24, 12, 37, 53, 93</div><div>D. 24, 45, 53, 12, 37, 93</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>D</b>。其余三棵树：45 为根，左 24（左 12，右 37），右 53（右 93）；D 以 24 为根，形态不同。</div></details></div>
+
+<h3 id="mockE-3">三、判断题（每题 1 分，共 5 分）</h3>
+<div class="ex" data-bid="mkE-17"><span class="qno">E-17</span><span class="qtype">判断</span>数据的逻辑结构依赖于计算机的存储方式。<details class="sol"><summary>查看答案</summary><div class="ans"><b>×</b>。逻辑结构是抽象关系，与存储无关。</div></details></div>
+<div class="ex" data-bid="mkE-18"><span class="qno">E-18</span><span class="qtype">判断</span>循环队列用牺牲一个存储单元的办法区分队空与队满。<details class="sol"><summary>查看答案</summary><div class="ans"><b>√</b>。队空 f==r，队满 (r+1)%M==f。</div></details></div>
+<div class="ex" data-bid="mkE-19"><span class="qno">E-19</span><span class="qtype">判断</span>完全二叉树一定是满二叉树。<details class="sol"><summary>查看答案</summary><div class="ans"><b>×</b>。反过来才成立。</div></details></div>
+<div class="ex" data-bid="mkE-20"><span class="qno">E-20</span><span class="qtype">判断</span>哈夫曼树中不存在度为 1 的结点。<details class="sol"><summary>查看答案</summary><div class="ans"><b>√</b>。每次合并产生度为 2 的结点，只有度 0 与度 2。</div></details></div>
+<div class="ex" data-bid="mkE-21"><span class="qno">E-21</span><span class="qtype">判断</span>折半查找既可用于顺序表，也可用于有序单链表。<details class="sol"><summary>查看答案</summary><div class="ans"><b>×</b>。链表不能随机访问中间元素。</div></details></div>
+
+<h3 id="mockE-4">四、简答题（每题 7 分，共 21 分）</h3>
+<div class="ex" data-bid="mkE-22"><span class="qno">E-22</span><span class="qtype">简答</span>试比较顺序表和单链表在时间性能、空间性能与适用场合上的区别。
+<details class="sol"><summary>查看答案要点</summary><div class="ans">（1）时间：顺序表按位存取 O(1)（随机存取），插删平均移动 n/2 或 (n−1)/2 个元素，O(n)；单链表定位 O(n)，改指针 O(1)。（2）空间：顺序表需预分配连续空间，可能浪费或溢出；链表动态分配，但每结点多一个指针域，存储密度小于 1。（3）适用：频繁查找、表长可预估用顺序表；频繁插入删除、表长变化大用链表。</div></details></div>
+<div class="ex" data-bid="mkE-23"><span class="qno">E-23</span><span class="qtype">简答</span>循环队列如何判断队空与队满？为什么常用“牺牲一个存储单元”的办法？
+<details class="sol"><summary>查看答案要点</summary><div class="ans">设 f 指向队头前一位置、r 指向队尾、容量 M：队空 <code>f == r</code>；队满 <code>(r+1)%M == f</code>；队长 <code>(r−f+M)%M</code>。若不牺牲一个单元，队空与队满时都有 f==r 无法区分；牺牲后队满条件变为 (r+1)%M==f，即可区分（也可另设计数器或标志）。</div></details></div>
+<div class="ex" data-bid="mkE-24"><span class="qno">E-24</span><span class="qtype">简答</span>简述 Prim 算法与 Kruskal 算法求最小生成树的主要思想、复杂度和适用场合。
+<details class="sol"><summary>查看答案要点</summary><div class="ans">Prim（加点法）：U 为已在树上的顶点，每次在与 U 相连的边中选权值最小者，把对应顶点加入 U，共 n−1 次；O(n²)，适合稠密图。Kruskal（加边法）：所有边按权值排序，依次取边，若两端属于不同连通分量（并查集/vset 判断）则加入，选够 n−1 条为止；O(e log e)，适合稀疏图。两者都基于 MST 性质（切分定理）；MST 权值之和唯一，形态可能不唯一。</div></details></div>
+
+<h3 id="mockE-5">五、综合题（每题 10 分，共 20 分）</h3>
+<div class="ex" data-bid="mkE-25"><span class="qno">E-25</span><span class="qtype">综合</span>已知一棵二叉树的前序序列为 <b>ABHFDECKG</b>，中序序列为 <b>HBDFAEKCG</b>。请：(1) 画出该二叉树；(2) 写出后序序列与层序序列。（复习 PPT P27–28 原题）
+<details class="sol"><summary>查看答案</summary><div class="ans">A 为根；中序左段 HBDF、右段 EKCG。<br>左子树：前序 BHFD、中序 HBDF → B 为根，左 H、右 F（F 的左 D）；右子树：前序 ECKG、中序 EKCG → E 为根，无左孩子，右 C（左 K、右 G）。<br>后序：<b>HDFBKGCEA</b>；层序：<b>ABEHFCDKG</b>。</div></details></div>
+<div class="ex" data-bid="mkE-26"><span class="qno">E-26</span><span class="qtype">综合</span>某系统只可能出现八种字符，概率为 A 0.07、B 0.19、C 0.02、D 0.06、E 0.32、F 0.03、G 0.21、H 0.10。请构造哈夫曼树，写出各字符编码（左 0 右 1），并求平均码长。（复习 PPT P32–34 原题）
+<details class="sol"><summary>查看答案</summary><div class="ans">合并过程：2+3=5，5+6=11，7+10=17，11+17=28，19+21=40，28+32=60，40+60=100。<br>课件给出的一组编码：A 1010、B 00、C 10000、D 1001、E 11、F 10001、G 01、H 1011。<br>平均码长 = 0.07×4+0.19×2+0.02×5+0.06×4+0.32×2+0.03×5+0.21×2+0.10×4 = <b>2.61</b>。</div></details></div>
+
+<h3 id="mockE-6">六、程序填空题（每题 5 分，共 10 分）</h3>
+<div class="ex" data-bid="mkE-27"><span class="qno">E-27</span><span class="qtype">程序填空</span>直接插入排序（课件 8 的哨兵写法，r[1..n]）：
+<div class="codefill">void InsertSort(int r[], int n) {
+    for (int i = 2; i &lt;= n; i++) {
+        r[0] = r[i];
+        int j;
+        for (j = i - 1; <span class="b">(1)</span>; j--)
+            <span class="b">(2)</span>;
+        <span class="b">(3)</span>;
+    }
+}</div>
+<details class="sol"><summary>查看答案</summary><div class="ans">(1) r[0] &lt; r[j]　(2) r[j+1] = r[j]　(3) r[j+1] = r[0]</div></details></div>
+<div class="ex" data-bid="mkE-28"><span class="qno">E-28</span><span class="qtype">程序填空</span>折半查找（有序表 a[1..n]）：
+<div class="codefill">int BinSearch(int a[], int n, int key) {
+    int low = 1, high = n;
+    while (<span class="b">(1)</span>) {
+        int mid = (low + high) / 2;
+        if (key == a[mid]) return mid;
+        else if (key &lt; a[mid]) <span class="b">(2)</span>;
+        else <span class="b">(3)</span>;
+    }
+    return 0;
+}</div>
+<details class="sol"><summary>查看答案</summary><div class="ans">(1) low &lt;= high　(2) high = mid - 1　(3) low = mid + 1</div></details></div>
+</div>
+</section>
+
+<section class="chapter" id="mock-F">
+<div class="page">
+<h2 class="chapter-title" id="mockF-title" data-page=""><span class="no">MOCK F</span>样卷 F · 课件例题与教材例题改编卷</h2>
+<p style="font-family:var(--sans);font-size:13px;color:var(--ink-3)">建议用时 100 分钟 · 满分 118 分。题目来自课件 1–8 的课堂例题（电话号码与分块查找、最大子段和、约瑟夫、KMP、哈夫曼 WPL=60、Prim/Kruskal、Dijkstra、散列 ASL、排序各趟）。</p>
+
+<h3 id="mockF-1">一、填空题（每空 2 分，共 50 分）</h3>
+<div class="ex" data-bid="mkF-1"><span class="qno">F-1</span><span class="qtype">填空</span>连续子段最大和问题：三重循环穷举的复杂度为 <span class="blank">①</span>，课件最后的递推算法复杂度为 <span class="blank">②</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① O(n³)　② O(n)</div></details></div>
+<div class="ex" data-bid="mkF-2"><span class="qno">F-2</span><span class="qtype">填空</span>顺序表地址公式：Loc(aᵢ) = Loc(a₀) + <span class="blank">①</span>（每个元素占 c 字节）。
+<details class="sol"><summary>查看答案</summary><div class="ans">① i × c</div></details></div>
+<div class="ex" data-bid="mkF-3"><span class="qno">F-3</span><span class="qtype">填空</span>在单链表中，在 p 所指结点之后插入 s 所指结点，应执行 <code>s-&gt;next = <span class="blank">①</span>; p-&gt;next = s;</code>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① p-&gt;next</div></details></div>
+<div class="ex" data-bid="mkF-4"><span class="qno">F-4</span><span class="qtype">填空</span>模式串 T = "abaabcac" 的 next 数组（next[0] = −1）为 <span class="blank">①</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① −1, 0, 0, 1, 1, 2, 0, 1（逐位看 T[0..j−1] 的最长公共前后缀）</div></details></div>
+<div class="ex" data-bid="mkF-5"><span class="qno">F-5</span><span class="qtype">填空</span>稀疏矩阵快速转置算法的时间复杂度为 <span class="blank">①</span>，需要的两个辅助数组是 <span class="blank">②</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① O(t + n)　② number[]（各列非零元素个数）、position[]（各列首元素在转置表中的位置）</div></details></div>
+<div class="ex" data-bid="mkF-6"><span class="qno">F-6</span><span class="qtype">填空</span>用邻接表存储 n 个顶点、e 条边的无向图，需要 <span class="blank">①</span> 个边结点。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 2e（有向图是 e）</div></details></div>
+<div class="ex" data-bid="mkF-7"><span class="qno">F-7</span><span class="qtype">填空</span>图的深度优先遍历通常借助 <span class="blank">①</span> 实现，广度优先遍历借助 <span class="blank">②</span> 实现。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 栈（递归）　② 队列</div></details></div>
+<div class="ex" data-bid="mkF-8"><span class="qno">F-8</span><span class="qtype">填空</span>Prim 算法的时间复杂度为 <span class="blank">①</span>，适合 <span class="blank">②</span> 图；Kruskal 算法的时间复杂度为 <span class="blank">③</span>，适合 <span class="blank">④</span> 图。
+<details class="sol"><summary>查看答案</summary><div class="ans">① O(n²)　② 稠密　③ O(e log e)　④ 稀疏</div></details></div>
+<div class="ex" data-bid="mkF-9"><span class="qno">F-9</span><span class="qtype">填空</span>散列表的装填因子 α = <span class="blank">①</span>；α 越大，冲突越 <span class="blank">②</span>，ASL 越 <span class="blank">③</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 表中已存记录数 / 表长　② 多（大）　③ 大</div></details></div>
+<div class="ex" data-bid="mkF-10"><span class="qno">F-10</span><span class="qtype">填空</span>对含 11 个元素的有序表折半查找（mid 下取整），判定树高 <span class="blank">①</span>，等概率查找成功的 ASL 为 <span class="blank">②</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 4　② 3（(1×1+2×2+3×4+4×4)/11 = 33/11）</div></details></div>
+<div class="ex" data-bid="mkF-11"><span class="qno">F-11</span><span class="qtype">填空</span>对序列 {49,38,65,97,76,13,27} 做起泡排序（升序），第一趟结束后的序列是 <span class="blank">①</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 38 49 65 76 13 27 <b>97</b>（97 沉底）</div></details></div>
+<div class="ex" data-bid="mkF-12"><span class="qno">F-12</span><span class="qtype">填空</span>堆排序建初始堆的时间复杂度为 <span class="blank">①</span>；归并排序需要的辅助空间为 <span class="blank">②</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① O(n)　② O(n)</div></details></div>
+<div class="ex" data-bid="mkF-13"><span class="qno">F-13</span><span class="qtype">填空</span>哈希函数 H(k) = k % 13（表长 13），关键字 19、14、23 对应的散列地址分别是 <span class="blank">①</span>、<span class="blank">②</span>、<span class="blank">③</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 6　② 1　③ 10</div></details></div>
+
+<h3 id="mockF-2">二、单选题（每题 2 分，共 12 分）</h3>
+<div class="ex" data-bid="mkF-14"><span class="qno">F-14</span><span class="qtype">单选</span>下列程序段的时间复杂度为（　）。<br><code>for (i = 0; i &lt; n; i++) for (j = i; j &lt; n; j++) x++;</code>
+<div class="opts"><div>A. O(n)</div><div>B. O(n log n)</div><div>C. O(n²)</div><div>D. O(log n)</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>C</b>。总次数 n+(n−1)+…+1 = n(n+1)/2。</div></details></div>
+<div class="ex" data-bid="mkF-15"><span class="qno">F-15</span><span class="qtype">单选</span>在单链表中，若 p 所指结点不是尾结点，要在 p 之后插入 s 所指结点，应执行（　）。
+<div class="opts one"><div>A. s-&gt;next = p; p-&gt;next = s;</div><div>B. p-&gt;next = s; s-&gt;next = p-&gt;next;</div><div>C. s-&gt;next = p-&gt;next; p-&gt;next = s;</div><div>D. p-&gt;next = s-&gt;next; s-&gt;next = p;</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>C</b>。先接后断。</div></details></div>
+<div class="ex" data-bid="mkF-16"><span class="qno">F-16</span><span class="qtype">单选</span>以下关于二叉排序树的说法中，正确的是（　）。
+<div class="opts one"><div>A. 同一组关键字，插入次序不同，BST 形态一定相同</div><div>B. 对 BST 进行前序遍历可得到递增有序序列</div><div>C. BST 查找的平均时间复杂度为 O(log n)，最坏为 O(n)</div><div>D. BST 中删除有两个孩子的结点，只能用左孩子顶替</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>C</b>。中序遍历得递增序列；形态由插入次序决定；删除有两个孩子的结点用中序前驱或后继替换。</div></details></div>
+<div class="ex" data-bid="mkF-17"><span class="qno">F-17</span><span class="qtype">单选</span>对权值集合 W = {2, 7, 5, 4, 9} 构造哈夫曼树，其 WPL 为（　）。
+<div class="opts"><div>A. 55</div><div>B. 60</div><div>C. 65</div><div>D. 70</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>B</b>。合并 2+4=6，5+6=11，7+9=16，11+16=27；WPL = 6+11+16+27 = 60。</div></details></div>
+<div class="ex" data-bid="mkF-18"><span class="qno">F-18</span><span class="qtype">单选</span>用散列函数 H(k)=k%13 对关键字序列 {19,14,23,1,68,20,84,27,55,11,10,79} 构造散列表，采用线性探测法，等概率查找成功的 ASL 为（　）。
+<div class="opts"><div>A. 1.75</div><div>B. 2.5</div><div>C. 2.67</div><div>D. 3.0</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>B</b>。比较次数 1,1,1,2,1,1,3,4,3,1,3,9 之和为 30，30/12 = 2.5。（A 是拉链法结果）</div></details></div>
+<div class="ex" data-bid="mkF-19"><span class="qno">F-19</span><span class="qtype">单选</span>下列排序方法中，最坏时间复杂度为 O(n²) 的是（　）。
+<div class="opts"><div>A. 堆排序</div><div>B. 归并排序</div><div>C. 快速排序</div><div>D. 以上都不对</div></div>
+<details class="sol"><summary>查看答案</summary><div class="ans"><b>C</b>。快速排序最坏 O(n²)；堆排、归并最坏也是 O(n log n)。</div></details></div>
+
+<h3 id="mockF-3">三、判断题（每题 1 分，共 5 分）</h3>
+<div class="ex" data-bid="mkF-20"><span class="qno">F-20</span><span class="qtype">判断</span>栈和队列都是操作受限的线性表。<details class="sol"><summary>查看答案</summary><div class="ans"><b>√</b>。</div></details></div>
+<div class="ex" data-bid="mkF-21"><span class="qno">F-21</span><span class="qtype">判断</span>快速排序在待排序序列基本有序时性能最好。<details class="sol"><summary>查看答案</summary><div class="ans"><b>×</b>。此时划分极不均匀，退化为 O(n²)。</div></details></div>
+<div class="ex" data-bid="mkF-22"><span class="qno">F-22</span><span class="qtype">判断</span>同一组权值构造的哈夫曼树形态可能不唯一，但 WPL 唯一。<details class="sol"><summary>查看答案</summary><div class="ans"><b>√</b>。</div></details></div>
+<div class="ex" data-bid="mkF-23"><span class="qno">F-23</span><span class="qtype">判断</span>图的深度优先遍历序列是唯一的。<details class="sol"><summary>查看答案</summary><div class="ans"><b>×</b>。取决于邻接点的存储次序。</div></details></div>
+<div class="ex" data-bid="mkF-24"><span class="qno">F-24</span><span class="qtype">判断</span>堆排序是一种稳定的排序方法。<details class="sol"><summary>查看答案</summary><div class="ans"><b>×</b>。堆顶与末尾交换会跨过相等元素。</div></details></div>
+
+<h3 id="mockF-4">四、简答题（每题 7 分，共 21 分）</h3>
+<div class="ex" data-bid="mkF-25"><span class="qno">F-25</span><span class="qtype">简答</span>什么是 KMP 算法？next 数组的含义是什么？为什么 KMP 的时间复杂度是 O(n+m)？
+<details class="sol"><summary>查看答案要点</summary><div class="ans">KMP 是模式匹配算法：失配时主串指针 i 不回溯，只把模式串指针 j 退到 next[j]。next[j] 表示模式串 T[0..j−1] 的最长“既是前缀又是后缀”的子串长度（next[0]=−1）。求 next 用递推，O(m)；匹配时 i 只增不减，O(n)；总 O(n+m)。</div></details></div>
+<div class="ex" data-bid="mkF-26"><span class="qno">F-26</span><span class="qtype">简答</span>什么是哈夫曼树？简述其构造过程，并说明哈夫曼编码为什么是前缀无歧义编码。
+<details class="sol"><summary>查看答案要点</summary><div class="ans">哈夫曼树是 WPL 最小的二叉树（叶子带权）。构造：每次取两个权值最小的结点合并为新结点（权为二者之和），放回集合，重复 n−1 次。编码：左 0 右 1，根到叶路径即编码。所有字符都在叶子上，任一叶子都不是另一叶子的祖先，所以没有编码是另一编码的前缀，解码唯一（前缀码）。</div></details></div>
+<div class="ex" data-bid="mkF-27"><span class="qno">F-27</span><span class="qtype">简答</span>简述深/广度优先遍历的思想，并比较邻接矩阵与邻接表作存储时的复杂度。
+<details class="sol"><summary>查看答案要点</summary><div class="ans">DFS：从 v 出发访问 v，再访问其未访问的邻接点并继续深度优先，无路可走时回溯；用栈（递归）。BFS：从 v 出发依次访问其所有未访问邻接点，再依次访问这些邻接点的未访问邻接点；用队列。邻接矩阵 O(n²)，邻接表 O(n+e)。</div></details></div>
+
+<h3 id="mockF-5">五、综合题（每题 10 分，共 20 分）</h3>
+<div class="ex" data-bid="mkF-28"><span class="qno">F-28</span><span class="qtype">综合</span>已知带权无向图边及权值：a–b 6、a–c 1、a–d 5、b–c 5、b–e 3、c–d 5、c–e 6、c–f 4、d–f 2、e–f 6。请分别用 Prim（从 a 出发）和 Kruskal 求最小生成树，写出选边次序与总权值。
+<details class="sol"><summary>查看答案</summary><div class="ans">Prim：a–c(1) → c–f(4) → f–d(2) → c–b(5) → b–e(3)，总权值 15。<br>Kruskal：a–c(1) → d–f(2) → b–e(3) → c–f(4) → b–c(5)，总权值 15。<br>两者权值相同，选边次序不同。</div></details></div>
+<div class="ex" data-bid="mkF-29"><span class="qno">F-29</span><span class="qtype">综合</span>散列表长 13，H(k) = k%13，关键字序列 {19,14,23,1,68,20,84,27,55,11,10,79}。(1) 分别用线性探测法和拉链法构造散列表；(2) 求两种方法等概率下的查找成功 ASL 与不成功 ASL（复习 PPT P41–43 原题）。
+<details class="sol"><summary>查看答案</summary><div class="ans">线性探测：比较次数 19(1)、14(1)、23(1)、1(2)、68(1)、20(1)、84(3)、27(4)、55(3)、11(1)、10(3)、79(9) → 成功 ASL = 30/12 = <b>2.5</b>；不成功 ASL = 78/13 = <b>6</b>（空位那次比较不计）。<br>拉链法：链长 1 的 6 个、2 的 4 个、3 的 1 个、4 的 1 个 → 成功 ASL = (6+8+3+4)/12 = 21/12 = <b>1.75</b>；不成功 ASL = 12/13 ≈ <b>0.92</b>。</div></details></div>
+
+<h3 id="mockF-6">六、程序填空题（每题 5 分，共 10 分）</h3>
+<div class="ex" data-bid="mkF-30"><span class="qno">F-30</span><span class="qtype">程序填空</span>在单链表中 p 所指结点之后插入 s 所指结点（补全两条语句）：
+<div class="codefill">s-&gt;data = x;
+<span class="b">(1)</span>;
+<span class="b">(2)</span>;</div>
+<details class="sol"><summary>查看答案</summary><div class="ans">(1) s-&gt;next = p-&gt;next　(2) p-&gt;next = s<br>顺序不能颠倒：先让 s 接住 p 的原后继，再让 p 指向 s。</div></details></div>
+<div class="ex" data-bid="mkF-31"><span class="qno">F-31</span><span class="qtype">程序填空</span>快速排序的一趟划分（课件 8 写法）：
+<div class="codefill">int Partition(int r[], int first, int end) {
+    int i = first, j = end;
+    int pivot = r[i];
+    while (i &lt; j) {
+        while (i &lt; j &amp;&amp; <span class="b">(1)</span>) j--;
+        r[i] = r[j];
+        while (i &lt; j &amp;&amp; <span class="b">(2)</span>) i++;
+        r[j] = r[i];
+    }
+    <span class="b">(3)</span>;
+    return i;
+}</div>
+<details class="sol"><summary>查看答案</summary><div class="ans">(1) r[j] &gt;= pivot　(2) r[i] &lt;= pivot　(3) r[i] = pivot</div></details></div>
+</div>
+</section>
+
+</main>
+<div id="toast"></div>
+<script>/* ===========================================================
+   数据结构与算法 · 知识册 — 交互脚本
+   功能：目录导航 / 检索 / 划线高亮 / 批注 / 掌握进度 / 导入导出
+   数据全部保存在浏览器 localStorage（本机），不上传任何服务器
+   =========================================================== */
+(function () {
+  'use strict';
+  const KEY = 'dsa-book-v1';
+  const store = {
+    hl: [],          // [{bid,start,end,quote,hid}]
+    notes: {},       // {bid: text}
+    mastery: {},     // {bid: true}
+    checks: {},      // {selfcheckId: true}
+    fs: 18
+  };
+  const hasLS = (() => { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return true; } catch (e) { return false; } })();
+
+  function load() {
+    if (!hasLS) return;
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) Object.assign(store, JSON.parse(raw));
+    } catch (e) { console.warn('读取本地标注失败', e); }
+  }
+  let saveTimer = null;
+  function writeNow() {
+    if (!hasLS) return;
+    try { localStorage.setItem(KEY, JSON.stringify(store)); }
+    catch (e) { toast('保存失败：本地存储空间不足'); }
+  }
+  function save() {
+    if (!hasLS) { toast('当前浏览器禁用了本地存储，标注仅在本次打开有效'); return; }
+    writeNow();                       // 立即落盘，避免误关页面丢标注
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(writeNow, 200);
+  }
+  window.addEventListener('beforeunload', writeNow);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') writeNow(); });
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  function toast(msg, ms) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove('show'), ms || 2200);
+  }
+
+  /* ---------------- 文本节点与偏移 ---------------- */
+  function textNodes(root) {
+    const out = [];
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (!n.nodeValue || !n.nodeValue.length) return NodeFilter.FILTER_REJECT;
+        const p = n.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('mark.hl,script,style,button,.kp-tools,.note-box,details.sol,#floatbar')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let n;
+    while ((n = w.nextNode())) out.push(n);
+    return out;
+  }
+  function unwrapAllMarks() {
+    $$('mark.hl').forEach(m => {
+      const p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+      p.normalize();
+    });
+  }
+  function blockText(bid) {
+    const el = document.querySelector('[data-bid="' + bid + '"]');
+    return el ? el.textContent : '';
+  }
+  function applyRange(bid, start, end, hid, tip) {
+    const el = document.querySelector('[data-bid="' + bid + '"]');
+    if (!el) return false;
+    const nodes = textNodes(el);
+    let pos = 0, sN = null, sO = 0, eN = null, eO = 0;
+    for (const n of nodes) {
+      const len = n.nodeValue.length;
+      if (sN === null && start >= pos && start < pos + len) { sN = n; sO = start - pos; }
+      if (end > pos && end <= pos + len) { eN = n; eO = end - pos; }
+      pos += len;
+    }
+    if (!sN || !eN) return false;
+    try {
+      const r = document.createRange();
+      r.setStart(sN, sO); r.setEnd(eN, eO);
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.dataset.hid = hid;
+      if (tip) mark.dataset.tip = tip;
+      r.surroundContents(mark);
+      return true;
+    } catch (e) {
+      // 跨元素时退化为 extract
+      try {
+        const r = document.createRange();
+        r.setStart(sN, sO); r.setEnd(eN, eO);
+        const frag = r.extractContents();
+        const mark = document.createElement('mark');
+        mark.className = 'hl'; mark.dataset.hid = hid;
+        if (tip) mark.dataset.tip = tip;
+        mark.appendChild(frag);
+        r.insertNode(mark);
+        return true;
+      } catch (e2) { return false; }
+    }
+  }
+  function restoreHighlights() {
+    unwrapAllMarks();
+    const ok = [];
+    store.hl.sort((a, b) => a.start - b.start);
+    store.hl.forEach(h => {
+      const bid = h.bid;
+      const txt = blockText(bid);
+      // 内容漂移时按 quote 重新定位
+      let s = h.start, e = h.end;
+      if (txt.substr(s, e - s) !== h.quote) {
+        const i = txt.indexOf(h.quote);
+        if (i >= 0) { s = i; e = i + h.quote.length; }
+      }
+      if (applyRange(bid, s, e, h.hid, h.note)) ok.push(h);
+    });
+    store.hl = ok;
+  }
+
+  /* ---------------- 选择 → 高亮 ---------------- */
+  const floatbar = () => $('#floatbar');
+  let pendingSel = null;
+  document.addEventListener('mouseup', () => {
+    setTimeout(() => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) { hideFloat(); return; }
+      const range = sel.getRangeAt(0);
+      const host = range.commonAncestorContainer.nodeType === 1
+        ? range.commonAncestorContainer
+        : range.commonAncestorContainer.parentElement;
+      if (!host || !host.closest('#content')) { hideFloat(); return; }
+      const kp = host.closest('[data-bid]');
+      if (!kp) { hideFloat(); return; }
+      const rect = range.getBoundingClientRect();
+      const fb = floatbar();
+      fb.style.display = 'flex';
+      fb.style.left = Math.max(8, rect.left + window.scrollX + rect.width / 2 - 62) + 'px';
+      fb.style.top = (rect.top + window.scrollY - 38) + 'px';
+      pendingSel = { kp, range: range.cloneRange(), sel: sel.toString() };
+    }, 10);
+  });
+  document.addEventListener('mousedown', e => {
+    if (!e.target.closest('#floatbar')) hideFloat();
+  });
+  function hideFloat() { const fb = floatbar(); if (fb) fb.style.display = 'none'; }
+
+  function offsetsInBlock(kp, range) {
+    const nodes = textNodes(kp);
+    const pre = document.createRange();
+    pre.selectNodeContents(kp);
+    pre.setEnd(range.startContainer, range.startOffset);
+    const start = pre.toString().length;
+    return { start, end: start + range.toString().length };
+  }
+
+  function doHighlight() {
+    if (!pendingSel) return;
+    const { kp, range } = pendingSel;
+    const bid = kp.dataset.bid;
+    const { start, end } = offsetsInBlock(kp, range);
+    const quote = range.toString();
+    if (!quote.trim()) { hideFloat(); return; }
+    const hid = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    store.hl.push({ bid, start, end, quote, hid });
+    save();
+    window.getSelection().removeAllRanges();
+    hideFloat();
+    restoreHighlights();
+    toast('已划线，点击划线文字可删除');
+  }
+
+  function doNoteOnSelection() {
+    if (!pendingSel) return;
+    const { kp, range } = pendingSel;
+    const bid = kp.dataset.bid;
+    const { start, end } = offsetsInBlock(kp, range);
+    const quote = range.toString();
+    openNote(bid, { start, end, quote });
+    hideFloat();
+  }
+
+  /* ---------------- 点击划线删除 ---------------- */
+  document.addEventListener('click', e => {
+    const m = e.target.closest('mark.hl');
+    if (!m) return;
+    if (!confirm('删除这条划线？')) return;
+    const hid = m.dataset.hid;
+    store.hl = store.hl.filter(h => h.hid !== hid);
+    save(); restoreHighlights();
+  });
+
+  /* ---------------- 批注 ---------------- */
+  let noteCtx = null;
+  function openNote(bid, hlRange) {
+    noteCtx = { bid, hlRange: hlRange || null };
+    const el = document.querySelector('[data-bid="' + bid + '"]');
+    const title = el ? (el.querySelector('.kp-head .t, .stem') || {}).textContent || bid : bid;
+    $('#noteModal h5').textContent = '批注 · ' + String(title).trim().slice(0, 40);
+    $('#noteText').value = store.notes[bid] || (hlRange ? '（针对划线：' + hlRange.quote.slice(0, 30) + '）\n' : '');
+    $('#noteModal').style.display = 'flex';
+    setTimeout(() => $('#noteText').focus(), 30);
+  }
+  function saveNote() {
+    if (!noteCtx) return;
+    const v = $('#noteText').value.trim();
+    const bid = noteCtx.bid;
+    if (noteCtx.hlRange) {
+      const hid = 'h' + Date.now().toString(36);
+      store.hl.push({ bid, start: noteCtx.hlRange.start, end: noteCtx.hlRange.end, quote: noteCtx.hlRange.quote, hid, note: v.slice(0, 60) });
+      if (v) store.notes[bid + '#' + hid] = v;
+    } else {
+      if (v) store.notes[bid] = v; else delete store.notes[bid];
+    }
+    save(); closeNote(); renderNotes(); restoreHighlights();
+    toast('批注已保存');
+  }
+  function closeNote() { $('#noteModal').style.display = 'none'; noteCtx = null; }
+
+  function renderNotes() {
+    $$('.note-box').forEach(n => n.remove());
+    Object.keys(store.notes).forEach(key => {
+      if (key.indexOf('#') > -1) return;
+      const el = document.querySelector('[data-bid="' + key + '"]');
+      if (!el) return;
+      const div = document.createElement('div');
+      div.className = 'note-box';
+      div.innerHTML = '<b>我的批注：</b>';
+      div.appendChild(document.createTextNode(store.notes[key]));
+      div.addEventListener('dblclick', () => openNote(key));
+      el.appendChild(div);
+    });
+    // 划线批注以 title 形式附着
+    store.hl.forEach(h => {
+      const v = store.notes[h.bid + '#' + h.hid];
+      if (v) {
+        const m = document.querySelector('mark.hl[data-hid="' + h.hid + '"]');
+        if (m) { m.dataset.tip = v.slice(0, 80); m.title = v; }
+      }
+    });
+  }
+
+  /* ---------------- 掌握状态 / 进度 ---------------- */
+  function totalKps() { return $$('.kp[data-bid]').length; }
+  function renderMastery() {
+    $$('.kp[data-bid]').forEach(kp => {
+      const on = !!store.mastery[kp.dataset.bid];
+      kp.classList.toggle('mastered', on);
+      const b = kp.querySelector('.kp-tool.mark-done');
+      if (b) { b.classList.toggle('on', on); b.textContent = on ? '✓' : '○'; b.title = on ? '取消已掌握' : '标记为已掌握'; }
+    });
+    updateProgress();
+  }
+  function updateProgress() {
+    const tot = totalKps() || 1;
+    const done = Object.keys(store.mastery).filter(k => store.mastery[k]).length;
+    const pct = Math.round(done / tot * 100);
+    const bar = $('#bar i');
+    var pill = $('#progLabel');
+    if (tot <= 1 && done === 0) {           // 没有知识点（如试卷页）：隐藏进度
+      var pp = pill && pill.closest('.progress-pill');
+      if (pp) pp.style.display = 'none';
+      return;
+    }
+    if (bar) bar.style.width = pct + '%';
+    const lab = $('#progLabel');
+    if (lab) lab.textContent = done + '/' + tot + ' · ' + pct + '%';
+    // 侧栏章节完成标记
+    $$('#sidebar .toc a.lv1').forEach(a => {
+      const sec = document.querySelector(a.getAttribute('href'));
+      if (!sec) return;
+      const kps = $$('.kp[data-bid]', sec);
+      const all = kps.length > 0 && kps.every(k => store.mastery[k.dataset.bid]);
+      a.classList.toggle('done', all);
+    });
+  }
+
+  function renderChecks() {
+    $$('.selfcheck input[type=checkbox]').forEach((c, i) => {
+      const id = c.dataset.cid || ('sc-' + i);
+      c.dataset.cid = id;
+      c.checked = !!store.checks[id];
+    });
+  }
+
+  /* ---------------- 导出 / 导入 ---------------- */
+  function download(name, text, type) {
+    const blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+  function exportJSON() {
+    const payload = { app: 'dsa-book', version: 1, exportedAt: new Date().toISOString(), data: store };
+    download('数据结构与算法-我的标注-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(payload, null, 2), 'application/json');
+    toast('已导出标注文件（可换设备导入）');
+  }
+  function exportMD() {
+    let md = '# 数据结构与算法 · 我的标注与批注\n\n导出时间：' + new Date().toLocaleString() + '\n\n';
+    const groups = {};
+    store.hl.forEach(h => { (groups[h.bid] = groups[h.bid] || []).push(h); });
+    const bids = Object.keys(groups).concat(Object.keys(store.notes).filter(k => k.indexOf('#') < 0));
+    const uniq = Array.from(new Set(bids));
+    uniq.forEach(bid => {
+      const el = document.querySelector('[data-bid="' + bid + '"]');
+      const t = el ? (el.querySelector('.kp-head .t, .stem') || {}).textContent : bid;
+      md += '## ' + String(t || bid).trim().slice(0, 60) + '\n\n';
+      if (store.notes[bid]) md += '> 批注：' + store.notes[bid].replace(/\n/g, '\n> ') + '\n\n';
+      (groups[bid] || []).forEach(h => {
+        md += '- 划线：「' + h.quote + '」\n';
+        const n = store.notes[h.bid + '#' + h.hid];
+        if (n) md += '  - 批注：' + n + '\n';
+      });
+      md += '\n';
+    });
+    const done = $$('.kp[data-bid]').filter(k => store.mastery[k.dataset.bid]);
+    if (done.length) {
+      md += '## 已掌握知识点（' + done.length + '）\n\n';
+      done.forEach(k => { md += '- ' + (k.querySelector('.kp-head .t') || {}).textContent + '\n'; });
+    }
+    download('数据结构与算法-标注摘录.md', md, 'text/markdown;charset=utf-8');
+    toast('已导出 Markdown 摘录');
+  }
+  function importJSON(file) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const obj = JSON.parse(fr.result);
+        const d = obj.data || obj;
+        if (!d || typeof d !== 'object') throw new Error('格式不符');
+        store.hl = d.hl || [];
+        store.notes = d.notes || {};
+        store.mastery = d.mastery || {};
+        store.checks = d.checks || {};
+        save(); restoreHighlights(); renderNotes(); renderMastery(); renderChecks();
+        toast('导入成功');
+      } catch (e) { toast('导入失败：文件格式不正确'); }
+    };
+    fr.readAsText(file);
+  }
+
+  /* ---------------- 目录 ---------------- */
+  function buildTOC() {
+    const toc = $('#toc');
+    const items = [];
+    $$('#content h2.chapter-title, #content h3, #content h4').forEach(h => {
+      if (!h.id) return;
+      if (h.closest('.ex-head')) return;
+      const lv = h.tagName === 'H2' ? 1 : h.tagName === 'H3' ? 2 : 3;
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.className = 'lv' + lv;
+      const pg = h.dataset.page;
+      a.innerHTML = '<span class="tx"></span>' + (pg ? '<span class="pg">P' + pg + '</span>' : '');
+      var raw = h.textContent.replace(/CHAPTER\s*\d+/i, '').replace(/^[A-Z][A-Z0-9 ]{2,}/, '')
+        .replace(/\s+/g, ' ').trim();
+      a.querySelector('.tx').textContent = raw.slice(0, 30);
+      toc.appendChild(a);
+      items.push({ a, h });
+    });
+    // 滚动高亮
+    const obs = new IntersectionObserver(es => {
+      es.forEach(en => {
+        if (en.isIntersecting) {
+          const id = en.target.id;
+          $$('#sidebar .toc a.active').forEach(x => x.classList.remove('active'));
+          const a = items.find(i => i.h.id === id);
+          if (a) { a.a.classList.add('active'); a.a.scrollIntoView({ block: 'nearest' }); }
+        }
+      });
+    }, { rootMargin: '-60px 0px -75% 0px', threshold: 0 });
+    items.forEach(i => obs.observe(i.h));
+  }
+
+  /* ---------------- 检索 ---------------- */
+  function doSearch(q) {
+    const s = q.trim().toLowerCase();
+    const kps = $$('.kp[data-bid]');
+    $$('.chapter').forEach(c => c.classList.remove('dimmed'));
+    if (!s) {
+      kps.forEach(k => k.classList.remove('dimmed'));
+      $('#searchCount').textContent = '';
+      return;
+    }
+    let hit = 0;
+    kps.forEach(k => {
+      const t = k.textContent.toLowerCase();
+      const ok = t.indexOf(s) > -1;
+      k.classList.toggle('dimmed', !ok);
+      if (ok) hit++;
+    });
+    $$('.chapter').forEach(c => {
+      const any = $$('.kp[data-bid]', c).some(k => !k.classList.contains('dimmed'));
+      const exHit = c.querySelector('.ex') && c.textContent.toLowerCase().indexOf(s) > -1;
+      c.classList.toggle('dimmed', !any && !exHit);
+    });
+    $('#searchCount').textContent = hit ? hit + ' 个知识点命中' : '无命中';
+    const first = kps.find(k => !k.classList.contains('dimmed'));
+    if (first) { first.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  function init() {
+    load();
+    document.documentElement.style.setProperty('--fs', (store.fs || 18) + 'px');
+    buildTOC();
+    restoreHighlights();
+    renderNotes();
+    // 为每个知识点加工具栏
+    $$('.kp[data-bid]').forEach(kp => {
+      if (kp.querySelector('.kp-tools')) return;
+      const head = kp.querySelector('.kp-head');
+      if (!head) return;
+      const tools = document.createElement('span');
+      tools.className = 'kp-tools';
+      tools.innerHTML =
+        '<button class="kp-tool mark-done" title="标记为已掌握">○</button>' +
+        '<button class="kp-tool add-note" title="添加批注">✎</button>';
+      head.appendChild(tools);
+      tools.querySelector('.mark-done').addEventListener('click', ev => {
+        const b = kp.dataset.bid;
+        if (store.mastery[b]) delete store.mastery[b]; else store.mastery[b] = true;
+        save(); renderMastery();
+      });
+      tools.querySelector('.add-note').addEventListener('click', () => openNote(kp.dataset.bid));
+    });
+    renderMastery();
+    renderChecks();
+
+    // 自测勾选
+    document.addEventListener('change', e => {
+      if (e.target.matches('.selfcheck input[type=checkbox]')) {
+        const id = e.target.dataset.cid;
+        if (e.target.checked) store.checks[id] = true; else delete store.checks[id];
+        save();
+      }
+    });
+
+    // 浮动工具条
+    const fb = document.createElement('div');
+    fb.id = 'floatbar';
+    fb.innerHTML = '<button data-act="hl">🖍 划线</button><button data-act="note">✎ 批注</button><button data-act="x">✕</button>';
+    document.body.appendChild(fb);
+    fb.addEventListener('click', e => {
+      const act = e.target.dataset.act;
+      if (act === 'hl') doHighlight();
+      else if (act === 'note') doNoteOnSelection();
+      else hideFloat();
+    });
+
+    // 批注弹窗
+    const modal = document.createElement('div');
+    modal.id = 'noteModal';
+    modal.innerHTML = '<div class="box"><h5>批注</h5><textarea id="noteText" placeholder="写下你的理解、易错点、老师强调的话……"></textarea>' +
+      '<div class="row"><button data-act="cancel">取消</button><button class="primary" data-act="save">保存</button></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeNote();
+      const act = e.target.dataset.act;
+      if (act === 'cancel') closeNote();
+      if (act === 'save') saveNote();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeNote(); hideFloat(); }
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault(); $('#search').focus();
+      }
+    });
+
+    // 顶栏按钮
+    $('#btnExport').addEventListener('click', exportJSON);
+    $('#btnExportMD').addEventListener('click', exportMD);
+    $('#btnImport').addEventListener('click', () => $('#fileInput').click());
+    $('#fileInput').addEventListener('change', e => { if (e.target.files[0]) importJSON(e.target.files[0]); e.target.value = ''; });
+    $('#btnPrint').addEventListener('click', () => { document.body.classList.remove('print-ans'); window.print(); });
+    $('#btnPrintAns').addEventListener('click', () => {
+      document.body.classList.add('print-ans');
+      var opened = [];
+      document.querySelectorAll('details.sol').forEach(function (d) { if (!d.open) { d.open = true; opened.push(d); } });
+      var restore = function () {
+        opened.forEach(function (d) { d.open = false; });
+        document.body.classList.remove('print-ans');
+        window.removeEventListener('afterprint', restore);
+      };
+      window.addEventListener('afterprint', restore);
+      setTimeout(function () { window.print(); }, 80);
+    });
+    $('#fsUp').addEventListener('click', () => { store.fs = Math.min(24, (store.fs || 18) + 1); document.documentElement.style.setProperty('--fs', store.fs + 'px'); save(); });
+    $('#fsDn').addEventListener('click', () => { store.fs = Math.max(15, (store.fs || 18) - 1); document.documentElement.style.setProperty('--fs', store.fs + 'px'); save(); });
+    $('#search').addEventListener('input', e => doSearch(e.target.value));
+
+    // 返回顶部
+    const toTop = document.createElement('button');
+    toTop.id = 'toTop'; toTop.textContent = '↑'; toTop.title = '回到顶部';
+    document.body.appendChild(toTop);
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('show', window.scrollY > 600);
+      const a = $('#sidebar .toc a.active');
+      if (a && window.scrollY < 300) $$('#sidebar .toc a.active').forEach(x => x.classList.remove('active'));
+    }, { passive: true });
+
+    if (!hasLS) toast('提示：浏览器禁用了 localStorage，标注无法自动保存', 4000);
+  }
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
