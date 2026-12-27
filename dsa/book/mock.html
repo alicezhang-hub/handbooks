@@ -386,7 +386,7 @@ mark.hl[data-tip]:hover::after{content:attr(data-tip);position:absolute;backgrou
 <div class="page cover">
   <div class="kicker">数据结构与算法 · 期末复习同源</div>
   <h1>复习PPT<br><span>同源样卷</span></h1>
-  <div class="sub">样卷 E · 期末复习 PPT 划重点卷　|　样卷 F · 课件例题与教材例题改编卷</div>
+  <div class="sub">样卷 E · 期末复习 PPT 划重点卷　|　样卷 F · 课件例题与教材例题改编卷（全部在复习 PPT 点名范围内）</div>
   <div class="meta">
     <b>依据</b>　《9-期末考试复习》PPT 的点名范围（三要素/复杂度、顺序表与链表、栈与队列、二叉树性质与遍历还原、树↔二叉树、哈夫曼编码、Prim/Kruskal/Dijkstra、ASL、散列、排序各趟与稳定性）；<br>
     <b>题型</b>　填空、单选、判断、简答、综合、程序填空（与复习 PPT 第 3 页一致）；<b>填空/选择题量大</b>，以基础概念为主，不要求设计新算法。
@@ -512,7 +512,7 @@ n 个顶点的无向完全图最多有 <span class="blank">①</span> 条边；n
 
 <section class="chapter" id="mock-F">
 <div class="page">
-<h2 class="chapter-title" id="mockF-title" data-page=""><span class="no">MOCK F</span>样卷 F · 课件例题与教材例题改编卷</h2>
+<h2 class="chapter-title" id="mockF-title" data-page=""><span class="no">MOCK F</span>样卷 F · 课件例题与教材例题改编卷（全部在复习 PPT 点名范围内）</h2>
 <p style="font-family:var(--sans);font-size:13px;color:var(--ink-3)">建议用时 100 分钟 · 满分 118 分。题目来自课件 1–8 的课堂例题（电话号码与分块查找、最大子段和、约瑟夫、KMP、哈夫曼 WPL=60、Prim/Kruskal、Dijkstra、散列 ASL、排序各趟）。</p>
 
 <h3 id="mockF-1">一、填空题（每空 2 分，共 50 分）</h3>
@@ -522,10 +522,12 @@ n 个顶点的无向完全图最多有 <span class="blank">①</span> 条边；n
 <details class="sol"><summary>查看答案</summary><div class="ans">① i × c</div></details></div>
 <div class="ex" data-bid="mkF-3"><span class="qno">F-3</span><span class="qtype">填空</span>在单链表中，在 p 所指结点之后插入 s 所指结点，应执行 <code>s-&gt;next = <span class="blank">①</span>; p-&gt;next = s;</code>。
 <details class="sol"><summary>查看答案</summary><div class="ans">① p-&gt;next</div></details></div>
-<div class="ex" data-bid="mkF-4"><span class="qno">F-4</span><span class="qtype">填空</span>模式串 T = "abaabcac" 的 next 数组（next[0] = −1）为 <span class="blank">①</span>。
-<details class="sol"><summary>查看答案</summary><div class="ans">① −1, 0, 0, 1, 1, 2, 0, 1（逐位看 T[0..j−1] 的最长公共前后缀）</div></details></div>
-<div class="ex" data-bid="mkF-5"><span class="qno">F-5</span><span class="qtype">填空</span>稀疏矩阵快速转置算法的时间复杂度为 <span class="blank">①</span>，需要的两个辅助数组是 <span class="blank">②</span>。
-<details class="sol"><summary>查看答案</summary><div class="ans">① O(t + n)　② number[]（各列非零元素个数）、position[]（各列首元素在转置表中的位置）</div></details></div>
+<div class="ex" data-bid="mkF-4"><span class="qno">F-4</span><span class="qtype">填空</span>带头结点的循环单链表为空的条件是 <span class="blank">①</span>；若只设尾指针 rear，则首元结点是 <span class="blank">②</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① first-&gt;next == first　② rear-&gt;next-&gt;next（rear-&gt;next 是头结点）</div></details></div>
+
+<div class="ex" data-bid="mkF-5"><span class="qno">F-5</span><span class="qtype">填空</span>栈的操作特点是 <span class="blank">①</span>，队列的操作特点是 <span class="blank">②</span>。
+<details class="sol"><summary>查看答案</summary><div class="ans">① 后进先出（LIFO）　② 先进先出（FIFO）</div></details></div>
+
 <div class="ex" data-bid="mkF-6"><span class="qno">F-6</span><span class="qtype">填空</span>用邻接表存储 n 个顶点、e 条边的无向图，需要 <span class="blank">①</span> 个边结点。
 <details class="sol"><summary>查看答案</summary><div class="ans">① 2e（有向图是 e）</div></details></div>
 <div class="ex" data-bid="mkF-7"><span class="qno">F-7</span><span class="qtype">填空</span>图的深度优先遍历通常借助 <span class="blank">①</span> 实现，广度优先遍历借助 <span class="blank">②</span> 实现。
@@ -571,8 +573,9 @@ n 个顶点的无向完全图最多有 <span class="blank">①</span> 条边；n
 <div class="ex" data-bid="mkF-24"><span class="qno">F-24</span><span class="qtype">判断</span>堆排序是一种稳定的排序方法。<details class="sol"><summary>查看答案</summary><div class="ans"><b>×</b>。堆顶与末尾交换会跨过相等元素。</div></details></div>
 
 <h3 id="mockF-4">四、简答题（每题 7 分，共 21 分）</h3>
-<div class="ex" data-bid="mkF-25"><span class="qno">F-25</span><span class="qtype">简答</span>什么是 KMP 算法？next 数组的含义是什么？为什么 KMP 的时间复杂度是 O(n+m)？
-<details class="sol"><summary>查看答案要点</summary><div class="ans">KMP 是模式匹配算法：失配时主串指针 i 不回溯，只把模式串指针 j 退到 next[j]。next[j] 表示模式串 T[0..j−1] 的最长“既是前缀又是后缀”的子串长度（next[0]=−1）。求 next 用递推，O(m)；匹配时 i 只增不减，O(n)；总 O(n+m)。</div></details></div>
+<div class="ex" data-bid="mkF-25"><span class="qno">F-25</span><span class="qtype">简答</span>什么是循环单链表？设尾指针 rear 的循环单链表相比只设头指针有什么好处？如何判断空表？
+<details class="sol"><summary>查看答案要点</summary><div class="ans">循环单链表：单链表中最后一个结点的 next 指向头结点，整个链表形成一个环，从任一结点出发都能访问全表。设尾指针 rear 时，首元结点为 rear-&gt;next-&gt;next（rear-&gt;next 是头结点），于是找首元、在表头或表尾插入都只需 O(1)；只设头指针时，找表尾要 O(n)。带头结点判空：first-&gt;next == first。</div></details></div>
+
 <div class="ex" data-bid="mkF-26"><span class="qno">F-26</span><span class="qtype">简答</span>什么是哈夫曼树？简述其构造过程，并说明哈夫曼编码为什么是前缀无歧义编码。
 <details class="sol"><summary>查看答案要点</summary><div class="ans">哈夫曼树是 WPL 最小的二叉树（叶子带权）。构造：每次取两个权值最小的结点合并为新结点（权为二者之和），放回集合，重复 n−1 次。编码：左 0 右 1，根到叶路径即编码。所有字符都在叶子上，任一叶子都不是另一叶子的祖先，所以没有编码是另一编码的前缀，解码唯一（前缀码）。</div></details></div>
 <div class="ex" data-bid="mkF-27"><span class="qno">F-27</span><span class="qtype">简答</span>简述深/广度优先遍历的思想，并比较邻接矩阵与邻接表作存储时的复杂度。
