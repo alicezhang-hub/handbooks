@@ -234,3 +234,22 @@
 @media print {
   .sheet[data-ch="7"] { height: auto; }
 }
+
+/* Chapter 7 diagrams, method index and worked examples */
+.sheet[data-ch="7"] :is(h2[id],.ex) { scroll-margin-top: 94px; }
+.sheet[data-ch="7"] .design7 { margin: 1em 0; break-inside: avoid; }
+.design7 img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.design7 figcaption { font: 15px/1.65 var(--reading-sans); color: #455b61; padding-top: 7px; }
+.links7 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 7px 16px; margin: 12px 0 20px; }
+.links7 a { padding: 6px 0; font: 16px/1.6 var(--reading-sans); border-bottom: 1px solid #d7e2e2; }
+.code7 { font: 15px/1.65 Consolas, monospace; background: #f5f7f7; color: #203d48; padding: 14px; overflow: auto; }
+.sheet[data-ch="7"] :is(.katex-display,.code7,.answer-body,.prompt,.paperbody) { max-width: 100%; min-width: 0; }
+.sheet[data-ch="7"] .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
+.sheet[data-ch="7"] .katex-display > .katex { min-width: max-content; }
+.sheet[data-ch="7"] p > .katex, .sheet[data-ch="7"] li > .katex, .sheet[data-ch="7"] .prompt > .katex {
+  display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 3px 0;
+}
+@media print {
+  .sheet[data-ch="7"] :is(.ex, .answer, .answer-body) { break-inside: auto; }
+  .code7 { white-space: pre-wrap; }
+}
