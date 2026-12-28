@@ -247,7 +247,8 @@
 .sheet[data-ch="7"] .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
 .sheet[data-ch="7"] .katex-display > .katex { min-width: max-content; }
 .sheet[data-ch="7"] p > .katex, .sheet[data-ch="7"] li > .katex, .sheet[data-ch="7"] .prompt > .katex {
-  display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 3px 0;
+  display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  vertical-align: middle; padding: 3px 2px; scrollbar-width: none;
 }
 @media print {
   .sheet[data-ch="7"] :is(.ex, .answer, .answer-body) { break-inside: auto; }
